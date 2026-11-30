@@ -810,7 +810,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_path_parts**
-> PaginatedResponsePathPartResponse list_path_parts(parent_path_id=parent_path_id, max_depth=max_depth, sort_order=sort_order, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
+> PaginatedResponsePathPartResponse list_path_parts(parent_path_id=parent_path_id, max_depth=max_depth, sort_order=sort_order, pdo_id=pdo_id, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
 
 **Synchronous variant:** `list_path_parts_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -831,6 +831,10 @@ use GET /folders/{folder_id}/contents instead.
 
 Timestamp filters restrict discovery to readable /shared and personal paths
 for every role. Unfiltered browsing retains ordinary read access.
+
+A PDO ID selects one path part across the tenant, including document and
+version nodes. This exact lookup cannot be combined with a parent or
+timestamp filter. The response remains paginated.
 
 ### Example
 
@@ -874,6 +878,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     parent_path_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Parent PathPart ID (defaults to root) (optional)
     max_depth = 1 # int | Maximum depth to traverse (1 = direct children, default: 1) (optional) (default to 1)
     sort_order = ksapi.PathOrder() # PathOrder | Sort order for results (default: LOGICAL) (optional)
+    pdo_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Look up one path part by its PDO ID (optional)
     limit = 20 # int | Number of items per page (optional) (default to 20)
     offset = 0 # int | Number of items to skip (optional) (default to 0)
     created_after = '2013-10-20T19:20:30+01:00' # datetime | Only items created at or after this timestamp (inclusive) (optional)
@@ -884,7 +889,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 
     try:
         # List Path Parts Handler
-        api_response = await api_instance.list_path_parts(parent_path_id=parent_path_id, max_depth=max_depth, sort_order=sort_order, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
+        api_response = await api_instance.list_path_parts(parent_path_id=parent_path_id, max_depth=max_depth, sort_order=sort_order, pdo_id=pdo_id, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
         print("The response of PathPartsApi->list_path_parts:\n")
         pprint(api_response)
     except Exception as e:
@@ -901,6 +906,7 @@ Name | Type | Description  | Notes
  **parent_path_id** | **UUID**| Parent PathPart ID (defaults to root) | [optional] 
  **max_depth** | **int**| Maximum depth to traverse (1 &#x3D; direct children, default: 1) | [optional] [default to 1]
  **sort_order** | [**PathOrder**](.md)| Sort order for results (default: LOGICAL) | [optional] 
+ **pdo_id** | **UUID**| Look up one path part by its PDO ID | [optional] 
  **limit** | **int**| Number of items per page | [optional] [default to 20]
  **offset** | **int**| Number of items to skip | [optional] [default to 0]
  **created_after** | **datetime**| Only items created at or after this timestamp (inclusive) | [optional] 

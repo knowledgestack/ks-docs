@@ -7,6 +7,7 @@ All URIs are relative to *http://localhost:8000*
 | [**createThread**](ThreadsApi.md#createthreadoperation) | **POST** /v1/threads | Create Thread Handler |
 | [**deleteThread**](ThreadsApi.md#deletethread) | **DELETE** /v1/threads/{thread_id} | Delete Thread Handler |
 | [**getThread**](ThreadsApi.md#getthread) | **GET** /v1/threads/{thread_id} | Get Thread Handler |
+| [**listThreadDocuments**](ThreadsApi.md#listthreaddocuments) | **GET** /v1/threads/{thread_id}/documents | List Thread Documents Handler |
 | [**listThreads**](ThreadsApi.md#listthreads) | **GET** /v1/threads | List Threads Handler |
 | [**sendUserMessage**](ThreadsApi.md#sendusermessage) | **POST** /v1/threads/{thread_id}/user_message | Send User Message Handler |
 | [**streamThread**](ThreadsApi.md#streamthread) | **GET** /v1/threads/{thread_id}/stream | Stream Thread Handler |
@@ -218,6 +219,90 @@ example().catch(console.error);
 ### Return type
 
 [**ThreadResponse**](ThreadResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listThreadDocuments
+
+> PaginatedResponseThreadDocumentResponse listThreadDocuments(threadId, role, limit, offset)
+
+List Thread Documents Handler
+
+List the readable, untrashed documents a thread used, latest use first.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ThreadsApi,
+} from '@knowledge-stack/ksapi';
+import type { ListThreadDocumentsRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ThreadsApi(config);
+
+  const body = {
+    // string
+    threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // ThreadDocumentRole | INPUT: documents the user attached or mentioned, a workflow run\'s inputs and an asset thread\'s document. OUTPUT: documents the agent saved. SOURCE: documents the agent cited or mentioned, minus its outputs.
+    role: ...,
+    // number | Number of items per page (optional)
+    limit: 56,
+    // number | Number of items to skip (optional)
+    offset: 56,
+  } satisfies ListThreadDocumentsRequest;
+
+  try {
+    const data = await api.listThreadDocuments(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **role** | `ThreadDocumentRole` | INPUT: documents the user attached or mentioned, a workflow run\&#39;s inputs and an asset thread\&#39;s document. OUTPUT: documents the agent saved. SOURCE: documents the agent cited or mentioned, minus its outputs. | [Defaults to `undefined`] [Enum: INPUT, OUTPUT, SOURCE] |
+| **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
+| **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |
+
+### Return type
+
+[**PaginatedResponseThreadDocumentResponse**](PaginatedResponseThreadDocumentResponse.md)
 
 ### Authorization
 

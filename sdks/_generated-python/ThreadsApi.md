@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_thread**](ThreadsApi.md#create_thread) | **POST** /v1/threads | Create Thread Handler
 [**delete_thread**](ThreadsApi.md#delete_thread) | **DELETE** /v1/threads/{thread_id} | Delete Thread Handler
 [**get_thread**](ThreadsApi.md#get_thread) | **GET** /v1/threads/{thread_id} | Get Thread Handler
+[**list_thread_documents**](ThreadsApi.md#list_thread_documents) | **GET** /v1/threads/{thread_id}/documents | List Thread Documents Handler
 [**list_threads**](ThreadsApi.md#list_threads) | **GET** /v1/threads | List Threads Handler
 [**send_user_message**](ThreadsApi.md#send_user_message) | **POST** /v1/threads/{thread_id}/user_message | Send User Message Handler
 [**stream_thread**](ThreadsApi.md#stream_thread) | **GET** /v1/threads/{thread_id}/stream | Stream Thread Handler
@@ -269,6 +270,102 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ThreadResponse**](ThreadResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_thread_documents**
+> PaginatedResponseThreadDocumentResponse list_thread_documents(thread_id, role, limit=limit, offset=offset)
+
+**Synchronous variant:** `list_thread_documents_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+List Thread Documents Handler
+
+List the readable, untrashed documents a thread used, latest use first.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.paginated_response_thread_document_response import PaginatedResponseThreadDocumentResponse
+from ksapi.models.thread_document_role import ThreadDocumentRole
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.ThreadsApi(api_client)
+    thread_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    role = ksapi.ThreadDocumentRole() # ThreadDocumentRole | INPUT: documents the user attached or mentioned, a workflow run's inputs and an asset thread's document. OUTPUT: documents the agent saved. SOURCE: documents the agent cited or mentioned, minus its outputs.
+    limit = 20 # int | Number of items per page (optional) (default to 20)
+    offset = 0 # int | Number of items to skip (optional) (default to 0)
+
+    try:
+        # List Thread Documents Handler
+        api_response = await api_instance.list_thread_documents(thread_id, role, limit=limit, offset=offset)
+        print("The response of ThreadsApi->list_thread_documents:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ThreadsApi->list_thread_documents: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **thread_id** | **UUID**|  | 
+ **role** | [**ThreadDocumentRole**](.md)| INPUT: documents the user attached or mentioned, a workflow run&#39;s inputs and an asset thread&#39;s document. OUTPUT: documents the agent saved. SOURCE: documents the agent cited or mentioned, minus its outputs. | 
+ **limit** | **int**| Number of items per page | [optional] [default to 20]
+ **offset** | **int**| Number of items to skip | [optional] [default to 0]
+
+### Return type
+
+[**PaginatedResponseThreadDocumentResponse**](PaginatedResponseThreadDocumentResponse.md)
 
 ### Authorization
 

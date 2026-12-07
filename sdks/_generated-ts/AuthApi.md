@@ -1052,7 +1052,7 @@ No authorization required
 
 Send Pw Reset Email Handler
 
-Initiate a password reset via the requested &#x60;&#x60;method&#x60;&#x60;.  &#x60;&#x60;method&#x3D;EMAIL&#x60;&#x60; (default) mints a &#x60;&#x60;PasswordResetToken&#x60;&#x60; and sends the existing reset email. &#x60;&#x60;method&#x3D;SMS&#x60;&#x60; looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with &#x60;&#x60;/validate_reset_code&#x60;&#x60;.
+Initiate a password reset via the requested &#x60;&#x60;method&#x60;&#x60;.  &#x60;&#x60;method&#x3D;EMAIL&#x60;&#x60; (default) mints a &#x60;&#x60;PasswordResetToken&#x60;&#x60; and sends the existing reset email. &#x60;&#x60;method&#x3D;SMS&#x60;&#x60; looks up the user by phone, dispatches an SMS verification code, and the caller must follow up with &#x60;&#x60;/validate_reset_code&#x60;&#x60;. An SSO account is refused with 400 &#x60;&#x60;sso_user_cannot_set_password&#x60;&#x60;.
 
 ### Example
 

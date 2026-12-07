@@ -16,6 +16,7 @@ Name | Type
 `brandColor` | string
 `themeOverrides` | { [key: string]: string; }
 `inviteLink` | [InviteLinkSettingsRequest](InviteLinkSettingsRequest.md)
+`idleSignOutSeconds` | number
 
 ## Example
 
@@ -33,6 +34,7 @@ const example = {
   "brandColor": null,
   "themeOverrides": null,
   "inviteLink": null,
+  "idleSignOutSeconds": null,
 } satisfies TenantSettingsUpdate
 
 console.log(example)

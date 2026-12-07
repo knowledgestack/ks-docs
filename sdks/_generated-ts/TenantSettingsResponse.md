@@ -13,6 +13,7 @@ Name | Type
 `timezone` | string
 `displayName` | [DisplayNameFormat](DisplayNameFormat.md)
 `inviteLink` | [InviteLinkSettingsResponse](InviteLinkSettingsResponse.md)
+`idleSignOutSeconds` | number
 
 ## Example
 
@@ -27,6 +28,7 @@ const example = {
   "timezone": null,
   "displayName": null,
   "inviteLink": null,
+  "idleSignOutSeconds": null,
 } satisfies TenantSettingsResponse
 
 console.log(example)

@@ -14,6 +14,8 @@ Name | Type
 `numSeats` | number
 `validFrom` | Date
 `validUntil` | Date
+`nextPlanId` | string
+`nextPlanName` | string
 `billed` | boolean
 
 ## Example
@@ -30,6 +32,8 @@ const example = {
   "numSeats": null,
   "validFrom": null,
   "validUntil": null,
+  "nextPlanId": null,
+  "nextPlanName": null,
   "billed": null,
 } satisfies TenantPlanResponse
 

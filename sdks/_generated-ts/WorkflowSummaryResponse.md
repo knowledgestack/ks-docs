@@ -11,6 +11,7 @@ Name | Type
 `documentId` | string
 `documentName` | string
 `materializedPath` | string
+`parentFolderId` | string
 `documentVersionId` | string
 `isActiveVersion` | boolean
 `uploader` | [UserInfo](UserInfo.md)
@@ -33,6 +34,7 @@ const example = {
   "documentId": null,
   "documentName": null,
   "materializedPath": null,
+  "parentFolderId": null,
   "documentVersionId": null,
   "isActiveVersion": null,
   "uploader": null,

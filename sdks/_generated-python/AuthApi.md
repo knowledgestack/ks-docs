@@ -1191,6 +1191,7 @@ Initiate a password reset via the requested ``method``.
 the existing reset email. ``method=SMS`` looks up the user by
 phone, dispatches an SMS verification code, and the caller must
 follow up with ``/validate_reset_code``.
+An SSO account is refused with 400 ``sso_user_cannot_set_password``.
 
 ### Example
 

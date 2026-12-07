@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **timezone** | **str** | IANA timezone (e.g. &#39;America/New_York&#39;) | 
 **display_name** | [**DisplayNameFormat**](DisplayNameFormat.md) |  | 
 **invite_link** | [**InviteLinkSettingsResponse**](InviteLinkSettingsResponse.md) |  | 
+**idle_sign_out_seconds** | **int** | Idle time in seconds before the web app signs a member out; null is off | 
 
 ## Example
 

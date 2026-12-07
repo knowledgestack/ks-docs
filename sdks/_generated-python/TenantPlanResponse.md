@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **num_seats** | **int** | Seats held under the plan in force, one once a lapsed plan&#39;s grace ran out: the most active members, and the multiplier of seat-scaled allowances. Bounded by the plan&#39;s seat limit when bought; at most 10000. | 
 **valid_from** | **datetime** | When the current plan&#39;s window began. | 
 **valid_until** | **datetime** | When the current plan&#39;s window ends. | 
+**next_plan_id** | **UUID** | The plan that takes over after &#x60;valid_until&#x60;: the same plan when nothing changes, another for a scheduled change (in force once its period is billed), free when the subscription or trial ends. | [optional] 
+**next_plan_name** | **str** | The next plan&#39;s name. | [optional] 
 **billed** | **bool** | True when a billing subscription sets this plan: change it with the provider, not here. | 
 
 ## Example

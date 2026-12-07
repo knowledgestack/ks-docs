@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **brand_color** | **str** | Primary brand hex color (e.g. &#39;#2563eb&#39;) | [optional] 
 **theme_overrides** | **Dict[str, str]** | Custom CSS variable overrides | [optional] 
 **invite_link** | [**InviteLinkSettingsRequest**](InviteLinkSettingsRequest.md) | Tenant-wide invite-link configuration | [optional] 
+**idle_sign_out_seconds** | **int** | Idle time in seconds before the web app signs a member out, over 60; null turns it off | [optional] 
 
 ## Example
 

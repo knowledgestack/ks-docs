@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **document_id** | **UUID** |  | 
 **document_name** | **str** |  | 
 **materialized_path** | **str** | The document&#39;s path | 
+**parent_folder_id** | **UUID** | The folder the document sits in; null when it sits in a workflow, an email or a skill rather than a folder | 
 **document_version_id** | **UUID** |  | 
 **is_active_version** | **bool** | Whether this version is the document&#39;s active one; false for an unfinished newer upload and for a superseded older version | 
 **uploader** | [**UserInfo**](UserInfo.md) |  | 

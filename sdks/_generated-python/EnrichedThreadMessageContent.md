@@ -7,6 +7,7 @@ ThreadMessageContent with enriched citations for API responses.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **text** | **str** | The text content of the message | 
+**is_interrupted** | **bool** |  | [optional] 
 **is_error** | **bool** | Whether this message represents a terminal assistant error | [optional] 
 **citations** | [**List[EnrichedCitation]**](EnrichedCitation.md) | A list of citations with document context | [optional] 
 **references** | [**List[ResolvedReferenceOutput]**](ResolvedReferenceOutput.md) | Resolved inline references attached to this message | [optional] 

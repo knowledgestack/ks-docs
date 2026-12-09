@@ -7,6 +7,7 @@ Request body for the runner callback endpoint.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | **str** |  | 
+**expected_user_message_id** | **UUID** | Opening USER message that identifies the attempt. | [optional] 
 **error** | **str** |  | [optional] 
 **failure_code** | [**RunFailureCode**](RunFailureCode.md) |  | [optional] 
 

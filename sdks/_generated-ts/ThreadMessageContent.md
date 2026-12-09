@@ -8,6 +8,8 @@ Name | Type
 ------------ | -------------
 `text` | string
 `isError` | boolean
+`turnId` | string
+`isInterrupted` | boolean
 `citations` | [Array&lt;Citation&gt;](Citation.md)
 `references` | [Array&lt;ResolvedReferenceInput&gt;](ResolvedReferenceInput.md)
 
@@ -20,6 +22,8 @@ import type { ThreadMessageContent } from '@knowledge-stack/ksapi'
 const example = {
   "text": null,
   "isError": null,
+  "turnId": null,
+  "isInterrupted": null,
   "citations": null,
   "references": null,
 } satisfies ThreadMessageContent

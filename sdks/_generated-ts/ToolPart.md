@@ -16,6 +16,7 @@ Name | Type
 `input` | [Input](Input.md)
 `status` | [ToolStatus](ToolStatus.md)
 `result` | any
+`outcome` | string
 `isError` | boolean
 `durationMs` | number
 `extras` | { [key: string]: any; }
@@ -38,6 +39,7 @@ const example = {
   "input": null,
   "status": null,
   "result": null,
+  "outcome": null,
   "isError": null,
   "durationMs": null,
   "extras": null,

@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**active_turn** | [**ActiveTurn**](ActiveTurn.md) |  | [optional] 
 **id** | **UUID** | Thread ID | 
 **path_part_id** | **UUID** | PathPart ID | 
 **title** | **str** | Thread title | 

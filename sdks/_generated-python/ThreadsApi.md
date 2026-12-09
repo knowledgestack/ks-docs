@@ -598,7 +598,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **stream_thread**
-> stream_thread(thread_id, last_message_id=last_message_id, last_entry_id=last_entry_id)
+> stream_thread(thread_id, last_message_id=last_message_id, turn_id=turn_id, last_entry_id=last_entry_id)
 
 **Synchronous variant:** `stream_thread_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -606,8 +606,9 @@ Stream Thread Handler
 
 SSE endpoint for streaming thread messages.
 
-Opens a server-sent event stream for the given thread. Optionally replays
-missed entries if last_message_id and last_entry_id are provided.
+Pass last_entry_id to replay retained events after that Redis cursor.
+Pass turn_id to scope live and replayed events to a specific turn.
+The deprecated last_message_id accepts the turn ID and requires a cursor.
 
 ### Example
 
@@ -647,11 +648,12 @@ async with ksapi.ApiClient(configuration) as api_client:
     api_instance = ksapi.ThreadsApi(api_client)
     thread_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
     last_message_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |  (optional)
+    turn_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |  (optional)
     last_entry_id = 'last_entry_id_example' # str |  (optional)
 
     try:
         # Stream Thread Handler
-        await api_instance.stream_thread(thread_id, last_message_id=last_message_id, last_entry_id=last_entry_id)
+        await api_instance.stream_thread(thread_id, last_message_id=last_message_id, turn_id=turn_id, last_entry_id=last_entry_id)
     except Exception as e:
         print("Exception when calling ThreadsApi->stream_thread: %s\n" % e)
 ```
@@ -665,6 +667,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **thread_id** | **UUID**|  | 
  **last_message_id** | **UUID**|  | [optional] 
+ **turn_id** | **UUID**|  | [optional] 
  **last_entry_id** | **str**|  | [optional] 
 
 ### Return type

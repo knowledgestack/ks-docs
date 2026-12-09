@@ -8,6 +8,7 @@ ThreadMessageContent with enriched citations for API responses.
 Name | Type
 ------------ | -------------
 `text` | string
+`isInterrupted` | boolean
 `isError` | boolean
 `citations` | [Array&lt;EnrichedCitation&gt;](EnrichedCitation.md)
 `references` | [Array&lt;ResolvedReferenceOutput&gt;](ResolvedReferenceOutput.md)
@@ -20,6 +21,7 @@ import type { EnrichedThreadMessageContent } from '@knowledge-stack/ksapi'
 // TODO: Update the object below with actual values
 const example = {
   "text": null,
+  "isInterrupted": null,
   "isError": null,
   "citations": null,
   "references": null,

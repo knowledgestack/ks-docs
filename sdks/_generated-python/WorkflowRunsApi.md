@@ -201,7 +201,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_workflow_run**
-> WorkflowRunResponse get_workflow_run(run_id)
+> WorkflowRunResponse get_workflow_run(run_id, expected_user_message_id=expected_user_message_id)
 
 **Synchronous variant:** `get_workflow_run_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -245,10 +245,11 @@ async with ksapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ksapi.WorkflowRunsApi(api_client)
     run_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    expected_user_message_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID |  (optional)
 
     try:
         # Get Workflow Run Handler
-        api_response = await api_instance.get_workflow_run(run_id)
+        api_response = await api_instance.get_workflow_run(run_id, expected_user_message_id=expected_user_message_id)
         print("The response of WorkflowRunsApi->get_workflow_run:\n")
         pprint(api_response)
     except Exception as e:
@@ -263,6 +264,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **run_id** | **UUID**|  | 
+ **expected_user_message_id** | **UUID**|  | [optional] 
 
 ### Return type
 
@@ -923,9 +925,8 @@ Stop a running workflow run, terminalizing it so its thread un-bricks.
 Marks the run ``FAILED`` ("Stopped by user") with a pure DB write (no Temporal
 dependency, so it also recovers a run stranded ``IN_PROGRESS`` by a lost
 cancel callback), then best-effort revokes the streaming reply's lease and
-cancels the Temporal workflow. Revoking the lease is what makes stop
-authoritative — the cancel only *requests* a cooperative stop; see
-docs/api/notification_system.md for the lease protocol.
+cancels the Temporal workflow. Redis blocks new fragments while the runner
+saves interrupted responses. The finalizer publishes the committed outcome.
 
 Idempotent: a terminal or not-yet-started run is returned unchanged (the
 ``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a

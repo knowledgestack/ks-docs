@@ -7,10 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **UUID** | ThreadMessage ID | 
 **path_part_id** | **UUID** | PathPart ID | 
+**turn_id** | **UUID** | Execution owning this model response | [optional] 
 **sequence** | **int** | Sequence number (from path_part.name) | 
 **role** | [**MessageRole**](MessageRole.md) |  | 
 **content** | [**EnrichedThreadMessageContent**](EnrichedThreadMessageContent.md) |  | 
-**details** | [**ThreadMessageDetails**](ThreadMessageDetails.md) | Message details (None when not requested via with_details). Ordered content parts live on details.parts; native rows also carry an old-format details.steps back-fill for the deployed frontend. | [optional] 
+**details** | [**ThreadMessageDetails**](ThreadMessageDetails.md) | Message details (None when not requested via with_details). Ordered display parts live on details.parts for both current and historical messages. | [optional] 
 **parent_path_id** | **UUID** | Thread&#39;s PathPart ID | 
 **materialized_path** | **str** | Full materialized path from root | 
 **tenant_id** | **UUID** | Tenant ID | 

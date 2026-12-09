@@ -7,6 +7,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **text** | **str** | The text content of the message | 
 **is_error** | **bool** | Whether this message represents a terminal assistant error | [optional] 
+**turn_id** | **UUID** | Execution owning this model response | [optional] 
+**is_interrupted** | **bool** | Whether the reply contains saved output from an interrupted turn | [optional] 
 **citations** | [**List[Citation]**](Citation.md) | A list of citations from the message | [optional] 
 **references** | [**List[ResolvedReferenceInput]**](ResolvedReferenceInput.md) | Resolved inline references attached to this message | [optional] 
 

@@ -6,6 +6,7 @@
 
 Name | Type
 ------------ | -------------
+`activeTurn` | [ActiveTurn](ActiveTurn.md)
 `id` | string
 `pathPartId` | string
 `title` | string
@@ -23,6 +24,7 @@ import type { ThreadResponse } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
+  "activeTurn": null,
   "id": null,
   "pathPartId": null,
   "title": null,

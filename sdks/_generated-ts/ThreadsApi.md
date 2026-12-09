@@ -506,11 +506,11 @@ example().catch(console.error);
 
 ## streamThread
 
-> streamThread(threadId, lastMessageId, lastEntryId)
+> streamThread(threadId, lastMessageId, turnId, lastEntryId)
 
 Stream Thread Handler
 
-SSE endpoint for streaming thread messages.  Opens a server-sent event stream for the given thread. Optionally replays missed entries if last_message_id and last_entry_id are provided.
+SSE endpoint for streaming thread messages.  Pass last_entry_id to replay retained events after that Redis cursor. Pass turn_id to scope live and replayed events to a specific turn. The deprecated last_message_id accepts the turn ID and requires a cursor.
 
 ### Example
 
@@ -537,6 +537,8 @@ async function example() {
     // string (optional)
     lastMessageId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // string (optional)
+    turnId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string (optional)
     lastEntryId: lastEntryId_example,
   } satisfies StreamThreadRequest;
 
@@ -559,6 +561,7 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **threadId** | `string` |  | [Defaults to `undefined`] |
 | **lastMessageId** | `string` |  | [Optional] [Defaults to `undefined`] |
+| **turnId** | `string` |  | [Optional] [Defaults to `undefined`] |
 | **lastEntryId** | `string` |  | [Optional] [Defaults to `undefined`] |
 
 ### Return type

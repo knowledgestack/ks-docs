@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **input** | [**Input**](Input.md) |  | [optional] 
 **status** | [**ToolStatus**](ToolStatus.md) |  | [optional] 
 **result** | **object** |  | [optional] 
+**outcome** | **str** |  | [optional] 
 **is_error** | **bool** |  | [optional] [default to False]
 **duration_ms** | **int** |  | [optional] 
 **extras** | **Dict[str, object]** |  | [optional] 

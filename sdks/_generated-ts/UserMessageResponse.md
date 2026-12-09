@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `workflowId` | string
+`turnId` | string
 `userMessageId` | string
 
 ## Example
@@ -17,6 +18,7 @@ import type { UserMessageResponse } from '@knowledge-stack/ksapi'
 // TODO: Update the object below with actual values
 const example = {
   "workflowId": null,
+  "turnId": null,
   "userMessageId": null,
 } satisfies UserMessageResponse
 

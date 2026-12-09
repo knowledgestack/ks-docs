@@ -8,6 +8,7 @@ Request body for the runner callback endpoint.
 Name | Type
 ------------ | -------------
 `status` | string
+`expectedUserMessageId` | string
 `error` | string
 `failureCode` | [RunFailureCode](RunFailureCode.md)
 
@@ -19,6 +20,7 @@ import type { WorkflowRunCallbackRequest } from '@knowledge-stack/ksapi'
 // TODO: Update the object below with actual values
 const example = {
   "status": null,
+  "expectedUserMessageId": null,
   "error": null,
   "failureCode": null,
 } satisfies WorkflowRunCallbackRequest

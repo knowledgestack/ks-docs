@@ -172,7 +172,7 @@ example().catch(console.error);
 
 ## getWorkflowRun
 
-> WorkflowRunResponse getWorkflowRun(runId)
+> WorkflowRunResponse getWorkflowRun(runId, expectedUserMessageId)
 
 Get Workflow Run Handler
 
@@ -198,6 +198,8 @@ async function example() {
   const body = {
     // string
     runId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string (optional)
+    expectedUserMessageId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
   } satisfies GetWorkflowRunRequest;
 
   try {
@@ -218,6 +220,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **runId** | `string` |  | [Defaults to `undefined`] |
+| **expectedUserMessageId** | `string` |  | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -756,7 +759,7 @@ example().catch(console.error);
 
 Stop Workflow Run Handler
 
-Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run &#x60;&#x60;FAILED&#x60;&#x60; (\&quot;Stopped by user\&quot;) with a pure DB write (no Temporal dependency, so it also recovers a run stranded &#x60;&#x60;IN_PROGRESS&#x60;&#x60; by a lost cancel callback), then best-effort revokes the streaming reply\&#39;s lease and cancels the Temporal workflow. Revoking the lease is what makes stop authoritative — the cancel only *requests* a cooperative stop; see docs/api/notification_system.md for the lease protocol.  Idempotent: a terminal or not-yet-started run is returned unchanged (the &#x60;&#x60;mark_run_failed&#x60;&#x60; guard + the callback\&#39;s &#x60;&#x60;already_terminal&#x60;&#x60; no-op keep a real completion landing concurrently safe).
+Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run &#x60;&#x60;FAILED&#x60;&#x60; (\&quot;Stopped by user\&quot;) with a pure DB write (no Temporal dependency, so it also recovers a run stranded &#x60;&#x60;IN_PROGRESS&#x60;&#x60; by a lost cancel callback), then best-effort revokes the streaming reply\&#39;s lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the &#x60;&#x60;mark_run_failed&#x60;&#x60; guard + the callback\&#39;s &#x60;&#x60;already_terminal&#x60;&#x60; no-op keep a real completion landing concurrently safe).
 
 ### Example
 

@@ -8,6 +8,7 @@ Name | Type
 ------------ | -------------
 `id` | string
 `pathPartId` | string
+`turnId` | string
 `sequence` | number
 `role` | [MessageRole](MessageRole.md)
 `content` | [EnrichedThreadMessageContent](EnrichedThreadMessageContent.md)
@@ -28,6 +29,7 @@ import type { ThreadMessageResponse } from '@knowledge-stack/ksapi'
 const example = {
   "id": null,
   "pathPartId": null,
+  "turnId": null,
   "sequence": null,
   "role": null,
   "content": null,

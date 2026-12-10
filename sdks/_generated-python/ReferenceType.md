@@ -35,6 +35,8 @@
 
 * `EMAIL_MESSAGE` (value: `'EMAIL_MESSAGE'`)
 
+* `EMAIL_MESSAGE_V2` (value: `'EMAIL_MESSAGE_V2'`)
+
 * `IMAGE` (value: `'image'`)
 
 * `MEMORY` (value: `'memory'`)

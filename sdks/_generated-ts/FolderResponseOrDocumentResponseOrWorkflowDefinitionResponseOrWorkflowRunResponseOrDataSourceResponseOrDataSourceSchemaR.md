@@ -102,6 +102,9 @@ Name | Type
 `recipients` | Array&lt;string&gt;
 `ccRecipients` | Array&lt;string&gt;
 `bccRecipients` | Array&lt;string&gt;
+`receivedAt` | Date
+`ingestionState` | [MailIngestionState](MailIngestionState.md)
+`attachments` | [Array&lt;EmailAttachmentV2Response&gt;](EmailAttachmentV2Response.md)
 
 ## Example
 
@@ -206,6 +209,9 @@ const example = {
   "recipients": null,
   "ccRecipients": null,
   "bccRecipients": null,
+  "receivedAt": null,
+  "ingestionState": null,
+  "attachments": null,
 } satisfies FolderResponseOrDocumentResponseOrWorkflowDefinitionResponseOrWorkflowRunResponseOrDataSourceResponseOrDataSourceSchemaR
 
 console.log(example)

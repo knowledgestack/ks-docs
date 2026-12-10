@@ -6,6 +6,8 @@ Type of chunk content.
 
 * `TEXT` (value: `'TEXT'`)
 
+* `EMAIL` (value: `'EMAIL'`)
+
 * `TABLE` (value: `'TABLE'`)
 
 * `IMAGE` (value: `'IMAGE'`)

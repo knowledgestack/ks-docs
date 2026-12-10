@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**part_type** | **str** | Path part type | [default to 'EMAIL_MESSAGE']
+**part_type** | **str** | Path part type | [default to 'EMAIL_MESSAGE_V2']
 **id** | **UUID** |  | 
 **path_part_id** | **UUID** |  | 
 **name** | **str** | PathPart name — this PDO&#39;s own UUID, shared by every folder-listing variant. Render &#x60;&#x60;title&#x60;&#x60; instead; the name exists so path-based callers can treat the listing union uniformly. | 
@@ -101,6 +101,9 @@ Name | Type | Description | Notes
 **recipients** | **List[str]** |  | 
 **cc_recipients** | **List[str]** |  | 
 **bcc_recipients** | **List[str]** |  | 
+**received_at** | **datetime** |  | 
+**ingestion_state** | [**MailIngestionState**](MailIngestionState.md) | The body&#39;s ingestion pipeline state (read-only). | [optional] [readonly] 
+**attachments** | [**List[EmailAttachmentV2Response]**](EmailAttachmentV2Response.md) | The files under this mail, when the caller asked for them. A listing without &#x60;&#x60;include_attachments&#x60;&#x60; carries an empty list; the paperclip is whether this list is empty. | [optional] 
 
 ## Example
 

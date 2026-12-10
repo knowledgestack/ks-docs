@@ -36,6 +36,8 @@ Type of path part in the filesystem.
 
 * `EMAIL_MESSAGE` (value: `'EMAIL_MESSAGE'`)
 
+* `EMAIL_MESSAGE_V2` (value: `'EMAIL_MESSAGE_V2'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

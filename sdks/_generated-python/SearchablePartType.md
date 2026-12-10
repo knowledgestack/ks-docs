@@ -26,6 +26,8 @@ Part types that can be searched.  The same members as ``BROWSEABLE_PART_TYPES``,
 
 * `EMAIL_MESSAGE` (value: `'EMAIL_MESSAGE'`)
 
+* `EMAIL_MESSAGE_V2` (value: `'EMAIL_MESSAGE_V2'`)
+
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

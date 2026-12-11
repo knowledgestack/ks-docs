@@ -436,7 +436,7 @@ example().catch(console.error);
 
 Save Turn Responses Handler
 
-Atomically persist the main agent\&#39;s ordered responses at turn completion.
+Checkpoint completed parts or atomically finalize the ordered responses.
 
 ### Example
 

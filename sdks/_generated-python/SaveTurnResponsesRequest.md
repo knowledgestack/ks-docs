@@ -1,6 +1,6 @@
 # SaveTurnResponsesRequest
 
-An immutable terminal transcript written in one transaction.
+Checkpoint or finalize the response rows owned by a turn.
 
 ## Properties
 
@@ -8,6 +8,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **turn_id** | **UUID** |  | 
 **responses** | [**List[AssistantResponseItem]**](AssistantResponseItem.md) |  | 
+**mode** | **str** |  | [optional] [default to 'final']
+**write** | [**TurnResponseWrite**](TurnResponseWrite.md) |  | [optional] 
+**discarded_message_ids** | **List[UUID]** | Response IDs discarded by reset, or proposed by an unacknowledged reset when settling a stopped or failed turn. | [optional] 
 **notice** | [**ThreadMessageContent**](ThreadMessageContent.md) | System notice for a failed or stopped turn | [optional] 
 
 ## Example

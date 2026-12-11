@@ -500,7 +500,7 @@ Name | Type | Description  | Notes
 
 Save Turn Responses Handler
 
-Atomically persist the main agent's ordered responses at turn completion.
+Checkpoint completed parts or atomically finalize the ordered responses.
 
 ### Example
 

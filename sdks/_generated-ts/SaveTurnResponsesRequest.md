@@ -1,7 +1,7 @@
 
 # SaveTurnResponsesRequest
 
-An immutable terminal transcript written in one transaction.
+Checkpoint or finalize the response rows owned by a turn.
 
 ## Properties
 
@@ -9,6 +9,9 @@ Name | Type
 ------------ | -------------
 `turnId` | string
 `responses` | [Array&lt;AssistantResponseItem&gt;](AssistantResponseItem.md)
+`mode` | string
+`write` | [TurnResponseWrite](TurnResponseWrite.md)
+`discardedMessageIds` | Array&lt;string&gt;
 `notice` | [ThreadMessageContent](ThreadMessageContent.md)
 
 ## Example
@@ -20,6 +23,9 @@ import type { SaveTurnResponsesRequest } from '@knowledge-stack/ksapi'
 const example = {
   "turnId": null,
   "responses": null,
+  "mode": null,
+  "write": null,
+  "discardedMessageIds": null,
   "notice": null,
 } satisfies SaveTurnResponsesRequest
 

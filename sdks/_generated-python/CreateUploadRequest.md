@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **parent_path_id** | **UUID** | Parent folder path part ID (FOLDER) | 
 **name** | **str** | Document name | 
 **filename** | **str** | Original filename; its extension selects the type + size cap | 
+**ingest_until** | [**IngestUntil**](IngestUntil.md) |  | [optional] 
 **size_bytes** | **int** | Declared total size; fast-rejected against the type cap | 
 **tag_ids** | **List[UUID]** | Tags applied to the document on completion (mirrors the buffered ingest endpoints so a mixed submit tags recordings too) | [optional] 
 **workflow_run_id** | **UUID** | Workflow run this upload belongs to; attributes the resulting document to the run in the audit log. Must be sent together with workflow_definition_id, and only by an assumed identity. | [optional] 

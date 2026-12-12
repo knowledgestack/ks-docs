@@ -1,7 +1,7 @@
 
 # ZipIngestionStatusResponse
 
-Status of a ZIP fan-out: live Temporal state + per-member outcomes.  ``files`` reflects progress so far — members that have been dispatched (``workflow_id`` set), failed to dispatch (``error`` set), or were skipped as artifacts. Poll until ``temporal_status`` is terminal (e.g. ``COMPLETED``).
+Status of a ZIP fan-out: live Temporal state + per-member outcomes.  Successful members include both document IDs. A stored-only member has a null workflow ID. Per-member errors and skipped artifacts are also listed. Poll until the archive\'s ``temporal_status`` is terminal.
 
 ## Properties
 

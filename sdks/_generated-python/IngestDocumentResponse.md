@@ -6,7 +6,7 @@ Response with workflow execution details.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**workflow_id** | **str** | Temporal workflow ID | 
+**workflow_id** | **str** | Temporal ingestion ID, null for a stored-only file | 
 **document_id** | **UUID** |  | 
 **document_version_id** | **UUID** |  | 
 

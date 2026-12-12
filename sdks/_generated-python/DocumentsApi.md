@@ -749,18 +749,16 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **ingest_document**
-> IngestDocumentResponse ingest_document(file, path_part_id, name=name, tag_ids=tag_ids, idempotency_key=idempotency_key, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
+> IngestDocumentResponse ingest_document(file, path_part_id, name=name, tag_ids=tag_ids, idempotency_key=idempotency_key, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
 
 **Synchronous variant:** `ingest_document_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
 Ingest Document Handler
 
-Upload a file, create document + version, and trigger ingestion workflow.
+Store a file as a new document and version.
 
-Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in
-the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}``
-(also given in the ``Location`` header) until ``status`` is terminal (anything
-other than ``pending``/``processing``). There is no completion webhook.
+A stored-only file returns 201 with ``workflow_id=null`` when it is ready for
+download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
 
 ### Example
 
@@ -772,6 +770,7 @@ import ksapi
 from ksapi.models.chunk_type import ChunkType
 from ksapi.models.image_taxonomy import ImageTaxonomy
 from ksapi.models.ingest_document_response import IngestDocumentResponse
+from ksapi.models.ingest_until import IngestUntil
 from ksapi.models.ingestion_mode import IngestionMode
 from ksapi.rest import ApiException
 from pprint import pprint
@@ -807,6 +806,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     name = 'name_example' # str | Document name (defaults to filename) (optional)
     tag_ids = None # List[UUID] | Tag IDs applied to the created document. (optional)
     idempotency_key = 'idempotency_key_example' # str | Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409. (optional)
+    ingest_until = ksapi.IngestUntil() # IngestUntil |  (optional)
     ingestion_mode = ksapi.IngestionMode() # IngestionMode |  (optional)
     chunk_type = ksapi.ChunkType() # ChunkType |  (optional)
     secondary_taxonomy = ksapi.ImageTaxonomy() # ImageTaxonomy |  (optional)
@@ -816,7 +816,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 
     try:
         # Ingest Document Handler
-        api_response = await api_instance.ingest_document(file, path_part_id, name=name, tag_ids=tag_ids, idempotency_key=idempotency_key, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
+        api_response = await api_instance.ingest_document(file, path_part_id, name=name, tag_ids=tag_ids, idempotency_key=idempotency_key, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
         print("The response of DocumentsApi->ingest_document:\n")
         pprint(api_response)
     except Exception as e:
@@ -835,6 +835,7 @@ Name | Type | Description  | Notes
  **name** | **str**| Document name (defaults to filename) | [optional] 
  **tag_ids** | [**List[UUID]**](UUID.md)| Tag IDs applied to the created document. | [optional] 
  **idempotency_key** | **str**| Opt-in key: a repeat with the same key at the same (parent, name) replays the existing document instead of a 409. | [optional] 
+ **ingest_until** | [**IngestUntil**](IngestUntil.md)|  | [optional] 
  **ingestion_mode** | [**IngestionMode**](IngestionMode.md)|  | [optional] 
  **chunk_type** | [**ChunkType**](ChunkType.md)|  | [optional] 
  **secondary_taxonomy** | [**ImageTaxonomy**](ImageTaxonomy.md)|  | [optional] 
@@ -866,7 +867,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **ingest_document_version**
-> IngestDocumentResponse ingest_document_version(document_id, file, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
+> IngestDocumentResponse ingest_document_version(document_id, file, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
 
 **Synchronous variant:** `ingest_document_version_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -887,9 +888,8 @@ uploads the file to S3, and starts the ingestion workflow. Upon successful
 ingestion, the new version is automatically activated (set as the document's
 active_version) and the old version's Qdrant points are deactivated.
 
-Returns 201 immediately with the Temporal ``workflow_id``. Ingestion runs in
-the background — poll ``GET /v1/system-jobs/document_versions/{workflow_id}``
-(also given in the ``Location`` header) until ``status`` is terminal.
+A stored-only replacement becomes active at registration and returns
+``workflow_id=null``. For asynchronous uploads, poll the job URL in ``Location``.
 
 ### Example
 
@@ -901,6 +901,7 @@ import ksapi
 from ksapi.models.chunk_type import ChunkType
 from ksapi.models.image_taxonomy import ImageTaxonomy
 from ksapi.models.ingest_document_response import IngestDocumentResponse
+from ksapi.models.ingest_until import IngestUntil
 from ksapi.models.ingestion_mode import IngestionMode
 from ksapi.rest import ApiException
 from pprint import pprint
@@ -933,6 +934,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     api_instance = ksapi.DocumentsApi(api_client)
     document_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Document ID
     file = None # bytes | 
+    ingest_until = ksapi.IngestUntil() # IngestUntil |  (optional)
     ingestion_mode = ksapi.IngestionMode() # IngestionMode |  (optional)
     chunk_type = ksapi.ChunkType() # ChunkType |  (optional)
     secondary_taxonomy = ksapi.ImageTaxonomy() # ImageTaxonomy |  (optional)
@@ -942,7 +944,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 
     try:
         # Ingest Document Version Handler
-        api_response = await api_instance.ingest_document_version(document_id, file, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
+        api_response = await api_instance.ingest_document_version(document_id, file, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
         print("The response of DocumentsApi->ingest_document_version:\n")
         pprint(api_response)
     except Exception as e:
@@ -958,6 +960,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **document_id** | **UUID**| Document ID | 
  **file** | **bytes**|  | 
+ **ingest_until** | [**IngestUntil**](IngestUntil.md)|  | [optional] 
  **ingestion_mode** | [**IngestionMode**](IngestionMode.md)|  | [optional] 
  **chunk_type** | [**ChunkType**](ChunkType.md)|  | [optional] 
  **secondary_taxonomy** | [**ImageTaxonomy**](ImageTaxonomy.md)|  | [optional] 
@@ -989,7 +992,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **ingest_zip**
-> IngestZipResponse ingest_zip(file, path_part_id, ingestion_mode=ingestion_mode, tag_ids=tag_ids)
+> IngestZipResponse ingest_zip(file, path_part_id, ingest_until=ingest_until, ingestion_mode=ingestion_mode, tag_ids=tag_ids)
 
 **Synchronous variant:** `ingest_zip_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -1018,6 +1021,7 @@ ingest path, so run-enrollment and completion events fire per member there.
 
 ```python
 import ksapi
+from ksapi.models.ingest_until import IngestUntil
 from ksapi.models.ingest_zip_response import IngestZipResponse
 from ksapi.models.ingestion_mode import IngestionMode
 from ksapi.rest import ApiException
@@ -1051,12 +1055,13 @@ async with ksapi.ApiClient(configuration) as api_client:
     api_instance = ksapi.DocumentsApi(api_client)
     file = None # bytes | 
     path_part_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Parent path part ID (must be a FOLDER type)
+    ingest_until = ksapi.IngestUntil() # IngestUntil |  (optional)
     ingestion_mode = ksapi.IngestionMode() # IngestionMode |  (optional)
     tag_ids = None # List[UUID] | Tag IDs applied to every ingested member document. (optional)
 
     try:
         # Ingest Zip Handler
-        api_response = await api_instance.ingest_zip(file, path_part_id, ingestion_mode=ingestion_mode, tag_ids=tag_ids)
+        api_response = await api_instance.ingest_zip(file, path_part_id, ingest_until=ingest_until, ingestion_mode=ingestion_mode, tag_ids=tag_ids)
         print("The response of DocumentsApi->ingest_zip:\n")
         pprint(api_response)
     except Exception as e:
@@ -1072,6 +1077,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **file** | **bytes**|  | 
  **path_part_id** | **UUID**| Parent path part ID (must be a FOLDER type) | 
+ **ingest_until** | [**IngestUntil**](IngestUntil.md)|  | [optional] 
  **ingestion_mode** | [**IngestionMode**](IngestionMode.md)|  | [optional] 
  **tag_ids** | [**List[UUID]**](UUID.md)| Tag IDs applied to every ingested member document. | [optional] 
 

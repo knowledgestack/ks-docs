@@ -10,6 +10,7 @@ Name | Type
 `parentPathId` | string
 `name` | string
 `filename` | string
+`ingestUntil` | [IngestUntil](IngestUntil.md)
 `sizeBytes` | number
 `tagIds` | Array&lt;string&gt;
 `workflowRunId` | string
@@ -26,6 +27,7 @@ const example = {
   "parentPathId": null,
   "name": null,
   "filename": null,
+  "ingestUntil": null,
   "sizeBytes": null,
   "tagIds": null,
   "workflowRunId": null,

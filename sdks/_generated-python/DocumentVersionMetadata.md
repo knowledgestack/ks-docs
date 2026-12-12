@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **fast_plaintext_s3** | **str** | S3 URL to the fast plaintext export of the document | [optional] 
 **transcript_s3** | **str** | S3 URI of the ASR transcript JSON (per-segment start_ms/end_ms/text); null for non-media. Chunks carry timings too, but at merged-chunk granularity, so this is the only per-segment source. | [optional] 
 **hash** | **str** | Base64-encoded SHA256 hash of the uploaded source file | [optional] 
+**index_activation** | [**IndexActivation**](IndexActivation.md) |  | [optional] [readonly] 
 **pipeline_state** | [**PipelineState**](PipelineState.md) | Current state of the ingestion pipeline workflow | [optional] 
 **total_pages** | **int** | Total number of pages in the document | [optional] 
 **total_sections** | **int** | Total number of sections created | [optional] 

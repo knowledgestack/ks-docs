@@ -7,6 +7,7 @@ Pipeline execution state tracking.
 
 Name | Type
 ------------ | -------------
+`ingestUntil` | [IngestUntil](IngestUntil.md)
 `contentReadyAt` | Date
 `lastStageRetryAttempt` | number
 `status` | [PipelineStatus](PipelineStatus.md)
@@ -28,6 +29,7 @@ import type { PipelineState } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
+  "ingestUntil": null,
   "contentReadyAt": null,
   "lastStageRetryAttempt": null,
   "status": null,

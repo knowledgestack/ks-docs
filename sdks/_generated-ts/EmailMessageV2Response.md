@@ -28,6 +28,7 @@ Name | Type
 `owner` | [UserInfo](UserInfo.md)
 `createdAt` | Date
 `updatedAt` | Date
+`pinnedAt` | Date
 
 ## Example
 
@@ -58,6 +59,7 @@ const example = {
   "owner": null,
   "createdAt": null,
   "updatedAt": null,
+  "pinnedAt": null,
 } satisfies EmailMessageV2Response
 
 console.log(example)

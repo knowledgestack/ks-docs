@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **disclaimer_accepted_by** | **UUID** |  | 
 **approval_state** | [**PathPartApprovalState**](PathPartApprovalState.md) |  | 
 **owner** | [**UserInfo**](UserInfo.md) |  | [optional] 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) |  | 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 

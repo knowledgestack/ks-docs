@@ -32,6 +32,7 @@ Name | Type | Description | Notes
 **schedule_timezone** | **str** | IANA zone the schedule fires in, e.g. &#x60;&#x60;Asia/Shanghai&#x60;&#x60;. Resolved at arm time: the tenant timezone unless the caller overrode it. Null only when unscheduled. | [optional] 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) | Caller&#39;s effective rights; null on mutation responses. | [optional] 
 
 ## Example

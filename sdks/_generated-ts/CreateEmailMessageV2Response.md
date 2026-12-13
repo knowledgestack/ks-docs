@@ -28,6 +28,7 @@ Name | Type
 `owner` | [UserInfo](UserInfo.md)
 `createdAt` | Date
 `updatedAt` | Date
+`pinnedAt` | Date
 `content` | string
 `embeddingStarted` | boolean
 
@@ -60,6 +61,7 @@ const example = {
   "owner": null,
   "createdAt": null,
   "updatedAt": null,
+  "pinnedAt": null,
   "content": null,
   "embeddingStarted": null,
 } satisfies CreateEmailMessageV2Response

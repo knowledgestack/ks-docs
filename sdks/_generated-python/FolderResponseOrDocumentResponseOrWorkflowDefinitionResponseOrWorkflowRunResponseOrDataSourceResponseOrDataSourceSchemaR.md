@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 **tags** | [**List[TagResponse]**](TagResponse.md) | Tags attached to this document | [optional] 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) |  | 
 **document_type** | [**DocumentType**](DocumentType.md) |  | 
 **document_origin** | [**DocumentOrigin**](DocumentOrigin.md) |  | 

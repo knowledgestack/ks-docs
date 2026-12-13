@@ -387,7 +387,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_threads**
-> PaginatedResponseThreadResponse list_threads(parent_path_part_id=parent_path_part_id, sort_by=sort_by, title_like=title_like, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
+> PaginatedResponseThreadResponse list_threads(parent_path_part_id=parent_path_part_id, sort_by=sort_by, title_like=title_like, include_pinned=include_pinned, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
 
 **Synchronous variant:** `list_threads_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -397,6 +397,7 @@ List threads under a parent path_part.
 
 When parent_path_part_id is omitted, lists the authenticated user's
 conversation threads from /users/{user_id}/threads/.
+Each thread carries the caller's own `pinned_at`.
 
 ### Example
 
@@ -440,6 +441,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     parent_path_part_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Parent PathPart ID. Omit to list user's conversation threads. (optional)
     sort_by = ksapi.ThreadOrder() # ThreadOrder | Field to sort threads by (default: CREATED_AT) (optional)
     title_like = 'title_like_example' # str | Case-insensitive substring filter on title (optional)
+    include_pinned = True # bool | Include the threads the caller has pinned (default: true); false leaves them out (optional) (default to True)
     limit = 20 # int | Number of items per page (optional) (default to 20)
     offset = 0 # int | Number of items to skip (optional) (default to 0)
     created_after = '2013-10-20T19:20:30+01:00' # datetime | Only items created at or after this timestamp (inclusive) (optional)
@@ -450,7 +452,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 
     try:
         # List Threads Handler
-        api_response = await api_instance.list_threads(parent_path_part_id=parent_path_part_id, sort_by=sort_by, title_like=title_like, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
+        api_response = await api_instance.list_threads(parent_path_part_id=parent_path_part_id, sort_by=sort_by, title_like=title_like, include_pinned=include_pinned, limit=limit, offset=offset, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, sort_dir=sort_dir)
         print("The response of ThreadsApi->list_threads:\n")
         pprint(api_response)
     except Exception as e:
@@ -467,6 +469,7 @@ Name | Type | Description  | Notes
  **parent_path_part_id** | **UUID**| Parent PathPart ID. Omit to list user&#39;s conversation threads. | [optional] 
  **sort_by** | [**ThreadOrder**](.md)| Field to sort threads by (default: CREATED_AT) | [optional] 
  **title_like** | **str**| Case-insensitive substring filter on title | [optional] 
+ **include_pinned** | **bool**| Include the threads the caller has pinned (default: true); false leaves them out | [optional] [default to True]
  **limit** | **int**| Number of items per page | [optional] [default to 20]
  **offset** | **int**| Number of items to skip | [optional] [default to 0]
  **created_after** | **datetime**| Only items created at or after this timestamp (inclusive) | [optional] 

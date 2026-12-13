@@ -22,6 +22,7 @@ Name | Type
 `disclaimerAcceptedBy` | string
 `approvalState` | [PathPartApprovalState](PathPartApprovalState.md)
 `owner` | [UserInfo](UserInfo.md)
+`pinnedAt` | Date
 `permissions` | [ItemPermissions](ItemPermissions.md)
 `createdAt` | Date
 `updatedAt` | Date
@@ -48,6 +49,7 @@ const example = {
   "disclaimerAcceptedBy": null,
   "approvalState": null,
   "owner": null,
+  "pinnedAt": null,
   "permissions": null,
   "createdAt": null,
   "updatedAt": null,

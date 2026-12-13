@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **last_message** | [**EmailThreadLastMessage**](EmailThreadLastMessage.md) | The newest mail in this conversation, as much of it as a collapsed row needs. Served from one join rather than a request per row. Absent until the conversation holds a mail. | [optional] 
 **approval_state** | [**PathPartApprovalState**](PathPartApprovalState.md) |  | 
 **owner** | [**UserInfo**](UserInfo.md) |  | [optional] 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) |  | 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 

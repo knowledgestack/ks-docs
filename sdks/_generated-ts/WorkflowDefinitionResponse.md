@@ -33,6 +33,7 @@ Name | Type
 `scheduleTimezone` | string
 `createdAt` | Date
 `updatedAt` | Date
+`pinnedAt` | Date
 `permissions` | [ItemPermissions](ItemPermissions.md)
 
 ## Example
@@ -68,6 +69,7 @@ const example = {
   "scheduleTimezone": null,
   "createdAt": null,
   "updatedAt": null,
+  "pinnedAt": null,
   "permissions": null,
 } satisfies WorkflowDefinitionResponse
 

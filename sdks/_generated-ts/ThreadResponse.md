@@ -1,11 +1,13 @@
 
 # ThreadResponse
 
+Thread response; ``part_type`` is the listed-item discriminator.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`partType` | string
 `activeTurn` | [ActiveTurn](ActiveTurn.md)
 `id` | string
 `pathPartId` | string
@@ -16,6 +18,7 @@ Name | Type
 `owner` | [UserInfo](UserInfo.md)
 `createdAt` | Date
 `updatedAt` | Date
+`pinnedAt` | Date
 
 ## Example
 
@@ -24,6 +27,7 @@ import type { ThreadResponse } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
+  "partType": null,
   "activeTurn": null,
   "id": null,
   "pathPartId": null,
@@ -34,6 +38,7 @@ const example = {
   "owner": null,
   "createdAt": null,
   "updatedAt": null,
+  "pinnedAt": null,
 } satisfies ThreadResponse
 
 console.log(example)

@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **owner** | [**UserInfo**](UserInfo.md) | Creator, or null. | [optional] 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) | Caller&#39;s effective rights; populated on the list, detail read, and mutation responses. | [optional] 
 
 ## Example

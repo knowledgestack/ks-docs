@@ -25,6 +25,7 @@ Name | Type
 `createdAt` | Date
 `updatedAt` | Date
 `tags` | [Array&lt;TagResponse&gt;](TagResponse.md)
+`pinnedAt` | Date
 `permissions` | [ItemPermissions](ItemPermissions.md)
 `checkout` | [DocumentCheckoutResponse](DocumentCheckoutResponse.md)
 
@@ -53,6 +54,7 @@ const example = {
   "createdAt": null,
   "updatedAt": null,
   "tags": null,
+  "pinnedAt": null,
   "permissions": null,
   "checkout": null,
 } satisfies DocumentResponse

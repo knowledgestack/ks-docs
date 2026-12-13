@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **schema_name** | **str** | Real namespace in the external DB | 
 **is_default** | **bool** | True for the connection&#39;s default namespace | 
 **approval_state** | [**PathPartApprovalState**](PathPartApprovalState.md) |  | 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) |  | 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 

@@ -19,6 +19,7 @@ Name | Type
 `tableName` | string
 `columnConfig` | Array&lt;{ [key: string]: any; }&gt;
 `approvalState` | [PathPartApprovalState](PathPartApprovalState.md)
+`pinnedAt` | Date
 `permissions` | [ItemPermissions](ItemPermissions.md)
 `createdAt` | Date
 `updatedAt` | Date
@@ -42,6 +43,7 @@ const example = {
   "tableName": null,
   "columnConfig": null,
   "approvalState": null,
+  "pinnedAt": null,
   "permissions": null,
   "createdAt": null,
   "updatedAt": null,

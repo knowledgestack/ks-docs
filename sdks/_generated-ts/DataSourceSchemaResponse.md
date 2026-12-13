@@ -18,6 +18,7 @@ Name | Type
 `schemaName` | string
 `isDefault` | boolean
 `approvalState` | [PathPartApprovalState](PathPartApprovalState.md)
+`pinnedAt` | Date
 `permissions` | [ItemPermissions](ItemPermissions.md)
 `createdAt` | Date
 `updatedAt` | Date
@@ -41,6 +42,7 @@ const example = {
   "schemaName": null,
   "isDefault": null,
   "approvalState": null,
+  "pinnedAt": null,
   "permissions": null,
   "createdAt": null,
   "updatedAt": null,

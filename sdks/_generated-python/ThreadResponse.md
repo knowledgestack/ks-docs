@@ -1,10 +1,12 @@
 # ThreadResponse
 
+Thread response; ``part_type`` is the listed-item discriminator.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**part_type** | **str** | Path part type | [optional] [default to 'THREAD']
 **active_turn** | [**ActiveTurn**](ActiveTurn.md) |  | [optional] 
 **id** | **UUID** | Thread ID | 
 **path_part_id** | **UUID** | PathPart ID | 
@@ -15,6 +17,7 @@ Name | Type | Description | Notes
 **owner** | [**UserInfo**](UserInfo.md) | Current owner (creator) of the thread, or null if unowned. | [optional] 
 **created_at** | **datetime** | Creation timestamp | 
 **updated_at** | **datetime** | Last update timestamp | 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 
 ## Example
 

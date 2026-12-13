@@ -24,6 +24,7 @@ Name | Type
 `owner` | [UserInfo](UserInfo.md)
 `createdAt` | Date
 `updatedAt` | Date
+`pinnedAt` | Date
 `permissions` | [ItemPermissions](ItemPermissions.md)
 
 ## Example
@@ -50,6 +51,7 @@ const example = {
   "owner": null,
   "createdAt": null,
   "updatedAt": null,
+  "pinnedAt": null,
   "permissions": null,
 } satisfies SkillResponse
 

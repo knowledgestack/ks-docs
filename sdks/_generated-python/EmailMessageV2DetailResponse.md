@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **owner** | [**UserInfo**](UserInfo.md) |  | [optional] 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
+**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **content** | **str** | This message&#39;s own words as text, without the conversation it quotes. This is also what retrieval reads. Empty for a mail stored without a body at all. | 
 
 ## Example

@@ -326,11 +326,11 @@ example().catch(console.error);
 
 ## listThreads
 
-> PaginatedResponseThreadResponse listThreads(parentPathPartId, sortBy, titleLike, limit, offset, createdAfter, createdBefore, updatedAfter, updatedBefore, sortDir)
+> PaginatedResponseThreadResponse listThreads(parentPathPartId, sortBy, titleLike, includePinned, limit, offset, createdAfter, createdBefore, updatedAfter, updatedBefore, sortDir)
 
 List Threads Handler
 
-List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user\&#39;s conversation threads from /users/{user_id}/threads/.
+List threads under a parent path_part.  When parent_path_part_id is omitted, lists the authenticated user\&#39;s conversation threads from /users/{user_id}/threads/. Each thread carries the caller\&#39;s own &#x60;pinned_at&#x60;.
 
 ### Example
 
@@ -358,6 +358,8 @@ async function example() {
     sortBy: ...,
     // string | Case-insensitive substring filter on title (optional)
     titleLike: titleLike_example,
+    // boolean | Include the threads the caller has pinned (default: true); false leaves them out (optional)
+    includePinned: true,
     // number | Number of items per page (optional)
     limit: 56,
     // number | Number of items to skip (optional)
@@ -394,6 +396,7 @@ example().catch(console.error);
 | **parentPathPartId** | `string` | Parent PathPart ID. Omit to list user\&#39;s conversation threads. | [Optional] [Defaults to `undefined`] |
 | **sortBy** | `ThreadOrder` | Field to sort threads by (default: CREATED_AT) | [Optional] [Defaults to `undefined`] [Enum: CREATED_AT, UPDATED_AT] |
 | **titleLike** | `string` | Case-insensitive substring filter on title | [Optional] [Defaults to `undefined`] |
+| **includePinned** | `boolean` | Include the threads the caller has pinned (default: true); false leaves them out | [Optional] [Defaults to `true`] |
 | **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
 | **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |
 | **createdAfter** | `Date` | Only items created at or after this timestamp (inclusive) | [Optional] [Defaults to `undefined`] |

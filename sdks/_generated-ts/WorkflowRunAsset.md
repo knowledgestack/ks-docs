@@ -14,6 +14,8 @@ Name | Type
 `materializedPath` | string
 `approvalState` | [PathPartApprovalState](PathPartApprovalState.md)
 `origin` | [InputOrigin](InputOrigin.md)
+`publication` | [OutputPublication](OutputPublication.md)
+`status` | [OutputStatus](OutputStatus.md)
 
 ## Example
 
@@ -29,6 +31,8 @@ const example = {
   "materializedPath": null,
   "approvalState": null,
   "origin": null,
+  "publication": null,
+  "status": null,
 } satisfies WorkflowRunAsset
 
 console.log(example)

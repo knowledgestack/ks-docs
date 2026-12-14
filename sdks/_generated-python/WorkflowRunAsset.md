@@ -13,6 +13,8 @@ Name | Type | Description | Notes
 **materialized_path** | **str** |  | 
 **approval_state** | [**PathPartApprovalState**](PathPartApprovalState.md) |  | 
 **origin** | [**InputOrigin**](InputOrigin.md) |  | [optional] 
+**publication** | [**OutputPublication**](OutputPublication.md) | Where an output was published, or why its automatic publish failed. &#x60;&#x60;null&#x60;&#x60; when it has no live copy and no failure, and on input assets. The copy&#39;s ids are null when the caller cannot read it. | [optional] 
+**status** | [**OutputStatus**](OutputStatus.md) |  | [optional] 
 
 ## Example
 

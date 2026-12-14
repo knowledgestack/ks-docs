@@ -13,6 +13,7 @@ All URIs are relative to *http://localhost:8000*
 | [**getDocumentVersion**](DocumentVersionsApi.md#getdocumentversion) | **GET** /v1/document_versions/{version_id} | Get Document Version Handler |
 | [**getDocumentVersionContents**](DocumentVersionsApi.md#getdocumentversioncontents) | **GET** /v1/document_versions/{version_id}/contents | Get Document Version Contents Handler |
 | [**getDocumentVersionDiff**](DocumentVersionsApi.md#getdocumentversiondiff) | **GET** /v1/document_versions/{version_id}/diff | Get Document Version Diff Handler |
+| [**listCitedDocuments**](DocumentVersionsApi.md#listciteddocuments) | **GET** /v1/document_versions/{version_id}/cited_documents | List Cited Documents Handler |
 | [**listDocumentVersions**](DocumentVersionsApi.md#listdocumentversions) | **GET** /v1/document_versions | List Document Versions Handler |
 | [**updateDocumentVersionMetadata**](DocumentVersionsApi.md#updatedocumentversionmetadata) | **PATCH** /v1/document_versions/{version_id}/metadata | Update Document Version Metadata Handler |
 
@@ -24,7 +25,7 @@ All URIs are relative to *http://localhost:8000*
 
 Attach Cited Asset Handler
 
-Store the agent\&#39;s cited copy of a version\&#39;s source as its cited_source_s3 sibling.  The clean &#x60;&#x60;source_s3&#x60;&#x60; is untouched — chunking, the FE viewer, and downloads keep using it and render citations from &#x60;&#x60;citation_anchors&#x60;&#x60;. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (&#x60;&#x60;ks_download_to_sandbox&#x60;&#x60;) so a follow-up chat re-extracts anchors instead of losing them. Requires write access to the version.
+Store the agent\&#39;s cited copy of a version\&#39;s source as its cited_source_s3 sibling.  The clean &#x60;&#x60;source_s3&#x60;&#x60; is untouched — chunking, the FE viewer, and downloads keep using it and render citations from &#x60;&#x60;citation_anchors&#x60;&#x60;. The cited copy (KS Citation comments intact) is read only by the agent edit round-trip (&#x60;&#x60;ks_download_to_sandbox&#x60;&#x60;) so a follow-up chat re-extracts anchors instead of losing them. Each attach stores a new object and deletes the cited copy it replaces. Requires write access to the version; refused with 409 while the document is approved, since its citations are what was approved.
 
 ### Example
 
@@ -697,6 +698,87 @@ example().catch(console.error);
 ### Return type
 
 [**VersionDiffResponse**](VersionDiffResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listCitedDocuments
+
+> PaginatedResponseCitedDocumentResponse listCitedDocuments(versionId, limit, offset)
+
+List Cited Documents Handler
+
+List the documents this version cites, most cited first, then by name.  Answers \&quot;what was this written from, and is it still current?\&quot;. Each cited document the caller may open appears once under its current name and path, with whether it has been replaced (&#x60;&#x60;newer_version_available&#x60;&#x60;) or a cited passage edited (&#x60;&#x60;cited_text_edited&#x60;&#x60;) since. Trashed and unreadable sources are left out of both &#x60;&#x60;items&#x60;&#x60; and &#x60;&#x60;total&#x60;&#x60;; the version\&#39;s citations still show them masked.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DocumentVersionsApi,
+} from '@knowledge-stack/ksapi';
+import type { ListCitedDocumentsRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DocumentVersionsApi(config);
+
+  const body = {
+    // string
+    versionId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // number | Number of items per page (optional)
+    limit: 56,
+    // number | Number of items to skip (optional)
+    offset: 56,
+  } satisfies ListCitedDocumentsRequest;
+
+  try {
+    const data = await api.listCitedDocuments(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **versionId** | `string` |  | [Defaults to `undefined`] |
+| **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
+| **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |
+
+### Return type
+
+[**PaginatedResponseCitedDocumentResponse**](PaginatedResponseCitedDocumentResponse.md)
 
 ### Authorization
 

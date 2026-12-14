@@ -331,11 +331,11 @@ example().catch(console.error);
 
 ## deleteTenantUser
 
-> deleteTenantUser(tenantId, userId)
+> deleteTenantUser(tenantId, userId, publishedCopies)
 
 Delete Tenant User Handler
 
-Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync.
+Remove a user from a tenant (hard delete).  Only non-directory-synced users can be removed. Directory-synced users must be managed via directory sync. Removal purges the user\&#39;s personal space. When runs there have outputs with live published copies outside it, the admin chooses with &#x60;&#x60;published_copies&#x60;&#x60;: &#x60;&#x60;keep&#x60;&#x60; leaves the copies in the knowledge base, &#x60;&#x60;delete&#x60;&#x60; moves them to the trash. Without a choice: 409 &#x60;&#x60;has_published_copy&#x60;&#x60;, listing every copy (where it is and its output); nothing changes. When &#x60;&#x60;delete&#x60;&#x60; cannot move a copy to the trash, the request fails with that copy\&#39;s error (409 &#x60;&#x60;sealed&#x60;&#x60; for an approved folder above it) and nothing changes.
 
 ### Example
 
@@ -361,6 +361,8 @@ async function example() {
     tenantId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // string
     userId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // PublishedCopiesChoice | What a permanent delete does with the live published copies of the run outputs it removes: \'keep\' leaves them in the knowledge base as they are, without their link to the run; \'delete\' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 \'has_published_copy\', whose \'published_copies\' lists them. (optional)
+    publishedCopies: ...,
   } satisfies DeleteTenantUserRequest;
 
   try {
@@ -382,6 +384,7 @@ example().catch(console.error);
 |------------- | ------------- | ------------- | -------------|
 | **tenantId** | `string` |  | [Defaults to `undefined`] |
 | **userId** | `string` |  | [Defaults to `undefined`] |
+| **publishedCopies** | `PublishedCopiesChoice` | What a permanent delete does with the live published copies of the run outputs it removes: \&#39;keep\&#39; leaves them in the knowledge base as they are, without their link to the run; \&#39;delete\&#39; moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 \&#39;has_published_copy\&#39;, whose \&#39;published_copies\&#39; lists them. | [Optional] [Defaults to `undefined`] [Enum: keep, delete] |
 
 ### Return type
 

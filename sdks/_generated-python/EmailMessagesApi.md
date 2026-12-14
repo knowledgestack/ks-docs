@@ -18,6 +18,11 @@ Method | HTTP request | Description
 
 Create Email Message Handler
 
+Store one mail under a conversation or folder the caller can write to.
+
+A person's mail under an approved folder, or below one, returns 409
+``sealed``; a mailbox sync still files its mail there.
+
 ### Example
 
 * Api Key Authentication (cookieAuth):
@@ -125,6 +130,11 @@ Name | Type | Description  | Notes
 **Synchronous variant:** `delete_email_message_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
 Delete Email Message Handler
+
+Move a mail and its attachments to trash.
+
+A person's mail under an approved folder, or below one, returns 409
+``sealed``; the mailbox sync's own removals do not come through here.
 
 ### Example
 

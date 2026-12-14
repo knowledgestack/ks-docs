@@ -97,7 +97,7 @@ example().catch(console.error);
 
 Create Api Connection Handler
 
-Create a connection under a writable folder (Admin/Owner; egress on).
+Create a connection under a writable folder (Admin/Owner; egress on).  Under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;.
 
 ### Example
 
@@ -172,7 +172,7 @@ example().catch(console.error);
 
 Delete Api Connection Handler
 
-Move a connection to trash; requires &#x60;&#x60;can_delete&#x60;&#x60;.
+Move a connection to trash; requires &#x60;&#x60;can_delete&#x60;&#x60;.  One an approved folder holds, or one below it, returns 409 &#x60;&#x60;sealed&#x60;&#x60;, as a folder there does.
 
 ### Example
 
@@ -400,7 +400,7 @@ example().catch(console.error);
 
 Update Api Connection Handler
 
-Update a connection; changing its egress envelope needs Admin/Owner.
+Update a connection; changing its egress envelope needs Admin/Owner.  A move into an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;, and so does renaming or moving out a connection an approved folder holds.
 
 ### Example
 

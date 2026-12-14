@@ -113,6 +113,8 @@ Create Api Connection Handler
 
 Create a connection under a writable folder (Admin/Owner; egress on).
 
+Under an approved folder, or below one, returns 409 ``sealed``.
+
 ### Example
 
 * Api Key Authentication (cookieAuth):
@@ -202,6 +204,9 @@ Name | Type | Description  | Notes
 Delete Api Connection Handler
 
 Move a connection to trash; requires ``can_delete``.
+
+One an approved folder holds, or one below it, returns 409 ``sealed``, as
+a folder there does.
 
 ### Example
 
@@ -469,6 +474,9 @@ Name | Type | Description  | Notes
 Update Api Connection Handler
 
 Update a connection; changing its egress envelope needs Admin/Owner.
+
+A move into an approved folder, or below one, returns 409 ``sealed``, and so
+does renaming or moving out a connection an approved folder holds.
 
 ### Example
 

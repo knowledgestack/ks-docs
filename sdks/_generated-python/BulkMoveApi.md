@@ -16,8 +16,9 @@ Bulk Move Handler
 
 Move the selected folders and documents into ``target_folder_id``.
 
-The destination is checked once up front — an invalid target returns ``400``
-and a target the caller cannot write returns ``403``, before any item moves.
+The destination is checked once up front — an invalid target returns ``400``,
+a target the caller cannot write returns ``403`` and one an approval seals
+returns ``409`` ``sealed``, before any item moves.
 Each source then moves in its own transaction; items the caller may not
 write, that are sealed, held by another user, that would form a cycle, hit a
 name collision, or sit inside another selected folder land in ``failed`` with

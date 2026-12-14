@@ -18,6 +18,8 @@ All URIs are relative to *http://localhost:8000*
 
 Create Email Message V2 Handler
 
+Store one mail under a folder or thread the caller can write to.  A person\&#39;s mail under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;; a mailbox sync still files its mail there.
+
 ### Example
 
 ```ts
@@ -123,6 +125,8 @@ example().catch(console.error);
 > deleteEmailMessageV2(messageId)
 
 Delete Email Message V2 Handler
+
+Move a mail and its attachments to trash.  A person\&#39;s mail under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;; the mailbox sync\&#39;s own removals do not come through here.
 
 ### Example
 
@@ -270,7 +274,7 @@ example().catch(console.error);
 
 Store one uploaded .msg/.eml as a mail
 
-Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by &#x60;&#x60;MAX_UPLOAD_BYTES&#x60;&#x60; — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail.
+Parse one mail file and store it, through the same path as a posted one.  The file is read into memory — one mail is bounded by &#x60;&#x60;MAX_UPLOAD_BYTES&#x60;&#x60; — and a file the parser cannot read is refused here rather than stored as an attachment under some other mail. Under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;.
 
 ### Example
 

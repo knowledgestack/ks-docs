@@ -11,6 +11,7 @@ Name | Type
 `name` | string
 `autoStart` | boolean
 `userMessage` | string
+`autoPublish` | boolean
 
 ## Example
 
@@ -23,6 +24,7 @@ const example = {
   "name": null,
   "autoStart": null,
   "userMessage": null,
+  "autoPublish": null,
 } satisfies UpdateWorkflowRunRequest
 
 console.log(example)

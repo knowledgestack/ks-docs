@@ -23,8 +23,8 @@ Bulk Rerun Dv Workflows Handler
 
 Re-run ingestion for the selected document versions, reporting per item.
 
-``not_found``: missing, trashed, never ingested or without its stored
-source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still
+``not_found``: missing, trashed, never ingested (a workflow run's draft
+output) or without its stored source; ``forbidden``: no ``can_write``; ``in_progress_workflow``: still
 pending/processing; ``already_ingested``: completed;
 ``unsupported_document_type``: a type that is no longer ingested;
 ``superseded``: a newer version of the document exists. More than 200 ids

@@ -111,15 +111,31 @@ Set Path Part Approval Handler
 
 Set the approval state on a path_part.
 
-| current ↓ / target → | pending                  | approved                 |
-| -------------------- | ------------------------ | ------------------------ |
-| not_required         | 200 request              | 409                      |
-| pending              | 200 (returns current row)| 200 approve              |
-| approved             | 200 unapprove            | 200 (returns current row)|
+| current ↓ / target → | pending                     | approved                 |
+| -------------------- | --------------------------- | ------------------------ |
+| not_required         | 200 request (409 for a run) | 409                      |
+| pending              | 200 (returns current row)   | 200 approve              |
+| approved             | 200 unapprove               | 200 (returns current row)|
 
 ``reason`` is forwarded to whichever service method handles the
 transition and persisted on the audit row (for ``approved``) or
 captured in the corresponding event payload (for ``pending``).
+
+For a USER, requesting needs write access and approving and unapproving
+need approve access; OWNER and ADMIN bypass path permissions. Unapproving
+is for OWNER/ADMIN and the recorded reviewer. Unapproving a published
+copy unpublishes it, so it is for whoever may unpublish its output:
+OWNER/ADMIN, anyone with approve access to the output, the copy's
+reviewer (the output's approver, or the publisher of an output that
+needed no approval) and the copy's publisher, who need no approve grant.
+Agents can neither approve nor unapprove. A workflow run cannot be
+requested (409, after the access check): it is put up for approval when
+it completes, if its workflow requires approval.
+
+Approving an output of a run that auto-publishes then publishes it.
+Unapproving a run output, a run (with its approved outputs) or a published
+copy moves the copy to the trash and unlinks it, so the output can be
+edited and published again.
 
 ### Example
 

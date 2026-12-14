@@ -15,6 +15,7 @@ All URIs are relative to *http://localhost:8000*
 | [**ingestDocument**](DocumentsApi.md#ingestdocument) | **POST** /v1/documents/ingest | Ingest Document Handler |
 | [**ingestDocumentVersion**](DocumentsApi.md#ingestdocumentversion) | **POST** /v1/documents/{document_id}/ingest | Ingest Document Version Handler |
 | [**ingestZip**](DocumentsApi.md#ingestzip) | **POST** /v1/documents/ingest-zip | Ingest Zip Handler |
+| [**listCitingDocuments**](DocumentsApi.md#listcitingdocuments) | **GET** /v1/documents/{document_id}/citing_documents | List Citing Documents Handler |
 | [**listDocuments**](DocumentsApi.md#listdocuments) | **GET** /v1/documents | List Documents Handler |
 | [**listRecentDocuments**](DocumentsApi.md#listrecentdocuments) | **GET** /v1/documents/recent | List Recent Documents Handler |
 | [**updateDocument**](DocumentsApi.md#updatedocumentoperation) | **PATCH** /v1/documents/{document_id} | Update Document Handler |
@@ -103,7 +104,7 @@ example().catch(console.error);
 
 Complete Document Upload Handler
 
-Assemble the uploaded parts, create the document, and start ingestion.
+Assemble the uploaded parts, create the document, and start ingestion.  A stored-only file returns &#x60;&#x60;workflow_id&#x3D;null&#x60;&#x60; and no &#x60;&#x60;Location&#x60;&#x60; header. A folder approved since the upload opened returns 409 &#x60;&#x60;sealed&#x60;&#x60; before the parts are assembled, so the upload can still be completed after an unapproval, or aborted.
 
 ### Example
 
@@ -178,7 +179,7 @@ example().catch(console.error);
 
 Create Document Handler
 
-Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created.
+Create a new document with initial v0 version.  The document is created as a child of the specified parent folder. An initial version (v0) is automatically created. Into an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;; in a workflow run waiting for approval, the document waits for approval too.
 
 ### Example
 
@@ -253,7 +254,7 @@ example().catch(console.error);
 
 Create Document Upload Handler
 
-Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque &#x60;&#x60;upload_token&#x60;&#x60;. Stream the file as parts to &#x60;&#x60;PUT /v1/documents/uploads/parts/{part_number}&#x60;&#x60; (every part except the last at least 5 MiB), then &#x60;&#x60;POST /v1/documents/uploads/complete&#x60;&#x60;. A dropped part is re-sent alone — &#x60;&#x60;GET /v1/documents/uploads/parts&#x60;&#x60; reports what landed.
+Begin a resumable multipart upload for a large file (audio/video/…).  Returns an opaque &#x60;&#x60;upload_token&#x60;&#x60;. Stream the file as parts to &#x60;&#x60;PUT /v1/documents/uploads/parts/{part_number}&#x60;&#x60; (every part except the last at least 5 MiB), then &#x60;&#x60;POST /v1/documents/uploads/complete&#x60;&#x60;. A dropped part is re-sent alone — &#x60;&#x60;GET /v1/documents/uploads/parts&#x60;&#x60; reports what landed. Into an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60; here, before any part is sent, and again at &#x60;&#x60;complete&#x60;&#x60; if it was approved meanwhile. A retry whose &#x60;&#x60;idempotency_key&#x60;&#x60; matches a document that landed before the approval is let through, and &#x60;&#x60;complete&#x60;&#x60; replays that document.
 
 ### Example
 
@@ -328,7 +329,7 @@ example().catch(console.error);
 
 Delete Document Handler
 
-Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via &#x60;&#x60;POST /v1/documents/{id}/checkout&#x60;&#x60; first; otherwise this returns 409 Conflict (\&quot;A document checkout is required to edit this document.\&quot;).
+Move a document and all its contents to trash.  Requires an active document checkout held by the caller. Acquire one via &#x60;&#x60;POST /v1/documents/{id}/checkout&#x60;&#x60; first; otherwise this returns 409 Conflict (\&quot;A document checkout is required to edit this document.\&quot;).  A published copy is approved, and a run output whose published copy is live is sealed by it, so both answer 409 &#x60;&#x60;sealed&#x60;&#x60; here: unpublish the output, or unapprove it or the copy, first. Trashing a folder above a copy unlinks it from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.
 
 ### Example
 
@@ -632,7 +633,7 @@ example().catch(console.error);
 
 Ingest Document Handler
 
-Store a file as a new document and version.  A stored-only file returns 201 with &#x60;&#x60;workflow_id&#x3D;null&#x60;&#x60; when it is ready for download. For asynchronous uploads, poll the ingestion status URL in &#x60;&#x60;Location&#x60;&#x60;.
+Store a file as a new document and version.  A stored-only file returns 201 with &#x60;&#x60;workflow_id&#x3D;null&#x60;&#x60; when it is ready for download. For asynchronous uploads, poll the ingestion status URL in &#x60;&#x60;Location&#x60;&#x60;. Into an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60; before anything is stored; &#x60;&#x60;sealed_by&#x60;&#x60; names it.
 
 ### Example
 
@@ -727,7 +728,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Successful Response |  * Location - Poll this ingestion-status resource until the pipeline reaches a terminal state. <br>  |
+| **201** | Successful Response |  * Location - Poll this ingestion-status resource until the pipeline reaches a terminal state. Absent for a stored-only file, which starts no ingestion. <br>  |
 | **422** | Validation Error |  -  |
 | **0** | Error response. |  -  |
 
@@ -826,7 +827,7 @@ example().catch(console.error);
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | Successful Response |  * Location - Poll this ingestion-status resource until the pipeline reaches a terminal state. <br>  |
+| **201** | Successful Response |  * Location - Poll this ingestion-status resource until the pipeline reaches a terminal state. Absent for a stored-only file, which starts no ingestion. <br>  |
 | **422** | Validation Error |  -  |
 | **0** | Error response. |  -  |
 
@@ -839,7 +840,7 @@ example().catch(console.error);
 
 Ingest Zip Handler
 
-Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (&#x60;&#x60;report.zip&#x60;&#x60; -&gt; &#x60;&#x60;report/&#x60;&#x60;), with the ZIP\&#39;s directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out &#x60;&#x60;workflow_id&#x60;&#x60; (poll &#x60;&#x60;GET /v1/system-jobs/zip-ingestions/{workflow_id}&#x60;&#x60; for per-member outcomes). &#x60;&#x60;skipped&#x60;&#x60; carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and &#x60;&#x60;workflow_id&#x60;&#x60; is null.  Whole-archive failures (not a ZIP, zip-bomb, &gt;500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there.
+Upload a ZIP archive; ingest each member asynchronously via a fan-out.  The whole archive nests under a single FOLDER named after the ZIP file (&#x60;&#x60;report.zip&#x60;&#x60; -&gt; &#x60;&#x60;report/&#x60;&#x60;), with the ZIP\&#39;s directory structure mirrored beneath it as FOLDER PathParts — all created synchronously. Returns 202 with the fan-out &#x60;&#x60;workflow_id&#x60;&#x60; (poll &#x60;&#x60;GET /v1/system-jobs/zip-ingestions/{workflow_id}&#x60;&#x60; for per-member outcomes). &#x60;&#x60;skipped&#x60;&#x60; carries OS artifacts (skipped) and the members rejected up front (nested archive, empty, over the size cap) as errors; with nothing left to ingest no workflow starts and &#x60;&#x60;workflow_id&#x60;&#x60; is null.  Whole-archive failures (not a ZIP, zip-bomb, &gt;500 files) return 400 before any DB writes; a re-upload whose ZIP-named folder already exists returns 409. Failures of accepted members (for example an unsupported file type) surface in the polled workflow results, not in this response. Each member reuses the single-file ingest path, so run-enrollment and completion events fire per member there. Into an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60; before any folder is created.
 
 ### Example
 
@@ -914,6 +915,87 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **202** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## listCitingDocuments
+
+> PaginatedResponseCitingDocumentResponse listCitingDocuments(documentId, limit, offset)
+
+List Citing Documents Handler
+
+List the documents whose citations name this one, newest citation first.  Answers \&quot;what was written from this document?\&quot;. Every version of a citing document counts; &#x60;&#x60;current_version_cites&#x60;&#x60; says whether its active version still does, since a re-upload outside the agent records no citations. Like search, it lists only documents in &#x60;&#x60;/shared&#x60;&#x60; and the caller\&#39;s own folder that they may read, for every role. Documents outside that, trashed documents, the document itself and documents inside a workflow run are left out of both &#x60;&#x60;items&#x60;&#x60; and &#x60;&#x60;total&#x60;&#x60;. Only agent-written documents record citations.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DocumentsApi,
+} from '@knowledge-stack/ksapi';
+import type { ListCitingDocumentsRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DocumentsApi(config);
+
+  const body = {
+    // string
+    documentId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // number | Number of items per page (optional)
+    limit: 56,
+    // number | Number of items to skip (optional)
+    offset: 56,
+  } satisfies ListCitingDocumentsRequest;
+
+  try {
+    const data = await api.listCitingDocuments(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **documentId** | `string` |  | [Defaults to `undefined`] |
+| **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
+| **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |
+
+### Return type
+
+[**PaginatedResponseCitingDocumentResponse**](PaginatedResponseCitingDocumentResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
 | **422** | Validation Error |  -  |
 | **0** | Error response. |  -  |
 
@@ -1115,7 +1197,7 @@ example().catch(console.error);
 
 Update Document Handler
 
-Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide &#x60;name&#x60; field. To move: provide &#x60;parent_path_part_id&#x60; field. To change active version: provide &#x60;active_version_id&#x60; field. To toggle Qdrant exclusion: provide &#x60;exclude_from_qdrant&#x60; field. Any combination can be sent in a single request.
+Update a document (rename, move, change active version, Qdrant exclusion).  To rename: provide &#x60;name&#x60; field. To move: provide &#x60;parent_path_part_id&#x60; field. To change active version: provide &#x60;active_version_id&#x60; field. To toggle Qdrant exclusion: provide &#x60;exclude_from_qdrant&#x60; field. Any combination can be sent in a single request.  A move into an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;; &#x60;&#x60;sealed_by&#x60;&#x60; names the approved folder.
 
 ### Example
 

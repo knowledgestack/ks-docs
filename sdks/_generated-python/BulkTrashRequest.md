@@ -7,6 +7,7 @@ Restore or permanently delete the selected trashed objects by PDO id.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **object_ids** | **List[UUID]** |  | [optional] 
+**published_copies** | [**PublishedCopiesChoice**](PublishedCopiesChoice.md) |  | [optional] 
 
 ## Example
 

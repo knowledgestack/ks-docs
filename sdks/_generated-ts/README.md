@@ -54,7 +54,7 @@ Below this line is auto-generated reference content.
 
 ---
 
-# @knowledge-stack/ksapi@3.46.2
+# @knowledge-stack/ksapi@3.47.0
 
 A TypeScript SDK client for the localhost API.
 
@@ -199,6 +199,7 @@ All URIs are relative to *http://localhost:8000*
 *DocumentVersionsApi* | [**getDocumentVersion**](docs/DocumentVersionsApi.md#getdocumentversion) | **GET** /v1/document_versions/{version_id} | Get Document Version Handler
 *DocumentVersionsApi* | [**getDocumentVersionContents**](docs/DocumentVersionsApi.md#getdocumentversioncontents) | **GET** /v1/document_versions/{version_id}/contents | Get Document Version Contents Handler
 *DocumentVersionsApi* | [**getDocumentVersionDiff**](docs/DocumentVersionsApi.md#getdocumentversiondiff) | **GET** /v1/document_versions/{version_id}/diff | Get Document Version Diff Handler
+*DocumentVersionsApi* | [**listCitedDocuments**](docs/DocumentVersionsApi.md#listciteddocuments) | **GET** /v1/document_versions/{version_id}/cited_documents | List Cited Documents Handler
 *DocumentVersionsApi* | [**listDocumentVersions**](docs/DocumentVersionsApi.md#listdocumentversions) | **GET** /v1/document_versions | List Document Versions Handler
 *DocumentVersionsApi* | [**updateDocumentVersionMetadata**](docs/DocumentVersionsApi.md#updatedocumentversionmetadata) | **PATCH** /v1/document_versions/{version_id}/metadata | Update Document Version Metadata Handler
 *DocumentsApi* | [**abortDocumentUpload**](docs/DocumentsApi.md#abortdocumentupload) | **DELETE** /v1/documents/uploads | Abort Document Upload Handler
@@ -212,6 +213,7 @@ All URIs are relative to *http://localhost:8000*
 *DocumentsApi* | [**ingestDocument**](docs/DocumentsApi.md#ingestdocument) | **POST** /v1/documents/ingest | Ingest Document Handler
 *DocumentsApi* | [**ingestDocumentVersion**](docs/DocumentsApi.md#ingestdocumentversion) | **POST** /v1/documents/{document_id}/ingest | Ingest Document Version Handler
 *DocumentsApi* | [**ingestZip**](docs/DocumentsApi.md#ingestzip) | **POST** /v1/documents/ingest-zip | Ingest Zip Handler
+*DocumentsApi* | [**listCitingDocuments**](docs/DocumentsApi.md#listcitingdocuments) | **GET** /v1/documents/{document_id}/citing_documents | List Citing Documents Handler
 *DocumentsApi* | [**listDocuments**](docs/DocumentsApi.md#listdocuments) | **GET** /v1/documents | List Documents Handler
 *DocumentsApi* | [**listRecentDocuments**](docs/DocumentsApi.md#listrecentdocuments) | **GET** /v1/documents/recent | List Recent Documents Handler
 *DocumentsApi* | [**updateDocument**](docs/DocumentsApi.md#updatedocumentoperation) | **PATCH** /v1/documents/{document_id} | Update Document Handler
@@ -408,11 +410,13 @@ All URIs are relative to *http://localhost:8000*
 *WorkflowRunsApi* | [**getWorkflowRun**](docs/WorkflowRunsApi.md#getworkflowrun) | **GET** /v1/workflow-runs/{run_id} | Get Workflow Run Handler
 *WorkflowRunsApi* | [**getWorkflowRunsSummary**](docs/WorkflowRunsApi.md#getworkflowrunssummary) | **GET** /v1/workflow-runs/summary | Get Workflow Runs Summary Handler
 *WorkflowRunsApi* | [**listWorkflowRunsForTenant**](docs/WorkflowRunsApi.md#listworkflowrunsfortenant) | **GET** /v1/workflow-runs | List Workflow Runs For Tenant Handler
+*WorkflowRunsApi* | [**publishWorkflowRunOutput**](docs/WorkflowRunsApi.md#publishworkflowrunoutput) | **POST** /v1/workflow-runs/{run_id}/outputs/{document_id}/publish | Publish Workflow Run Output Handler
 *WorkflowRunsApi* | [**resumeWorkflowRun**](docs/WorkflowRunsApi.md#resumeworkflowrun) | **POST** /v1/workflow-runs/{run_id}/resume | Resume Workflow Run Handler
 *WorkflowRunsApi* | [**retryWorkflowRun**](docs/WorkflowRunsApi.md#retryworkflowrun) | **POST** /v1/workflow-runs/{run_id}/retry | Retry Workflow Run Handler
 *WorkflowRunsApi* | [**setWorkflowRunApproval**](docs/WorkflowRunsApi.md#setworkflowrunapprovaloperation) | **POST** /v1/workflow-runs/{run_id}/approval | Set Workflow Run Approval Handler
 *WorkflowRunsApi* | [**startWorkflowRun**](docs/WorkflowRunsApi.md#startworkflowrunoperation) | **POST** /v1/workflow-runs/{run_id}/start | Start Workflow Run Handler
 *WorkflowRunsApi* | [**stopWorkflowRun**](docs/WorkflowRunsApi.md#stopworkflowrun) | **POST** /v1/workflow-runs/{run_id}/stop | Stop Workflow Run Handler
+*WorkflowRunsApi* | [**unpublishWorkflowRunOutput**](docs/WorkflowRunsApi.md#unpublishworkflowrunoutput) | **DELETE** /v1/workflow-runs/{run_id}/outputs/{document_id}/publish | Unpublish Workflow Run Output Handler
 *WorkflowRunsApi* | [**updateWorkflowRun**](docs/WorkflowRunsApi.md#updateworkflowrunoperation) | **PATCH** /v1/workflow-runs/{run_id} | Update Workflow Run Handler
 *WorkflowRunsApi* | [**workflowRunCallback**](docs/WorkflowRunsApi.md#workflowruncallbackoperation) | **POST** /v1/workflow-runs/{run_id}/callback | Workflow Run Callback Handler
 
@@ -480,7 +484,10 @@ All URIs are relative to *http://localhost:8000*
 - [ChunkSearchRequest](docs/ChunkSearchRequest.md)
 - [ChunkType](docs/ChunkType.md)
 - [Citation](docs/Citation.md)
+- [CitationSourceState](docs/CitationSourceState.md)
 - [CitedChunk](docs/CitedChunk.md)
+- [CitedDocumentResponse](docs/CitedDocumentResponse.md)
+- [CitingDocumentResponse](docs/CitingDocumentResponse.md)
 - [ClearVersionContentsResponse](docs/ClearVersionContentsResponse.md)
 - [CloneWorkflowRunRequest](docs/CloneWorkflowRunRequest.md)
 - [ColumnConfig](docs/ColumnConfig.md)
@@ -544,6 +551,7 @@ All URIs are relative to *http://localhost:8000*
 - [DisplayNameFormat](docs/DisplayNameFormat.md)
 - [DissolveSectionResponse](docs/DissolveSectionResponse.md)
 - [DocEditPart](docs/DocEditPart.md)
+- [DocumentApproval](docs/DocumentApproval.md)
 - [DocumentBlockChange](docs/DocumentBlockChange.md)
 - [DocumentCheckoutResponse](docs/DocumentCheckoutResponse.md)
 - [DocumentDiff](docs/DocumentDiff.md)
@@ -677,8 +685,12 @@ All URIs are relative to *http://localhost:8000*
 - [OnboardingState](docs/OnboardingState.md)
 - [OnboardingStateUpdate](docs/OnboardingStateUpdate.md)
 - [OnboardingStep](docs/OnboardingStep.md)
+- [OutputPublication](docs/OutputPublication.md)
+- [OutputStatus](docs/OutputStatus.md)
 - [PaginatedResponseAnnotatedUnionFolderResponseDocumentResponseWorkflowDefinitionResponseWorkflowRunResponseDat](docs/PaginatedResponseAnnotatedUnionFolderResponseDocumentResponseWorkflowDefinitionResponseWorkflowRunResponseDat.md)
 - [PaginatedResponseAnnotatedUnionSectionContentItemChunkContentItemDiscriminator](docs/PaginatedResponseAnnotatedUnionSectionContentItemChunkContentItemDiscriminator.md)
+- [PaginatedResponseCitedDocumentResponse](docs/PaginatedResponseCitedDocumentResponse.md)
+- [PaginatedResponseCitingDocumentResponse](docs/PaginatedResponseCitingDocumentResponse.md)
 - [PaginatedResponseDocumentResponse](docs/PaginatedResponseDocumentResponse.md)
 - [PaginatedResponseDocumentVersionResponse](docs/PaginatedResponseDocumentVersionResponse.md)
 - [PaginatedResponseEmailMessageResponse](docs/PaginatedResponseEmailMessageResponse.md)
@@ -738,6 +750,12 @@ All URIs are relative to *http://localhost:8000*
 - [Polygon](docs/Polygon.md)
 - [PolygonReference](docs/PolygonReference.md)
 - [ProposeMemoryChunkRequest](docs/ProposeMemoryChunkRequest.md)
+- [PublicationLink](docs/PublicationLink.md)
+- [PublishFailureCode](docs/PublishFailureCode.md)
+- [PublishOutputRequest](docs/PublishOutputRequest.md)
+- [PublishedCopies](docs/PublishedCopies.md)
+- [PublishedCopiesChoice](docs/PublishedCopiesChoice.md)
+- [PublishedCopy](docs/PublishedCopy.md)
 - [RateLimit](docs/RateLimit.md)
 - [RateLimitUsage](docs/RateLimitUsage.md)
 - [ReasoningPart](docs/ReasoningPart.md)
@@ -772,6 +790,7 @@ All URIs are relative to *http://localhost:8000*
 - [ScheduleCadence](docs/ScheduleCadence.md)
 - [ScheduledChange](docs/ScheduledChange.md)
 - [ScoredChunkResponse](docs/ScoredChunkResponse.md)
+- [SealedBy](docs/SealedBy.md)
 - [SearchItemsResponse](docs/SearchItemsResponse.md)
 - [SearchSkillsRequest](docs/SearchSkillsRequest.md)
 - [SearchSkillsResponse](docs/SearchSkillsResponse.md)
@@ -945,7 +964,7 @@ and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `development`
-- Package version: `3.46.2`
+- Package version: `3.47.0`
 - Generator version: `7.26.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

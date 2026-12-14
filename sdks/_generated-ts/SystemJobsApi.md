@@ -21,7 +21,7 @@ All URIs are relative to *http://localhost:8000*
 
 Bulk Rerun Dv Workflows Handler
 
-Re-run ingestion for the selected document versions, reporting per item.  &#x60;&#x60;not_found&#x60;&#x60;: missing, trashed, never ingested or without its stored source; &#x60;&#x60;forbidden&#x60;&#x60;: no &#x60;&#x60;can_write&#x60;&#x60;; &#x60;&#x60;in_progress_workflow&#x60;&#x60;: still pending/processing; &#x60;&#x60;already_ingested&#x60;&#x60;: completed; &#x60;&#x60;unsupported_document_type&#x60;&#x60;: a type that is no longer ingested; &#x60;&#x60;superseded&#x60;&#x60;: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
+Re-run ingestion for the selected document versions, reporting per item.  &#x60;&#x60;not_found&#x60;&#x60;: missing, trashed, never ingested (a workflow run\&#39;s draft output) or without its stored source; &#x60;&#x60;forbidden&#x60;&#x60;: no &#x60;&#x60;can_write&#x60;&#x60;; &#x60;&#x60;in_progress_workflow&#x60;&#x60;: still pending/processing; &#x60;&#x60;already_ingested&#x60;&#x60;: completed; &#x60;&#x60;unsupported_document_type&#x60;&#x60;: a type that is no longer ingested; &#x60;&#x60;superseded&#x60;&#x60;: a newer version of the document exists. More than 200 ids is a 400 before any re-run.
 
 ### Example
 

@@ -18,6 +18,8 @@ Name | Type | Description | Notes
 **approval_required** | **bool** |  | 
 **selected_skill_ids** | **List[UUID]** | Skill PDO ids force-loaded into every run by default. Retain-on-None PUT semantics: null (or omit) keeps the stored list, [] clears, a list replaces. Each must be a readable SKILL. | [optional] 
 **common_file_path_part_ids** | **List[UUID]** | Common files attached to every run (DOCUMENT / FOLDER / DATA_SOURCE / API_CONNECTION path_part ids). Like &#x60;&#x60;instruction_path_part_id&#x60;&#x60;, this is the exception to PUT semantics: null (or omit) retains the stored list; pass [] to clear; pass a list to replace it wholesale. The caller must be able to read each one. | [optional] 
+**default_publish_path_part_id** | **UUID** | FOLDER path_part that run outputs are published into. Omit to keep the stored folder; pass null to clear it. A new folder is checked as on create. | [optional] 
+**auto_publish** | **bool** | Whether runs publish their outputs on their own. Omit (or pass null) to keep the stored setting, or, on an update that sets a folder while none is stored and auto-publish is off (never set, cleared or purged), to take the default: on when runs need no approval. Refused with 422 when the workflow would auto-publish without a folder. | [optional] 
 
 ## Example
 

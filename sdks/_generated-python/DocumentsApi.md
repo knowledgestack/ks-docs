@@ -15,6 +15,7 @@ Method | HTTP request | Description
 [**ingest_document**](DocumentsApi.md#ingest_document) | **POST** /v1/documents/ingest | Ingest Document Handler
 [**ingest_document_version**](DocumentsApi.md#ingest_document_version) | **POST** /v1/documents/{document_id}/ingest | Ingest Document Version Handler
 [**ingest_zip**](DocumentsApi.md#ingest_zip) | **POST** /v1/documents/ingest-zip | Ingest Zip Handler
+[**list_citing_documents**](DocumentsApi.md#list_citing_documents) | **GET** /v1/documents/{document_id}/citing_documents | List Citing Documents Handler
 [**list_documents**](DocumentsApi.md#list_documents) | **GET** /v1/documents | List Documents Handler
 [**list_recent_documents**](DocumentsApi.md#list_recent_documents) | **GET** /v1/documents/recent | List Recent Documents Handler
 [**update_document**](DocumentsApi.md#update_document) | **PATCH** /v1/documents/{document_id} | Update Document Handler
@@ -116,6 +117,11 @@ Complete Document Upload Handler
 
 Assemble the uploaded parts, create the document, and start ingestion.
 
+A stored-only file returns ``workflow_id=null`` and no ``Location`` header.
+A folder approved since the upload opened returns 409 ``sealed`` before
+the parts are assembled, so the upload can still be completed after an
+unapproval, or aborted.
+
 ### Example
 
 * Api Key Authentication (cookieAuth):
@@ -207,7 +213,9 @@ Create Document Handler
 Create a new document with initial v0 version.
 
 The document is created as a child of the specified parent folder.
-An initial version (v0) is automatically created.
+An initial version (v0) is automatically created. Into an approved folder,
+or below one, returns 409 ``sealed``; in a workflow run waiting for
+approval, the document waits for approval too.
 
 ### Example
 
@@ -303,6 +311,10 @@ Returns an opaque ``upload_token``. Stream the file as parts to
 ``PUT /v1/documents/uploads/parts/{part_number}`` (every part except the last
 at least 5 MiB), then ``POST /v1/documents/uploads/complete``. A dropped part
 is re-sent alone — ``GET /v1/documents/uploads/parts`` reports what landed.
+Into an approved folder, or below one, returns 409 ``sealed`` here, before
+any part is sent, and again at ``complete`` if it was approved meanwhile.
+A retry whose ``idempotency_key`` matches a document that landed before the
+approval is let through, and ``complete`` replays that document.
 
 ### Example
 
@@ -397,6 +409,13 @@ Move a document and all its contents to trash.
 Requires an active document checkout held by the caller. Acquire one via
 ``POST /v1/documents/{id}/checkout`` first; otherwise this returns 409
 Conflict ("A document checkout is required to edit this document.").
+
+A published copy is approved, and a run output whose published copy is
+live is sealed by it, so both answer 409 ``sealed`` here: unpublish the
+output, or unapprove it or the copy, first. Trashing a folder above a
+copy unlinks it from its run output, as unpublishing does: Publish is
+available on the output again, and a restore brings the copy back as an
+ordinary approved document, not linked again.
 
 ### Example
 
@@ -759,6 +778,8 @@ Store a file as a new document and version.
 
 A stored-only file returns 201 with ``workflow_id=null`` when it is ready for
 download. For asynchronous uploads, poll the ingestion status URL in ``Location``.
+Into an approved folder, or below one, returns 409 ``sealed`` before anything
+is stored; ``sealed_by`` names it.
 
 ### Example
 
@@ -1013,6 +1034,8 @@ any DB writes; a re-upload whose ZIP-named folder already exists returns 409.
 Failures of accepted members (for example an unsupported file type) surface
 in the polled workflow results, not in this response. Each member reuses the single-file
 ingest path, so run-enrollment and completion events fire per member there.
+Into an approved folder, or below one, returns 409 ``sealed`` before any
+folder is created.
 
 ### Example
 
@@ -1099,6 +1122,108 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **202** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_citing_documents**
+> PaginatedResponseCitingDocumentResponse list_citing_documents(document_id, limit=limit, offset=offset)
+
+**Synchronous variant:** `list_citing_documents_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+List Citing Documents Handler
+
+List the documents whose citations name this one, newest citation first.
+
+Answers "what was written from this document?". Every version of a citing
+document counts; ``current_version_cites`` says whether its active version
+still does, since a re-upload outside the agent records no citations.
+Like search, it lists only documents in ``/shared`` and the caller's own
+folder that they may read, for every role. Documents outside that, trashed
+documents, the document itself and documents inside a workflow run are left
+out of both ``items`` and ``total``. Only agent-written documents record
+citations.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.paginated_response_citing_document_response import PaginatedResponseCitingDocumentResponse
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.DocumentsApi(api_client)
+    document_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    limit = 20 # int | Number of items per page (optional) (default to 20)
+    offset = 0 # int | Number of items to skip (optional) (default to 0)
+
+    try:
+        # List Citing Documents Handler
+        api_response = await api_instance.list_citing_documents(document_id, limit=limit, offset=offset)
+        print("The response of DocumentsApi->list_citing_documents:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DocumentsApi->list_citing_documents: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **document_id** | **UUID**|  | 
+ **limit** | **int**| Number of items per page | [optional] [default to 20]
+ **offset** | **int**| Number of items to skip | [optional] [default to 0]
+
+### Return type
+
+[**PaginatedResponseCitingDocumentResponse**](PaginatedResponseCitingDocumentResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
 **422** | Validation Error |  -  |
 **0** | Error response. |  -  |
 
@@ -1332,6 +1457,9 @@ To move: provide `parent_path_part_id` field.
 To change active version: provide `active_version_id` field.
 To toggle Qdrant exclusion: provide `exclude_from_qdrant` field.
 Any combination can be sent in a single request.
+
+A move into an approved folder, or below one, returns 409 ``sealed``;
+``sealed_by`` names the approved folder.
 
 ### Example
 

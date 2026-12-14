@@ -27,6 +27,9 @@ Name | Type
 `activeVersionId` | string
 `activeVersion` | [DocumentVersionResponse](DocumentVersionResponse.md)
 `checkout` | [DocumentCheckoutResponse](DocumentCheckoutResponse.md)
+`publishedFrom` | [PublicationLink](PublicationLink.md)
+`publishedTo` | [PublicationLink](PublicationLink.md)
+`approval` | [DocumentApproval](DocumentApproval.md)
 `description` | string
 `maxRunDurationSeconds` | number
 `instructionPathPartId` | string
@@ -35,6 +38,8 @@ Name | Type
 `isTemplate` | boolean
 `selectedSkillIds` | Array&lt;string&gt;
 `commonFilePathPartIds` | Array&lt;string&gt;
+`defaultPublishPathPartId` | string
+`autoPublish` | boolean
 `createdFromId` | string
 `copyCount` | number
 `lastRun` | [LastRunSummary](LastRunSummary.md)
@@ -52,6 +57,7 @@ Name | Type
 `failureCode` | [RunFailureCode](RunFailureCode.md)
 `autoStart` | boolean
 `autoStartUserMessage` | string
+`autoPublishWarning` | [PublishFailureCode](PublishFailureCode.md)
 `inputs` | [RunFolder](RunFolder.md)
 `outputs` | [RunFolder](RunFolder.md)
 `discussions` | [RunFolderRef](RunFolderRef.md)
@@ -137,6 +143,9 @@ const example = {
   "activeVersionId": null,
   "activeVersion": null,
   "checkout": null,
+  "publishedFrom": null,
+  "publishedTo": null,
+  "approval": null,
   "description": null,
   "maxRunDurationSeconds": null,
   "instructionPathPartId": null,
@@ -145,6 +154,8 @@ const example = {
   "isTemplate": null,
   "selectedSkillIds": null,
   "commonFilePathPartIds": null,
+  "defaultPublishPathPartId": null,
+  "autoPublish": null,
   "createdFromId": null,
   "copyCount": null,
   "lastRun": null,
@@ -162,6 +173,7 @@ const example = {
   "failureCode": null,
   "autoStart": null,
   "autoStartUserMessage": null,
+  "autoPublishWarning": null,
   "inputs": null,
   "outputs": null,
   "discussions": null,

@@ -9,11 +9,13 @@ Method | HTTP request | Description
 [**get_workflow_run**](WorkflowRunsApi.md#get_workflow_run) | **GET** /v1/workflow-runs/{run_id} | Get Workflow Run Handler
 [**get_workflow_runs_summary**](WorkflowRunsApi.md#get_workflow_runs_summary) | **GET** /v1/workflow-runs/summary | Get Workflow Runs Summary Handler
 [**list_workflow_runs_for_tenant**](WorkflowRunsApi.md#list_workflow_runs_for_tenant) | **GET** /v1/workflow-runs | List Workflow Runs For Tenant Handler
+[**publish_workflow_run_output**](WorkflowRunsApi.md#publish_workflow_run_output) | **POST** /v1/workflow-runs/{run_id}/outputs/{document_id}/publish | Publish Workflow Run Output Handler
 [**resume_workflow_run**](WorkflowRunsApi.md#resume_workflow_run) | **POST** /v1/workflow-runs/{run_id}/resume | Resume Workflow Run Handler
 [**retry_workflow_run**](WorkflowRunsApi.md#retry_workflow_run) | **POST** /v1/workflow-runs/{run_id}/retry | Retry Workflow Run Handler
 [**set_workflow_run_approval**](WorkflowRunsApi.md#set_workflow_run_approval) | **POST** /v1/workflow-runs/{run_id}/approval | Set Workflow Run Approval Handler
 [**start_workflow_run**](WorkflowRunsApi.md#start_workflow_run) | **POST** /v1/workflow-runs/{run_id}/start | Start Workflow Run Handler
 [**stop_workflow_run**](WorkflowRunsApi.md#stop_workflow_run) | **POST** /v1/workflow-runs/{run_id}/stop | Stop Workflow Run Handler
+[**unpublish_workflow_run_output**](WorkflowRunsApi.md#unpublish_workflow_run_output) | **DELETE** /v1/workflow-runs/{run_id}/outputs/{document_id}/publish | Unpublish Workflow Run Output Handler
 [**update_workflow_run**](WorkflowRunsApi.md#update_workflow_run) | **PATCH** /v1/workflow-runs/{run_id} | Update Workflow Run Handler
 [**workflow_run_callback**](WorkflowRunsApi.md#workflow_run_callback) | **POST** /v1/workflow-runs/{run_id}/callback | Workflow Run Callback Handler
 
@@ -31,7 +33,10 @@ Clone a started run into a new NOT_STARTED draft.
 the new run; uploads stay in the source's ``inputs/`` and are
 referenced by path_part_id. No S3 copy. A NOT_STARTED source has
 no snapshot to pin → 409. The clone is born NOT_STARTED so the
-user can edit it (PATCH) before pressing Start.
+user can edit it (PATCH) before pressing Start. It keeps the source's
+``auto_publish`` while the workflow has a publish folder, and is off
+otherwise. A workflow that is approved, or in or below an approved
+folder, takes no clone: 409 ``sealed``, naming the approved item.
 
 ### Example
 
@@ -122,6 +127,16 @@ Name | Type | Description  | Notes
 **Synchronous variant:** `delete_workflow_run_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
 Delete Workflow Run Handler
+
+Move a terminal or draft workflow run, with everything in it, to trash.
+
+Only its triggerer or an OWNER/ADMIN may (403). 409 while the run is
+``IN_PROGRESS``. 409 ``sealed`` while an approved folder above it, or its
+approved workflow, holds the run, naming that item only to a caller who
+can read the run; the run's own approval does not stop it. Outputs with
+live published copies do not stop it: the copies stay, and a restore
+brings the run back. Only purging the run from the trash asks what to do
+with them.
 
 ### Example
 
@@ -515,6 +530,135 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **publish_workflow_run_output**
+> OutputPublication publish_workflow_run_output(run_id, document_id, publish_output_request)
+
+**Synchronous variant:** `publish_workflow_run_output_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+Publish Workflow Run Output Handler
+
+Publish a run output into a knowledge-base folder as an independent copy.
+
+Copies the output's latest version, with its citations and approval, into
+``folder_id`` and starts the copy's ingestion, charged as an upload. The
+run must be ``COMPLETED`` with the output approved, or need no approval.
+A ``FAILED`` (or stopped) run's outputs may be published here only when
+its workflow needs no approval; they are never published automatically.
+The copy keeps the output's name, numbered if taken (``报告 (2).docx``).
+It is owned by the output's reviewer while they are a tenant member, else
+by the tenant owner; a copy of an output that needed no approval is owned
+by its publisher.
+
+The copy is approved and read-only: it takes the output's approval, or,
+for an output that needed no approval, its publisher's. While the copy is
+live the copy seals the output as an approval would: a write to it is
+refused with 409 ``sealed`` naming the output ("is published; unpublish it
+first"), never the copy, unless the output's or its run's own approval
+refuses it first (the approval's message), and publishing again is
+refused (409 ``already_published``).
+Unapproving the output, its run or the copy moves the copy to the trash
+and unlinks it, so the output can be edited and published again. Moving
+the copy to the trash any other way (its folder, or a folder above it)
+unlinks it too: a restore brings it back as an ordinary document.
+An output type no
+ingestion takes is refused first (400 ``bad_request``). A plan with no
+ingestion left refuses before anything is copied (429 ``quota_exceeded``,
+403 ``feature_not_available``); the refusal is recorded on the output's
+``publication`` unless the output was published before (its copy live, or
+taken down, moved to the trash or purged since) or its publication holds a
+failure other than a plan refusal, when it is only returned here.
+409 ``conflict`` when concurrent writes
+took each of the five free names the copy tried; publish again. Requires
+read on the output and write on the folder, and a person: an agent is
+refused (403). Approve on the output is not needed; an output that needs
+approval must be approved first (409 ``approval_required``).
+``document_id`` is the output's document id.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.output_publication import OutputPublication
+from ksapi.models.publish_output_request import PublishOutputRequest
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.WorkflowRunsApi(api_client)
+    run_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    document_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    publish_output_request = ksapi.PublishOutputRequest() # PublishOutputRequest | 
+
+    try:
+        # Publish Workflow Run Output Handler
+        api_response = await api_instance.publish_workflow_run_output(run_id, document_id, publish_output_request)
+        print("The response of WorkflowRunsApi->publish_workflow_run_output:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WorkflowRunsApi->publish_workflow_run_output: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **run_id** | **UUID**|  | 
+ **document_id** | **UUID**|  | 
+ **publish_output_request** | [**PublishOutputRequest**](PublishOutputRequest.md)|  | 
+
+### Return type
+
+[**OutputPublication**](OutputPublication.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **resume_workflow_run**
 > WorkflowRunResponse resume_workflow_run(run_id)
 
@@ -626,6 +770,7 @@ Restarts the agent cold: flips ``FAILED -> IN_PROGRESS`` against the run's
 existing snapshot and re-dispatches with empty history. Use ``resume`` to
 continue from surviving history instead. 409 if the run is not FAILED
 (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms.
+409 ``sealed`` if the workflow is approved or sits below an approved folder.
 Triggerer or OWNER/ADMIN only.
 
 Runs in the background — poll ``GET /v1/workflow-runs/{run_id}`` (also given
@@ -718,13 +863,19 @@ Name | Type | Description  | Notes
 
 Set Workflow Run Approval Handler
 
-Approve an entire completed run in one call.
+Approve an entire completed run in one call, or take its approval back.
 
-Approves every output document under ``outputs/`` then the run folder.
-The run must be ``COMPLETED`` and its definition must have required
-approval. Requires approve access to the run folder and refuses agents
-(assumed identities) — approval is human-in-the-loop. ``run_id`` is the
-WorkflowRun id.
+``approved`` approves every output document under ``outputs/`` then the
+run folder. The run must be ``COMPLETED`` and its definition must have
+required approval. A run that auto-publishes then publishes its outputs,
+and the response shows each output's publication. ``pending`` takes an
+approved run's approval back, and its approved outputs', moving each live
+published copy to the trash; it is for OWNER/ADMIN
+and the run's reviewer. A USER caller
+needs approve access to the run folder (OWNER/ADMIN bypass path
+permissions). Agents (assumed identities) are refused — approval is
+human-in-the-loop.
+``run_id`` is the WorkflowRun id.
 
 ### Example
 
@@ -819,7 +970,9 @@ Start Workflow Run Handler
 Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.
 
 Idempotent on IN_PROGRESS (returns the row). Terminal states → 409.
-Inputs still ingesting or in a failed terminal state → 409. The
+Inputs still ingesting or in a failed terminal state → 409. A run of a
+workflow that is approved, or sits below an approved folder → 409 ``sealed``,
+before anything is charged. The
 snapshot is built at this point (KB DOCUMENTs resolve to active
 versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).
 
@@ -1012,6 +1165,108 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **unpublish_workflow_run_output**
+> unpublish_workflow_run_output(run_id, document_id)
+
+**Synchronous variant:** `unpublish_workflow_run_output_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+Unpublish Workflow Run Output Handler
+
+Unpublish a run output: it goes back to approved, or to unpublished.
+
+An output that needs no approval goes back to unpublished. Moves the
+output's live published copy to the trash and unlinks it, as unapproving
+the copy does, but leaves the output's approval in place, so it can be
+published again (charged again). Unapproving the output, its run or the
+copy unpublishes too. Needs a person (agents get 403) who can read the
+output and is OWNER/ADMIN, has approve on the output, or is the copy's
+reviewer (the output's approver, or the publisher of an output that
+needed no approval) or its publisher, who need no approve grant. 404
+when the document is not an output of the run; 403 before 409
+``conflict`` when the output has no copy (never published, or its copy
+was taken down or moved to the trash); 409 ``sealed`` when an approved
+folder holds the copy.
+``document_id`` is the output's document id.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.WorkflowRunsApi(api_client)
+    run_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    document_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+
+    try:
+        # Unpublish Workflow Run Output Handler
+        await api_instance.unpublish_workflow_run_output(run_id, document_id)
+    except Exception as e:
+        print("Exception when calling WorkflowRunsApi->unpublish_workflow_run_output: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **run_id** | **UUID**|  | 
+ **document_id** | **UUID**|  | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **update_workflow_run**
 > WorkflowRunResponse update_workflow_run(run_id, update_workflow_run_request)
 
@@ -1019,9 +1274,9 @@ Name | Type | Description  | Notes
 
 Update Workflow Run Handler
 
-Edit a NOT_STARTED run's KB scope, name, and / or auto_start.
+Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.
 
-Both body fields are optional but at least one must be present. The
+Every body field is optional but at least one must be present. The
 run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be
 the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a
 sibling run under the same definition's ``runs/`` folder maps to a
@@ -1137,6 +1392,9 @@ On the first terminal transition it emails the run's triggering user
 columns are captured in-session; recipient/language lookups and the send run
 post-commit and best-effort, so a rolled-back transaction never notifies and
 a notification failure never fails the callback.
+
+A completed run that auto-publishes then publishes its outputs; a repeated
+callback repeats that, which publishes only what is still unpublished.
 
 ### Example
 

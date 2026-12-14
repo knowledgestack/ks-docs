@@ -21,6 +21,10 @@ Method | HTTP request | Description
 
 Create Workflow Definition Handler
 
+Create a workflow under a writable folder.
+
+Under an approved folder, or below one, returns 409 ``sealed``.
+
 ### Example
 
 * Api Key Authentication (cookieAuth):
@@ -103,7 +107,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_workflow_run**
-> WorkflowRunResponse create_workflow_run(definition_id, files=files, input_scope=input_scope, idempotency_key=idempotency_key, auto_start=auto_start, user_message=user_message, name=name, selected_skill_ids=selected_skill_ids)
+> WorkflowRunResponse create_workflow_run(definition_id, files=files, input_scope=input_scope, idempotency_key=idempotency_key, auto_start=auto_start, user_message=user_message, name=name, selected_skill_ids=selected_skill_ids, auto_publish=auto_publish)
 
 **Synchronous variant:** `create_workflow_run_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -122,6 +126,10 @@ pinned by reference only and read live by the runner.
 uploads are still ingested under ``runs/<id>/inputs/`` so callers
 mid-migration keep working, but the call blocks on synchronous S3
 upload.
+
+A workflow that is approved, or in or below an approved folder, takes no
+new run: 409 ``sealed``, naming the approved item, after the replay of an
+idempotent create.
 
 ### Example
 
@@ -168,10 +176,11 @@ async with ksapi.ApiClient(configuration) as api_client:
     user_message = 'user_message_example' # str | Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint's ``user_message`` for a self-starting run). Applied only when ``auto_start`` fires. (optional)
     name = 'name_example' # str | Optional display name for the run. Omit to default to the run's UUID; rename later via PATCH. Must be unique among sibling runs under this definition's ``runs/`` folder — a collision returns 409. (optional)
     selected_skill_ids = 'selected_skill_ids_example' # str | JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition's prefill — the run's skills are the definition's list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition's skills. (optional)
+    auto_publish = True # bool | Whether the run publishes its outputs into the workflow's ``default_publish_path_part_id`` on its own. Omit to use the workflow's ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422). (optional)
 
     try:
         # Create Workflow Run Handler
-        api_response = await api_instance.create_workflow_run(definition_id, files=files, input_scope=input_scope, idempotency_key=idempotency_key, auto_start=auto_start, user_message=user_message, name=name, selected_skill_ids=selected_skill_ids)
+        api_response = await api_instance.create_workflow_run(definition_id, files=files, input_scope=input_scope, idempotency_key=idempotency_key, auto_start=auto_start, user_message=user_message, name=name, selected_skill_ids=selected_skill_ids, auto_publish=auto_publish)
         print("The response of WorkflowDefinitionsApi->create_workflow_run:\n")
         pprint(api_response)
     except Exception as e:
@@ -193,6 +202,7 @@ Name | Type | Description  | Notes
  **user_message** | **str**| Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint&#39;s &#x60;&#x60;user_message&#x60;&#x60; for a self-starting run). Applied only when &#x60;&#x60;auto_start&#x60;&#x60; fires. | [optional] 
  **name** | **str**| Optional display name for the run. Omit to default to the run&#39;s UUID; rename later via PATCH. Must be unique among sibling runs under this definition&#39;s &#x60;&#x60;runs/&#x60;&#x60; folder — a collision returns 409. | [optional] 
  **selected_skill_ids** | **str**| JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition&#39;s prefill — the run&#39;s skills are the definition&#39;s list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition&#39;s skills. | [optional] 
+ **auto_publish** | **bool**| Whether the run publishes its outputs into the workflow&#39;s &#x60;&#x60;default_publish_path_part_id&#x60;&#x60; on its own. Omit to use the workflow&#39;s &#x60;&#x60;auto_publish&#x60;&#x60;, off while it has no folder (never set, or purged); an explicit true needs that folder (422). | [optional] 
 
 ### Return type
 
@@ -223,6 +233,12 @@ Name | Type | Description  | Notes
 **Synchronous variant:** `delete_workflow_definition_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
 Delete Workflow Definition Handler
+
+Move a workflow definition and its runs to trash.
+
+409 while one of its runs is ``IN_PROGRESS``. Run outputs with live
+published copies do not stop it: the copies stay, and a restore brings
+the workflow back. Only purging it from the trash asks what to do with them.
 
 ### Example
 
@@ -394,6 +410,10 @@ Name | Type | Description  | Notes
 **Synchronous variant:** `instantiate_workflow_template_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
 Instantiate Workflow Template Handler
+
+Copy a workflow, or create one from a template, under a writable folder.
+
+Under an approved folder, or below one, returns 409 ``sealed``.
 
 ### Example
 
@@ -708,8 +728,10 @@ Update Workflow Definition Handler
 Update a workflow definition (PUT semantics).
 
 To move: provide ``parent_path_part_id``. Rejected with 409 while a
-run is IN_PROGRESS. The FOR UPDATE load serializes the move against
-run start, which takes the same definition-row lock.
+run is IN_PROGRESS, and with 409 ``sealed`` into an approved folder or
+below one. Renaming or moving a workflow that is approved, or sits in an
+approved folder, also returns 409 ``sealed``. The FOR UPDATE load serializes the move against run start,
+which takes the same definition-row lock.
 
 ### Example
 

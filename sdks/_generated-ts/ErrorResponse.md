@@ -13,6 +13,8 @@ Name | Type
 `entitlement` | [EntitlementError](EntitlementError.md)
 `seats` | [SeatsError](SeatsError.md)
 `scheduledChange` | [ScheduledChange](ScheduledChange.md)
+`sealedBy` | [SealedBy](SealedBy.md)
+`publishedCopies` | [PublishedCopies](PublishedCopies.md)
 
 ## Example
 
@@ -27,6 +29,8 @@ const example = {
   "entitlement": null,
   "seats": null,
   "scheduledChange": null,
+  "sealedBy": null,
+  "publishedCopies": null,
 } satisfies ErrorResponse
 
 console.log(example)

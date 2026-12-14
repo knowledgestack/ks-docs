@@ -18,6 +18,11 @@ Method | HTTP request | Description
 
 Create Email Message V2 Handler
 
+Store one mail under a folder or thread the caller can write to.
+
+A person's mail under an approved folder, or below one, returns 409
+``sealed``; a mailbox sync still files its mail there.
+
 ### Example
 
 * Api Key Authentication (cookieAuth):
@@ -126,6 +131,11 @@ Name | Type | Description  | Notes
 **Synchronous variant:** `delete_email_message_v2_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
 Delete Email Message V2 Handler
+
+Move a mail and its attachments to trash.
+
+A person's mail under an approved folder, or below one, returns 409
+``sealed``; the mailbox sync's own removals do not come through here.
 
 ### Example
 
@@ -302,7 +312,8 @@ Parse one mail file and store it, through the same path as a posted one.
 
 The file is read into memory — one mail is bounded by ``MAX_UPLOAD_BYTES`` —
 and a file the parser cannot read is refused here rather than stored as an
-attachment under some other mail.
+attachment under some other mail. Under an approved folder, or below one,
+returns 409 ``sealed``.
 
 ### Example
 

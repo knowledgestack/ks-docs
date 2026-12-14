@@ -8,6 +8,7 @@ Restore or permanently delete the selected trashed objects by PDO id.
 Name | Type
 ------------ | -------------
 `objectIds` | Array&lt;string&gt;
+`publishedCopies` | [PublishedCopiesChoice](PublishedCopiesChoice.md)
 
 ## Example
 
@@ -17,6 +18,7 @@ import type { BulkTrashRequest } from '@knowledge-stack/ksapi'
 // TODO: Update the object below with actual values
 const example = {
   "objectIds": null,
+  "publishedCopies": null,
 } satisfies BulkTrashRequest
 
 console.log(example)

@@ -28,6 +28,9 @@ Name | Type
 `pinnedAt` | Date
 `permissions` | [ItemPermissions](ItemPermissions.md)
 `checkout` | [DocumentCheckoutResponse](DocumentCheckoutResponse.md)
+`publishedFrom` | [PublicationLink](PublicationLink.md)
+`publishedTo` | [PublicationLink](PublicationLink.md)
+`approval` | [DocumentApproval](DocumentApproval.md)
 
 ## Example
 
@@ -57,6 +60,9 @@ const example = {
   "pinnedAt": null,
   "permissions": null,
   "checkout": null,
+  "publishedFrom": null,
+  "publishedTo": null,
+  "approval": null,
 } satisfies DocumentResponse
 
 console.log(example)

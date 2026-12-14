@@ -1,6 +1,6 @@
 # CitedChunk
 
-One cited chunk with the source document context for FE rendering.  ``chunk_id`` is the load-bearing field — every reader can use it via ``/v1/chunks/bulk``. The document fields are populated by ``ks_upload_from_sandbox`` when it resolves each chunk through the KS API at save time; they stay ``None`` only when a *transient* resolve failure (network, 5xx) left the chunk unenriched. A chunk that no longer exists (a definitive 404) is dropped at save time rather than persisted with a bare id, so a dead citation never reaches the FE. The doc-info snapshot is captured at save time; later renames or replacements of the source document do not update it.
+One cited chunk with the source document context for FE rendering.  ``chunk_id`` is the load-bearing field — every reader can use it via ``/v1/chunks/bulk``. When citations are written, the API sets the document fields from the chunk's own document and version, whatever the writer sent; they stay ``None`` for a chunk outside any document, such as a mail body. A chunk that no longer exists is dropped at save time rather than persisted with a bare id, so a dead citation never reaches the FE. The doc-info snapshot is captured at save time; later renames or replacements of the source document do not update it.
 
 ## Properties
 
@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **document_type** | [**DocumentType**](DocumentType.md) |  | [optional] 
 **document_version_id** | **UUID** |  | [optional] 
 **version_number** | **int** |  | [optional] 
+**source_state** | [**CitationSourceState**](CitationSourceState.md) |  | [optional] 
 
 ## Example
 

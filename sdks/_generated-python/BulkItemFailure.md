@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **UUID** |  | 
 **reason** | [**BulkFailureReason**](BulkFailureReason.md) |  | 
+**published_copies** | [**PublishedCopies**](PublishedCopies.md) | Present only on &#39;has_published_copy&#39;: the live published copies purging the item would cut loose. Send it again with published_copies. | [optional] 
 
 ## Example
 

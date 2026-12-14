@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **name** | **str** | New display name for the run (mirrors path_part.name). | [optional] 
 **auto_start** | **bool** | Arm (or disarm) auto-start on a draft run. When set true, the run dispatches itself once its &#x60;&#x60;inputs/&#x60;&#x60; uploads finish ingesting (see &#x60;&#x60;CreateWorkflowRunRequest.auto_start&#x60;&#x60;). Arm a PENDING run after queuing all uploads to avoid a partial-input start. &#x60;&#x60;null&#x60;&#x60; leaves the current setting unchanged. | [optional] 
 **user_message** | **str** | Set the note applied when this run auto-starts (see &#x60;&#x60;CreateWorkflowRunRequest.user_message&#x60;&#x60;). &#x60;&#x60;null&#x60;&#x60; leaves the stored message unchanged; send an empty string to clear it. | [optional] 
+**auto_publish** | **bool** | Turn auto-publish on or off for this draft (see &#x60;&#x60;CreateWorkflowRunRequest.auto_publish&#x60;&#x60;). &#x60;&#x60;null&#x60;&#x60; leaves it unchanged. Turning it on needs the workflow&#39;s &#x60;&#x60;default_publish_path_part_id&#x60;&#x60; (422); restating the run&#39;s current value is never refused. | [optional] 
 
 ## Example
 

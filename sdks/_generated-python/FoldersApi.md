@@ -25,6 +25,7 @@ Create a new folder.
 
 The folder is created as a child of the specified parent folder.
 It is automatically added to the end of the parent's children list.
+Nothing new goes into an approved folder or below it (409 ``sealed``).
 
 ### Example
 
@@ -115,6 +116,16 @@ Name | Type | Description  | Notes
 Delete Folder Handler
 
 Move a folder and all its contents to trash.
+
+A run output inside with a live published copy outside does not stop it:
+the copy stays, and a restore brings the output back. Only purging the
+folder from the trash asks what to do with such copies. A published copy
+inside is unlinked from its run output, as unpublishing does: Publish is
+available on the output again, and a restore brings the copy back as an
+ordinary approved document, not linked again.
+
+409 ``sealed`` while an approved folder above it seals the folder; the
+folder's own approval does not stop trashing it.
 
 ### Example
 
@@ -641,7 +652,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **search_items**
-> SearchItemsResponse search_items(name_like, part_type=part_type, sort_order=sort_order, with_tags=with_tags, parent_path_part_id=parent_path_part_id, limit=limit, offset=offset, document_type=document_type, owner_id=owner_id, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, include_tag_ids=include_tag_ids, exclude_tag_ids=exclude_tag_ids)
+> SearchItemsResponse search_items(name_like, part_type=part_type, sort_order=sort_order, with_tags=with_tags, parent_path_part_id=parent_path_part_id, run_path_part_id=run_path_part_id, limit=limit, offset=offset, document_type=document_type, owner_id=owner_id, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, include_tag_ids=include_tag_ids, exclude_tag_ids=exclude_tag_ids)
 
 **Synchronous variant:** `search_items_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -706,6 +717,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     sort_order = ksapi.SearchSortOrder() # SearchSortOrder | Sort order for results (default: RELEVANCE) (optional)
     with_tags = False # bool | Include tags in the response (default: false) (optional) (default to False)
     parent_path_part_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Scope search to descendants of this folder's path part (optional)
+    run_path_part_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The workflow run searching. A run's inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search. (optional)
     limit = 20 # int | Number of items per page (optional) (default to 20)
     offset = 0 # int | Number of items to skip (optional) (default to 0)
     document_type = [ksapi.DocumentType()] # List[DocumentType] | Only documents of these types; repeat the parameter to select several (default: every type, every item kind) (optional)
@@ -719,7 +731,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 
     try:
         # Search Items Handler
-        api_response = await api_instance.search_items(name_like, part_type=part_type, sort_order=sort_order, with_tags=with_tags, parent_path_part_id=parent_path_part_id, limit=limit, offset=offset, document_type=document_type, owner_id=owner_id, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, include_tag_ids=include_tag_ids, exclude_tag_ids=exclude_tag_ids)
+        api_response = await api_instance.search_items(name_like, part_type=part_type, sort_order=sort_order, with_tags=with_tags, parent_path_part_id=parent_path_part_id, run_path_part_id=run_path_part_id, limit=limit, offset=offset, document_type=document_type, owner_id=owner_id, created_after=created_after, created_before=created_before, updated_after=updated_after, updated_before=updated_before, include_tag_ids=include_tag_ids, exclude_tag_ids=exclude_tag_ids)
         print("The response of FoldersApi->search_items:\n")
         pprint(api_response)
     except Exception as e:
@@ -738,6 +750,7 @@ Name | Type | Description  | Notes
  **sort_order** | [**SearchSortOrder**](.md)| Sort order for results (default: RELEVANCE) | [optional] 
  **with_tags** | **bool**| Include tags in the response (default: false) | [optional] [default to False]
  **parent_path_part_id** | **UUID**| Scope search to descendants of this folder&#39;s path part | [optional] 
+ **run_path_part_id** | **UUID**| The workflow run searching. A run&#39;s inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search. | [optional] 
  **limit** | **int**| Number of items per page | [optional] [default to 20]
  **offset** | **int**| Number of items to skip | [optional] [default to 0]
  **document_type** | [**List[DocumentType]**](DocumentType.md)| Only documents of these types; repeat the parameter to select several (default: every type, every item kind) | [optional] 
@@ -786,6 +799,11 @@ To move: provide `parent_path_part_id` field.
 To toggle Qdrant exclusion for this folder and its descendants: provide
 `exclude_from_qdrant` field.
 Any combination can be sent in a single request.
+
+A rename or move returns 409 ``sealed`` while an approved folder above it
+seals the folder, and a move to a different parent also while the folder is
+approved itself or the destination is in an approved folder; ``sealed_by``
+names the approved folder. Toggling Qdrant exclusion is not sealed.
 
 ### Example
 

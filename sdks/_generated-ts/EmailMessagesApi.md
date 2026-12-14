@@ -18,6 +18,8 @@ All URIs are relative to *http://localhost:8000*
 
 Create Email Message Handler
 
+Store one mail under a conversation or folder the caller can write to.  A person\&#39;s mail under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;; a mailbox sync still files its mail there.
+
 ### Example
 
 ```ts
@@ -121,6 +123,8 @@ example().catch(console.error);
 > deleteEmailMessage(messageId)
 
 Delete Email Message Handler
+
+Move a mail and its attachments to trash.  A person\&#39;s mail under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;; the mailbox sync\&#39;s own removals do not come through here.
 
 ### Example
 

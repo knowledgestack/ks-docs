@@ -13,6 +13,7 @@ Method | HTTP request | Description
 [**get_document_version**](DocumentVersionsApi.md#get_document_version) | **GET** /v1/document_versions/{version_id} | Get Document Version Handler
 [**get_document_version_contents**](DocumentVersionsApi.md#get_document_version_contents) | **GET** /v1/document_versions/{version_id}/contents | Get Document Version Contents Handler
 [**get_document_version_diff**](DocumentVersionsApi.md#get_document_version_diff) | **GET** /v1/document_versions/{version_id}/diff | Get Document Version Diff Handler
+[**list_cited_documents**](DocumentVersionsApi.md#list_cited_documents) | **GET** /v1/document_versions/{version_id}/cited_documents | List Cited Documents Handler
 [**list_document_versions**](DocumentVersionsApi.md#list_document_versions) | **GET** /v1/document_versions | List Document Versions Handler
 [**update_document_version_metadata**](DocumentVersionsApi.md#update_document_version_metadata) | **PATCH** /v1/document_versions/{version_id}/metadata | Update Document Version Metadata Handler
 
@@ -30,7 +31,9 @@ The clean ``source_s3`` is untouched — chunking, the FE viewer, and downloads
 keep using it and render citations from ``citation_anchors``. The cited copy
 (KS Citation comments intact) is read only by the agent edit round-trip
 (``ks_download_to_sandbox``) so a follow-up chat re-extracts anchors instead
-of losing them. Requires write access to the version.
+of losing them. Each attach stores a new object and deletes the cited copy it
+replaces. Requires write access to the version; refused with 409 while the
+document is approved, since its citations are what was approved.
 
 ### Example
 
@@ -854,6 +857,106 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**VersionDiffResponse**](VersionDiffResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_cited_documents**
+> PaginatedResponseCitedDocumentResponse list_cited_documents(version_id, limit=limit, offset=offset)
+
+**Synchronous variant:** `list_cited_documents_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+List Cited Documents Handler
+
+List the documents this version cites, most cited first, then by name.
+
+Answers "what was this written from, and is it still current?". Each cited
+document the caller may open appears once under its current name and path,
+with whether it has been replaced (``newer_version_available``) or a cited
+passage edited (``cited_text_edited``) since. Trashed and unreadable sources
+are left out of both ``items`` and ``total``; the version's citations still
+show them masked.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.paginated_response_cited_document_response import PaginatedResponseCitedDocumentResponse
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.DocumentVersionsApi(api_client)
+    version_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    limit = 20 # int | Number of items per page (optional) (default to 20)
+    offset = 0 # int | Number of items to skip (optional) (default to 0)
+
+    try:
+        # List Cited Documents Handler
+        api_response = await api_instance.list_cited_documents(version_id, limit=limit, offset=offset)
+        print("The response of DocumentVersionsApi->list_cited_documents:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DocumentVersionsApi->list_cited_documents: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **version_id** | **UUID**|  | 
+ **limit** | **int**| Number of items per page | [optional] [default to 20]
+ **offset** | **int**| Number of items to skip | [optional] [default to 0]
+
+### Return type
+
+[**PaginatedResponseCitedDocumentResponse**](PaginatedResponseCitedDocumentResponse.md)
 
 ### Authorization
 

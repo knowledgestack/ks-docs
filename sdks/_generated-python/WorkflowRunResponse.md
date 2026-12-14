@@ -24,6 +24,8 @@ Name | Type | Description | Notes
 **failure_code** | [**RunFailureCode**](RunFailureCode.md) |  | [optional] 
 **auto_start** | **bool** | Whether the run dispatches itself once its &#x60;&#x60;inputs/&#x60;&#x60; uploads finish ingesting, with no separate Start call. | 
 **auto_start_user_message** | **str** | The note applied when this run auto-starts (set via create / PATCH &#x60;&#x60;user_message&#x60;&#x60;); null when none was supplied. | [optional] 
+**auto_publish** | **bool** | Whether the run publishes its outputs into the workflow&#39;s &#x60;&#x60;default_publish_path_part_id&#x60;&#x60; on its own. | 
+**auto_publish_warning** | [**PublishFailureCode**](PublishFailureCode.md) |  | [optional] 
 **inputs** | [**RunFolder**](RunFolder.md) |  | 
 **outputs** | [**RunFolder**](RunFolder.md) |  | 
 **discussions** | [**RunFolderRef**](RunFolderRef.md) |  | 

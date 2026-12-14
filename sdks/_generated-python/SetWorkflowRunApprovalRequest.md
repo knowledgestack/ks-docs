@@ -1,6 +1,6 @@
 # SetWorkflowRunApprovalRequest
 
-Body for ``POST /v1/workflow-runs/{run_id}/approval``.  Approves an entire completed run in one call — every output document under ``outputs/`` plus the run folder itself. ``reason`` is an optional reviewer note persisted on each approval audit row.
+Body for ``POST /v1/workflow-runs/{run_id}/approval``.  ``approved`` approves an entire completed run in one call — every output document under ``outputs/`` plus the run folder itself. ``pending`` takes an approved run's approval back, with its approved outputs', and moves each live published copy to the trash and unlinks it. ``reason`` is an optional reviewer note persisted on each approval audit row or unapproval event.
 
 ## Properties
 

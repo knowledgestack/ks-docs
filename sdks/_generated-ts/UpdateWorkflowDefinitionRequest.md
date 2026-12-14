@@ -19,6 +19,8 @@ Name | Type
 `approvalRequired` | boolean
 `selectedSkillIds` | Array&lt;string&gt;
 `commonFilePathPartIds` | Array&lt;string&gt;
+`defaultPublishPathPartId` | string
+`autoPublish` | boolean
 
 ## Example
 
@@ -39,6 +41,8 @@ const example = {
   "approvalRequired": null,
   "selectedSkillIds": null,
   "commonFilePathPartIds": null,
+  "defaultPublishPathPartId": null,
+  "autoPublish": null,
 } satisfies UpdateWorkflowDefinitionRequest
 
 console.log(example)

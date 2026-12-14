@@ -14,7 +14,7 @@ All URIs are relative to *http://localhost:8000*
 
 Bulk Move Handler
 
-Move the selected folders and documents into &#x60;&#x60;target_folder_id&#x60;&#x60;.  The destination is checked once up front — an invalid target returns &#x60;&#x60;400&#x60;&#x60; and a target the caller cannot write returns &#x60;&#x60;403&#x60;&#x60;, before any item moves. Each source then moves in its own transaction; items the caller may not write, that are sealed, held by another user, that would form a cycle, hit a name collision, or sit inside another selected folder land in &#x60;&#x60;failed&#x60;&#x60; with a reason while the rest succeed.
+Move the selected folders and documents into &#x60;&#x60;target_folder_id&#x60;&#x60;.  The destination is checked once up front — an invalid target returns &#x60;&#x60;400&#x60;&#x60;, a target the caller cannot write returns &#x60;&#x60;403&#x60;&#x60; and one an approval seals returns &#x60;&#x60;409&#x60;&#x60; &#x60;&#x60;sealed&#x60;&#x60;, before any item moves. Each source then moves in its own transaction; items the caller may not write, that are sealed, held by another user, that would form a cycle, hit a name collision, or sit inside another selected folder land in &#x60;&#x60;failed&#x60;&#x60; with a reason while the rest succeed.
 
 ### Example
 

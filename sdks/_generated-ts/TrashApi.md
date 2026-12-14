@@ -19,7 +19,7 @@ All URIs are relative to *http://localhost:8000*
 
 Bulk Permanently Delete Trash Handler
 
-Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller\&#39;s trash scope lands in &#x60;&#x60;failed&#x60;&#x60; as &#x60;&#x60;not_found&#x60;&#x60;; the rest are hard-deleted and their Qdrant points purged.
+Permanently delete the selected trashed objects (by PDO id), per item.  An object not visible in the caller\&#39;s trash scope lands in &#x60;&#x60;failed&#x60;&#x60; as &#x60;&#x60;not_found&#x60;&#x60;. One holding run outputs with live published copies outside it is purged when &#x60;&#x60;published_copies&#x60;&#x60; says what to do with them (&#x60;&#x60;keep&#x60;&#x60; or &#x60;&#x60;delete&#x60;&#x60;, as on the single purge); without it, it lands as &#x60;&#x60;has_published_copy&#x60;&#x60; with the copies listed in its &#x60;&#x60;published_copies&#x60;&#x60;. When &#x60;&#x60;delete&#x60;&#x60; cannot move a copy to the trash it lands as &#x60;&#x60;forbidden&#x60;&#x60;, &#x60;&#x60;sealed&#x60;&#x60; or &#x60;&#x60;checked_out&#x60;&#x60;. The rest are hard-deleted and their Qdrant points purged.
 
 ### Example
 
@@ -345,11 +345,11 @@ example().catch(console.error);
 
 ## permanentlyDeleteTrashItem
 
-> permanentlyDeleteTrashItem(pathPartId)
+> permanentlyDeleteTrashItem(pathPartId, publishedCopies)
 
 Permanently Delete Trash Item Handler
 
-Permanently delete a top-level trash item.
+Permanently delete a top-level trash item.  When run outputs inside it have live published copies outside it, the caller chooses with &#x60;&#x60;published_copies&#x60;&#x60;: &#x60;&#x60;keep&#x60;&#x60; leaves the copies in the knowledge base without their link to the run, &#x60;&#x60;delete&#x60;&#x60; moves them to the trash too. Without a choice: 409 &#x60;&#x60;has_published_copy&#x60;&#x60;, whose &#x60;&#x60;published_copies&#x60;&#x60; lists each copy the caller can open (where it is and its output) and counts the rest. When &#x60;&#x60;delete&#x60;&#x60; cannot move a copy to the trash, the request fails with that copy\&#39;s error (403, 409 &#x60;&#x60;sealed&#x60;&#x60;, or 409 &#x60;&#x60;conflict&#x60;&#x60; for another person\&#39;s checkout) and nothing is deleted. A copy already in the trash never asks.
 
 ### Example
 
@@ -373,6 +373,8 @@ async function example() {
   const body = {
     // string | Trashed PathPart ID
     pathPartId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // PublishedCopiesChoice | What a permanent delete does with the live published copies of the run outputs it removes: \'keep\' leaves them in the knowledge base as they are, without their link to the run; \'delete\' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 \'has_published_copy\', whose \'published_copies\' lists them. (optional)
+    publishedCopies: ...,
   } satisfies PermanentlyDeleteTrashItemRequest;
 
   try {
@@ -393,6 +395,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **pathPartId** | `string` | Trashed PathPart ID | [Defaults to `undefined`] |
+| **publishedCopies** | `PublishedCopiesChoice` | What a permanent delete does with the live published copies of the run outputs it removes: \&#39;keep\&#39; leaves them in the knowledge base as they are, without their link to the run; \&#39;delete\&#39; moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 \&#39;has_published_copy\&#39;, whose \&#39;published_copies\&#39; lists them. | [Optional] [Defaults to `undefined`] [Enum: keep, delete] |
 
 ### Return type
 

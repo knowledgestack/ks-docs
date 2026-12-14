@@ -22,7 +22,13 @@ Bulk Permanently Delete Trash Handler
 Permanently delete the selected trashed objects (by PDO id), per item.
 
 An object not visible in the caller's trash scope lands in ``failed`` as
-``not_found``; the rest are hard-deleted and their Qdrant points purged.
+``not_found``. One holding run outputs with live published copies outside
+it is purged when ``published_copies`` says what to do with them (``keep``
+or ``delete``, as on the single purge); without it, it lands as
+``has_published_copy`` with the copies listed in its
+``published_copies``. When ``delete`` cannot move a copy to the trash it
+lands as ``forbidden``, ``sealed`` or ``checked_out``. The rest are
+hard-deleted and their Qdrant points purged.
 
 ### Example
 
@@ -401,13 +407,23 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **permanently_delete_trash_item**
-> permanently_delete_trash_item(path_part_id)
+> permanently_delete_trash_item(path_part_id, published_copies=published_copies)
 
 **Synchronous variant:** `permanently_delete_trash_item_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
 Permanently Delete Trash Item Handler
 
 Permanently delete a top-level trash item.
+
+When run outputs inside it have live published copies outside it, the
+caller chooses with ``published_copies``: ``keep`` leaves the copies in the
+knowledge base without their link to the run, ``delete`` moves them to the
+trash too. Without a choice: 409 ``has_published_copy``, whose
+``published_copies`` lists each copy the caller can open (where it is and
+its output) and counts the rest. When ``delete`` cannot move a copy to the
+trash, the request fails with that copy's error (403, 409 ``sealed``, or
+409 ``conflict`` for another person's checkout) and nothing is deleted. A
+copy already in the trash never asks.
 
 ### Example
 
@@ -416,6 +432,7 @@ Permanently delete a top-level trash item.
 
 ```python
 import ksapi
+from ksapi.models.published_copies_choice import PublishedCopiesChoice
 from ksapi.rest import ApiException
 from pprint import pprint
 
@@ -446,10 +463,11 @@ async with ksapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ksapi.TrashApi(api_client)
     path_part_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Trashed PathPart ID
+    published_copies = ksapi.PublishedCopiesChoice() # PublishedCopiesChoice | What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them. (optional)
 
     try:
         # Permanently Delete Trash Item Handler
-        await api_instance.permanently_delete_trash_item(path_part_id)
+        await api_instance.permanently_delete_trash_item(path_part_id, published_copies=published_copies)
     except Exception as e:
         print("Exception when calling TrashApi->permanently_delete_trash_item: %s\n" % e)
 ```
@@ -462,6 +480,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **path_part_id** | **UUID**| Trashed PathPart ID | 
+ **published_copies** | [**PublishedCopiesChoice**](.md)| What a permanent delete does with the live published copies of the run outputs it removes: &#39;keep&#39; leaves them in the knowledge base as they are, without their link to the run; &#39;delete&#39; moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 &#39;has_published_copy&#39;, whose &#39;published_copies&#39; lists them. | [optional] 
 
 ### Return type
 

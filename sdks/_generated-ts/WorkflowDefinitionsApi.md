@@ -21,6 +21,8 @@ All URIs are relative to *http://localhost:8000*
 
 Create Workflow Definition Handler
 
+Create a workflow under a writable folder.  Under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;.
+
 ### Example
 
 ```ts
@@ -90,11 +92,11 @@ example().catch(console.error);
 
 ## createWorkflowRun
 
-> WorkflowRunResponse createWorkflowRun(definitionId, files, inputScope, idempotencyKey, autoStart, userMessage, name, selectedSkillIds)
+> WorkflowRunResponse createWorkflowRun(definitionId, files, inputScope, idempotencyKey, autoStart, userMessage, name, selectedSkillIds, autoPublish)
 
 Create Workflow Run Handler
 
-Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run\&#39;s &#x60;&#x60;inputs/&#x60;&#x60; folder and/or PATCHes &#x60;&#x60;input_scope&#x60;&#x60; before Start). Each &#x60;&#x60;input_scope&#x60;&#x60; entry is resolved per its part_type: a DOCUMENT is pinned to its active &#x60;&#x60;DOCUMENT_VERSION&#x60;&#x60;; a FOLDER is pinned by reference only and read live by the runner.  &#x60;&#x60;files&#x60;&#x60; is DEPRECATED — see the field description. When supplied, uploads are still ingested under &#x60;&#x60;runs/&lt;id&gt;/inputs/&#x60;&#x60; so callers mid-migration keep working, but the call blocks on synchronous S3 upload.
+Create a NOT_STARTED run draft, optionally seeded with KB references.  All three fields are optional: an empty request creates an empty draft instantly (the two-step flow — the FE then uploads files into the run\&#39;s &#x60;&#x60;inputs/&#x60;&#x60; folder and/or PATCHes &#x60;&#x60;input_scope&#x60;&#x60; before Start). Each &#x60;&#x60;input_scope&#x60;&#x60; entry is resolved per its part_type: a DOCUMENT is pinned to its active &#x60;&#x60;DOCUMENT_VERSION&#x60;&#x60;; a FOLDER is pinned by reference only and read live by the runner.  &#x60;&#x60;files&#x60;&#x60; is DEPRECATED — see the field description. When supplied, uploads are still ingested under &#x60;&#x60;runs/&lt;id&gt;/inputs/&#x60;&#x60; so callers mid-migration keep working, but the call blocks on synchronous S3 upload.  A workflow that is approved, or in or below an approved folder, takes no new run: 409 &#x60;&#x60;sealed&#x60;&#x60;, naming the approved item, after the replay of an idempotent create.
 
 ### Example
 
@@ -132,6 +134,8 @@ async function example() {
     name: 'name_example',
     // string | JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition\\\'s prefill — the run\\\'s skills are the definition\\\'s list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition\\\'s skills. (optional)
     selectedSkillIds: 'selectedSkillIds_example',
+    // boolean | Whether the run publishes its outputs into the workflow\\\'s ``default_publish_path_part_id`` on its own. Omit to use the workflow\\\'s ``auto_publish``, off while it has no folder (never set, or purged); an explicit true needs that folder (422). (optional)
+    autoPublish: true,
   } satisfies CreateWorkflowRunRequest;
 
   try {
@@ -159,6 +163,7 @@ example().catch(console.error);
 | **userMessage** | `string` | Optional note carried to the auto-start dispatch (the equivalent of the Start endpoint\\\&#39;s &#x60;&#x60;user_message&#x60;&#x60; for a self-starting run). Applied only when &#x60;&#x60;auto_start&#x60;&#x60; fires. | [Optional] [Defaults to `undefined`] |
 | **name** | `string` | Optional display name for the run. Omit to default to the run\\\&#39;s UUID; rename later via PATCH. Must be unique among sibling runs under this definition\\\&#39;s &#x60;&#x60;runs/&#x60;&#x60; folder — a collision returns 409. | [Optional] [Defaults to `undefined`] |
 | **selectedSkillIds** | `string` | JSON array of SKILL PDO UUIDs to force-load into this run ON TOP of the definition\\\&#39;s prefill — the run\\\&#39;s skills are the definition\\\&#39;s list plus these additions. Each must be a SKILL the caller can read (else 400/403). Optional; omit to run with just the definition\\\&#39;s skills. | [Optional] [Defaults to `undefined`] |
+| **autoPublish** | `boolean` | Whether the run publishes its outputs into the workflow\\\&#39;s &#x60;&#x60;default_publish_path_part_id&#x60;&#x60; on its own. Omit to use the workflow\\\&#39;s &#x60;&#x60;auto_publish&#x60;&#x60;, off while it has no folder (never set, or purged); an explicit true needs that folder (422). | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -189,6 +194,8 @@ example().catch(console.error);
 > deleteWorkflowDefinition(definitionId)
 
 Delete Workflow Definition Handler
+
+Move a workflow definition and its runs to trash.  409 while one of its runs is &#x60;&#x60;IN_PROGRESS&#x60;&#x60;. Run outputs with live published copies do not stop it: the copies stay, and a restore brings the workflow back. Only purging it from the trash asks what to do with them.
 
 ### Example
 
@@ -335,6 +342,8 @@ example().catch(console.error);
 > WorkflowDefinitionResponse instantiateWorkflowTemplate(templateId, instantiateWorkflowTemplateRequest)
 
 Instantiate Workflow Template Handler
+
+Copy a workflow, or create one from a template, under a writable folder.  Under an approved folder, or below one, returns 409 &#x60;&#x60;sealed&#x60;&#x60;.
 
 ### Example
 
@@ -621,7 +630,7 @@ example().catch(console.error);
 
 Update Workflow Definition Handler
 
-Update a workflow definition (PUT semantics).  To move: provide &#x60;&#x60;parent_path_part_id&#x60;&#x60;. Rejected with 409 while a run is IN_PROGRESS. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
+Update a workflow definition (PUT semantics).  To move: provide &#x60;&#x60;parent_path_part_id&#x60;&#x60;. Rejected with 409 while a run is IN_PROGRESS, and with 409 &#x60;&#x60;sealed&#x60;&#x60; into an approved folder or below one. Renaming or moving a workflow that is approved, or sits in an approved folder, also returns 409 &#x60;&#x60;sealed&#x60;&#x60;. The FOR UPDATE load serializes the move against run start, which takes the same definition-row lock.
 
 ### Example
 

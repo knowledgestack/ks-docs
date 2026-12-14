@@ -391,7 +391,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **delete_tenant_user**
-> delete_tenant_user(tenant_id, user_id)
+> delete_tenant_user(tenant_id, user_id, published_copies=published_copies)
 
 **Synchronous variant:** `delete_tenant_user_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -400,7 +400,14 @@ Delete Tenant User Handler
 Remove a user from a tenant (hard delete).
 
 Only non-directory-synced users can be removed. Directory-synced
-users must be managed via directory sync.
+users must be managed via directory sync. Removal purges the user's
+personal space. When runs there have outputs with live published copies
+outside it, the admin chooses with ``published_copies``: ``keep`` leaves
+the copies in the knowledge base, ``delete`` moves them to the trash.
+Without a choice: 409 ``has_published_copy``, listing every copy (where
+it is and its output); nothing changes. When ``delete`` cannot move a
+copy to the trash, the request fails with that copy's error (409
+``sealed`` for an approved folder above it) and nothing changes.
 
 ### Example
 
@@ -409,6 +416,7 @@ users must be managed via directory sync.
 
 ```python
 import ksapi
+from ksapi.models.published_copies_choice import PublishedCopiesChoice
 from ksapi.rest import ApiException
 from pprint import pprint
 
@@ -440,10 +448,11 @@ async with ksapi.ApiClient(configuration) as api_client:
     api_instance = ksapi.TenantsApi(api_client)
     tenant_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
     user_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    published_copies = ksapi.PublishedCopiesChoice() # PublishedCopiesChoice | What a permanent delete does with the live published copies of the run outputs it removes: 'keep' leaves them in the knowledge base as they are, without their link to the run; 'delete' moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 'has_published_copy', whose 'published_copies' lists them. (optional)
 
     try:
         # Delete Tenant User Handler
-        await api_instance.delete_tenant_user(tenant_id, user_id)
+        await api_instance.delete_tenant_user(tenant_id, user_id, published_copies=published_copies)
     except Exception as e:
         print("Exception when calling TenantsApi->delete_tenant_user: %s\n" % e)
 ```
@@ -457,6 +466,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **tenant_id** | **UUID**|  | 
  **user_id** | **UUID**|  | 
+ **published_copies** | [**PublishedCopiesChoice**](.md)| What a permanent delete does with the live published copies of the run outputs it removes: &#39;keep&#39; leaves them in the knowledge base as they are, without their link to the run; &#39;delete&#39; moves them to the trash as the caller. Needed only when there are any: without it the request is refused with 409 &#39;has_published_copy&#39;, whose &#39;published_copies&#39; lists them. | [optional] 
 
 ### Return type
 

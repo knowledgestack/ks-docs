@@ -22,6 +22,8 @@ Why a single item in a bulk operation was not applied.  Every value is produced 
 
 * `NAME_CONFLICT` (value: `'name_conflict'`)
 
+* `RUN_BOUNDARY` (value: `'run_boundary'`)
+
 * `IN_PROGRESS_WORKFLOW` (value: `'in_progress_workflow'`)
 
 * `PERMISSION_LIMIT` (value: `'permission_limit'`)
@@ -31,6 +33,8 @@ Why a single item in a bulk operation was not applied.  Every value is produced 
 * `UNSUPPORTED_DOCUMENT_TYPE` (value: `'unsupported_document_type'`)
 
 * `SUPERSEDED` (value: `'superseded'`)
+
+* `HAS_PUBLISHED_COPY` (value: `'has_published_copy'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

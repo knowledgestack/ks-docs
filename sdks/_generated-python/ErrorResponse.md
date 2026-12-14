@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **entitlement** | [**EntitlementError**](EntitlementError.md) | Set on &#39;quota_exceeded&#39; and &#39;feature_not_available&#39;: which entitlement refused the request and what grants more of it. | [optional] 
 **seats** | [**SeatsError**](SeatsError.md) | Set on &#39;members_exceed_seats&#39; and &#39;seats_above_plan_limit&#39;: the seats asked for and what refused them. | [optional] 
 **scheduled_change** | [**ScheduledChange**](ScheduledChange.md) | Set on &#39;subscription_change_scheduled&#39;: the change it waits for. | [optional] 
+**sealed_by** | [**SealedBy**](SealedBy.md) | Set on &#39;sealed&#39;: the approved item to unapprove first, or the published run output to unpublish. Absent when the sealing folder is one the caller cannot open. | [optional] 
+**published_copies** | [**PublishedCopies**](PublishedCopies.md) | Set on &#39;has_published_copy&#39;: the live published copies the permanent delete would cut loose. Send the request again with published_copies&#x3D;keep or delete. | [optional] 
 
 ## Example
 

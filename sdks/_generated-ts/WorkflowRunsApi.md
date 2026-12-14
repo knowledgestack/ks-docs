@@ -9,11 +9,13 @@ All URIs are relative to *http://localhost:8000*
 | [**getWorkflowRun**](WorkflowRunsApi.md#getworkflowrun) | **GET** /v1/workflow-runs/{run_id} | Get Workflow Run Handler |
 | [**getWorkflowRunsSummary**](WorkflowRunsApi.md#getworkflowrunssummary) | **GET** /v1/workflow-runs/summary | Get Workflow Runs Summary Handler |
 | [**listWorkflowRunsForTenant**](WorkflowRunsApi.md#listworkflowrunsfortenant) | **GET** /v1/workflow-runs | List Workflow Runs For Tenant Handler |
+| [**publishWorkflowRunOutput**](WorkflowRunsApi.md#publishworkflowrunoutput) | **POST** /v1/workflow-runs/{run_id}/outputs/{document_id}/publish | Publish Workflow Run Output Handler |
 | [**resumeWorkflowRun**](WorkflowRunsApi.md#resumeworkflowrun) | **POST** /v1/workflow-runs/{run_id}/resume | Resume Workflow Run Handler |
 | [**retryWorkflowRun**](WorkflowRunsApi.md#retryworkflowrun) | **POST** /v1/workflow-runs/{run_id}/retry | Retry Workflow Run Handler |
 | [**setWorkflowRunApproval**](WorkflowRunsApi.md#setworkflowrunapprovaloperation) | **POST** /v1/workflow-runs/{run_id}/approval | Set Workflow Run Approval Handler |
 | [**startWorkflowRun**](WorkflowRunsApi.md#startworkflowrunoperation) | **POST** /v1/workflow-runs/{run_id}/start | Start Workflow Run Handler |
 | [**stopWorkflowRun**](WorkflowRunsApi.md#stopworkflowrun) | **POST** /v1/workflow-runs/{run_id}/stop | Stop Workflow Run Handler |
+| [**unpublishWorkflowRunOutput**](WorkflowRunsApi.md#unpublishworkflowrunoutput) | **DELETE** /v1/workflow-runs/{run_id}/outputs/{document_id}/publish | Unpublish Workflow Run Output Handler |
 | [**updateWorkflowRun**](WorkflowRunsApi.md#updateworkflowrunoperation) | **PATCH** /v1/workflow-runs/{run_id} | Update Workflow Run Handler |
 | [**workflowRunCallback**](WorkflowRunsApi.md#workflowruncallbackoperation) | **POST** /v1/workflow-runs/{run_id}/callback | Workflow Run Callback Handler |
 
@@ -25,7 +27,7 @@ All URIs are relative to *http://localhost:8000*
 
 Clone Workflow Run Handler
 
-Clone a started run into a new NOT_STARTED draft.  &#x60;&#x60;include_inputs&#x3D;True&#x60;&#x60; pins the source\&#39;s snapshotted inputs onto the new run; uploads stay in the source\&#39;s &#x60;&#x60;inputs/&#x60;&#x60; and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start.
+Clone a started run into a new NOT_STARTED draft.  &#x60;&#x60;include_inputs&#x3D;True&#x60;&#x60; pins the source\&#39;s snapshotted inputs onto the new run; uploads stay in the source\&#39;s &#x60;&#x60;inputs/&#x60;&#x60; and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source\&#39;s &#x60;&#x60;auto_publish&#x60;&#x60; while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 &#x60;&#x60;sealed&#x60;&#x60;, naming the approved item.
 
 ### Example
 
@@ -102,6 +104,8 @@ example().catch(console.error);
 > deleteWorkflowRun(runId)
 
 Delete Workflow Run Handler
+
+Move a terminal or draft workflow run, with everything in it, to trash.  Only its triggerer or an OWNER/ADMIN may (403). 409 while the run is &#x60;&#x60;IN_PROGRESS&#x60;&#x60;. 409 &#x60;&#x60;sealed&#x60;&#x60; while an approved folder above it, or its approved workflow, holds the run, naming that item only to a caller who can read the run; the run\&#39;s own approval does not stop it. Outputs with live published copies do not stop it: the copies stay, and a restore brings the run back. Only purging the run from the trash asks what to do with them.
 
 ### Example
 
@@ -447,6 +451,87 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## publishWorkflowRunOutput
+
+> OutputPublication publishWorkflowRunOutput(runId, documentId, publishOutputRequest)
+
+Publish Workflow Run Output Handler
+
+Publish a run output into a knowledge-base folder as an independent copy.  Copies the output\&#39;s latest version, with its citations and approval, into &#x60;&#x60;folder_id&#x60;&#x60; and starts the copy\&#39;s ingestion, charged as an upload. The run must be &#x60;&#x60;COMPLETED&#x60;&#x60; with the output approved, or need no approval. A &#x60;&#x60;FAILED&#x60;&#x60; (or stopped) run\&#39;s outputs may be published here only when its workflow needs no approval; they are never published automatically. The copy keeps the output\&#39;s name, numbered if taken (&#x60;&#x60;报告 (2).docx&#x60;&#x60;). It is owned by the output\&#39;s reviewer while they are a tenant member, else by the tenant owner; a copy of an output that needed no approval is owned by its publisher.  The copy is approved and read-only: it takes the output\&#39;s approval, or, for an output that needed no approval, its publisher\&#39;s. While the copy is live the copy seals the output as an approval would: a write to it is refused with 409 &#x60;&#x60;sealed&#x60;&#x60; naming the output (\&quot;is published; unpublish it first\&quot;), never the copy, unless the output\&#39;s or its run\&#39;s own approval refuses it first (the approval\&#39;s message), and publishing again is refused (409 &#x60;&#x60;already_published&#x60;&#x60;). Unapproving the output, its run or the copy moves the copy to the trash and unlinks it, so the output can be edited and published again. Moving the copy to the trash any other way (its folder, or a folder above it) unlinks it too: a restore brings it back as an ordinary document. An output type no ingestion takes is refused first (400 &#x60;&#x60;bad_request&#x60;&#x60;). A plan with no ingestion left refuses before anything is copied (429 &#x60;&#x60;quota_exceeded&#x60;&#x60;, 403 &#x60;&#x60;feature_not_available&#x60;&#x60;); the refusal is recorded on the output\&#39;s &#x60;&#x60;publication&#x60;&#x60; unless the output was published before (its copy live, or taken down, moved to the trash or purged since) or its publication holds a failure other than a plan refusal, when it is only returned here. 409 &#x60;&#x60;conflict&#x60;&#x60; when concurrent writes took each of the five free names the copy tried; publish again. Requires read on the output and write on the folder, and a person: an agent is refused (403). Approve on the output is not needed; an output that needs approval must be approved first (409 &#x60;&#x60;approval_required&#x60;&#x60;). &#x60;&#x60;document_id&#x60;&#x60; is the output\&#39;s document id.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  WorkflowRunsApi,
+} from '@knowledge-stack/ksapi';
+import type { PublishWorkflowRunOutputRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new WorkflowRunsApi(config);
+
+  const body = {
+    // string
+    runId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    documentId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // PublishOutputRequest
+    publishOutputRequest: ...,
+  } satisfies PublishWorkflowRunOutputRequest;
+
+  try {
+    const data = await api.publishWorkflowRunOutput(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **runId** | `string` |  | [Defaults to `undefined`] |
+| **documentId** | `string` |  | [Defaults to `undefined`] |
+| **publishOutputRequest** | [PublishOutputRequest](PublishOutputRequest.md) |  | |
+
+### Return type
+
+[**OutputPublication**](OutputPublication.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## resumeWorkflowRun
 
 > WorkflowRunResponse resumeWorkflowRun(runId)
@@ -528,7 +613,7 @@ example().catch(console.error);
 
 Retry Workflow Run Handler
 
-Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips &#x60;&#x60;FAILED -&gt; IN_PROGRESS&#x60;&#x60; against the run\&#39;s existing snapshot and re-dispatches with empty history. Use &#x60;&#x60;resume&#x60;&#x60; to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. Triggerer or OWNER/ADMIN only.  Runs in the background — poll &#x60;&#x60;GET /v1/workflow-runs/{run_id}&#x60;&#x60; (also given in the &#x60;&#x60;Location&#x60;&#x60; header) until &#x60;&#x60;execution_state&#x60;&#x60; is COMPLETED or FAILED.
+Re-run a FAILED run (including a user-stopped one) from scratch.  Restarts the agent cold: flips &#x60;&#x60;FAILED -&gt; IN_PROGRESS&#x60;&#x60; against the run\&#39;s existing snapshot and re-dispatches with empty history. Use &#x60;&#x60;resume&#x60;&#x60; to continue from surviving history instead. 409 if the run is not FAILED (NOT_STARTED/PENDING use Start; COMPLETED is cloned); never-started re-arms. 409 &#x60;&#x60;sealed&#x60;&#x60; if the workflow is approved or sits below an approved folder. Triggerer or OWNER/ADMIN only.  Runs in the background — poll &#x60;&#x60;GET /v1/workflow-runs/{run_id}&#x60;&#x60; (also given in the &#x60;&#x60;Location&#x60;&#x60; header) until &#x60;&#x60;execution_state&#x60;&#x60; is COMPLETED or FAILED.
 
 ### Example
 
@@ -603,7 +688,7 @@ example().catch(console.error);
 
 Set Workflow Run Approval Handler
 
-Approve an entire completed run in one call.  Approves every output document under &#x60;&#x60;outputs/&#x60;&#x60; then the run folder. The run must be &#x60;&#x60;COMPLETED&#x60;&#x60; and its definition must have required approval. Requires approve access to the run folder and refuses agents (assumed identities) — approval is human-in-the-loop. &#x60;&#x60;run_id&#x60;&#x60; is the WorkflowRun id.
+Approve an entire completed run in one call, or take its approval back.  &#x60;&#x60;approved&#x60;&#x60; approves every output document under &#x60;&#x60;outputs/&#x60;&#x60; then the run folder. The run must be &#x60;&#x60;COMPLETED&#x60;&#x60; and its definition must have required approval. A run that auto-publishes then publishes its outputs, and the response shows each output\&#39;s publication. &#x60;&#x60;pending&#x60;&#x60; takes an approved run\&#39;s approval back, and its approved outputs\&#39;, moving each live published copy to the trash; it is for OWNER/ADMIN and the run\&#39;s reviewer. A USER caller needs approve access to the run folder (OWNER/ADMIN bypass path permissions). Agents (assumed identities) are refused — approval is human-in-the-loop. &#x60;&#x60;run_id&#x60;&#x60; is the WorkflowRun id.
 
 ### Example
 
@@ -681,7 +766,7 @@ example().catch(console.error);
 
 Start Workflow Run Handler
 
-Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; &#x60;&#x60;user_message&#x60;&#x60; (when sent) is pinned into the snapshot and shown in the run thread (see &#x60;&#x60;StartWorkflowRunRequest&#x60;&#x60;).  The run executes in the background — poll &#x60;&#x60;GET /v1/workflow-runs/{run_id}&#x60;&#x60; (also given in the &#x60;&#x60;Location&#x60;&#x60; header) until &#x60;&#x60;execution_state&#x60;&#x60; is COMPLETED or FAILED. There is no completion webhook.
+Flip a NOT_STARTED run to IN_PROGRESS and dispatch its agent run.  Idempotent on IN_PROGRESS (returns the row). Terminal states → 409. Inputs still ingesting or in a failed terminal state → 409. A run of a workflow that is approved, or sits below an approved folder → 409 &#x60;&#x60;sealed&#x60;&#x60;, before anything is charged. The snapshot is built at this point (KB DOCUMENTs resolve to active versions, uploaded DVs are walked from inputs/, KB FOLDERs stay live).  The body is optional; &#x60;&#x60;user_message&#x60;&#x60; (when sent) is pinned into the snapshot and shown in the run thread (see &#x60;&#x60;StartWorkflowRunRequest&#x60;&#x60;).  The run executes in the background — poll &#x60;&#x60;GET /v1/workflow-runs/{run_id}&#x60;&#x60; (also given in the &#x60;&#x60;Location&#x60;&#x60; header) until &#x60;&#x60;execution_state&#x60;&#x60; is COMPLETED or FAILED. There is no completion webhook.
 
 ### Example
 
@@ -828,13 +913,91 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## unpublishWorkflowRunOutput
+
+> unpublishWorkflowRunOutput(runId, documentId)
+
+Unpublish Workflow Run Output Handler
+
+Unpublish a run output: it goes back to approved, or to unpublished.  An output that needs no approval goes back to unpublished. Moves the output\&#39;s live published copy to the trash and unlinks it, as unapproving the copy does, but leaves the output\&#39;s approval in place, so it can be published again (charged again). Unapproving the output, its run or the copy unpublishes too. Needs a person (agents get 403) who can read the output and is OWNER/ADMIN, has approve on the output, or is the copy\&#39;s reviewer (the output\&#39;s approver, or the publisher of an output that needed no approval) or its publisher, who need no approve grant. 404 when the document is not an output of the run; 403 before 409 &#x60;&#x60;conflict&#x60;&#x60; when the output has no copy (never published, or its copy was taken down or moved to the trash); 409 &#x60;&#x60;sealed&#x60;&#x60; when an approved folder holds the copy. &#x60;&#x60;document_id&#x60;&#x60; is the output\&#39;s document id.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  WorkflowRunsApi,
+} from '@knowledge-stack/ksapi';
+import type { UnpublishWorkflowRunOutputRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new WorkflowRunsApi(config);
+
+  const body = {
+    // string
+    runId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    documentId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies UnpublishWorkflowRunOutputRequest;
+
+  try {
+    const data = await api.unpublishWorkflowRunOutput(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **runId** | `string` |  | [Defaults to `undefined`] |
+| **documentId** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## updateWorkflowRun
 
 > WorkflowRunResponse updateWorkflowRun(runId, updateWorkflowRunRequest)
 
 Update Workflow Run Handler
 
-Edit a NOT_STARTED run\&#39;s KB scope, name, and / or auto_start.  Both body fields are optional but at least one must be present. The run must be &#x60;&#x60;NOT_STARTED&#x60;&#x60; or &#x60;&#x60;PENDING&#x60;&#x60; (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition\&#39;s &#x60;&#x60;runs/&#x60;&#x60; folder maps to a 409 via &#x60;&#x60;IntegrityError&#x60;&#x60; translation.  Arming &#x60;&#x60;auto_start&#x60;&#x60; on a run that is already &#x60;&#x60;NOT_STARTED&#x60;&#x60; (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A &#x60;&#x60;PENDING&#x60;&#x60; run is left to auto-advance when its uploads finish.
+Edit a draft (NOT_STARTED or PENDING) run\&#39;s KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be &#x60;&#x60;NOT_STARTED&#x60;&#x60; or &#x60;&#x60;PENDING&#x60;&#x60; (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition\&#39;s &#x60;&#x60;runs/&#x60;&#x60; folder maps to a 409 via &#x60;&#x60;IntegrityError&#x60;&#x60; translation.  Arming &#x60;&#x60;auto_start&#x60;&#x60; on a run that is already &#x60;&#x60;NOT_STARTED&#x60;&#x60; (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A &#x60;&#x60;PENDING&#x60;&#x60; run is left to auto-advance when its uploads finish.
 
 ### Example
 
@@ -912,7 +1075,7 @@ example().catch(console.error);
 
 Workflow Run Callback Handler
 
-Terminal-state write seam for the in-process agent runner.  The gating Temporal activities &#x60;&#x60;mark_run_completed_activity&#x60;&#x60; and &#x60;&#x60;mark_run_failed_activity&#x60;&#x60; authenticate as the triggering user (via &#x60;&#x60;assume_user&#x60;&#x60;) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns &#x60;&#x60;already_terminal&#x60;&#x60; and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run\&#39;s triggering user (&#x60;&#x60;run.user_id&#x60;&#x60;) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.
+Terminal-state write seam for the in-process agent runner.  The gating Temporal activities &#x60;&#x60;mark_run_completed_activity&#x60;&#x60; and &#x60;&#x60;mark_run_failed_activity&#x60;&#x60; authenticate as the triggering user (via &#x60;&#x60;assume_user&#x60;&#x60;) and POST here. Only the user who triggered the run (or OWNER/ADMIN) may write its terminal state. The handler is idempotent: a callback against an already-terminal row returns &#x60;&#x60;already_terminal&#x60;&#x60; and the activity-level retry treats it as a no-op.  On the first terminal transition it emails the run\&#39;s triggering user (&#x60;&#x60;run.user_id&#x60;&#x60;) a completion or failure notification. Only already-loaded columns are captured in-session; recipient/language lookups and the send run post-commit and best-effort, so a rolled-back transaction never notifies and a notification failure never fails the callback.  A completed run that auto-publishes then publishes its outputs; a repeated callback repeats that, which publishes only what is still unpublished.
 
 ### Example
 

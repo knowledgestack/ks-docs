@@ -19,6 +19,8 @@ Name | Type
 `isTemplate` | boolean
 `selectedSkillIds` | Array&lt;string&gt;
 `commonFilePathPartIds` | Array&lt;string&gt;
+`defaultPublishPathPartId` | string
+`autoPublish` | boolean
 
 ## Example
 
@@ -39,6 +41,8 @@ const example = {
   "isTemplate": null,
   "selectedSkillIds": null,
   "commonFilePathPartIds": null,
+  "defaultPublishPathPartId": null,
+  "autoPublish": null,
 } satisfies CreateWorkflowDefinitionRequest
 
 console.log(example)

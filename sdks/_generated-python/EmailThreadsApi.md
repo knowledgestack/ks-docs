@@ -33,6 +33,9 @@ conversation two connected mailboxes are both on keeps one thread per
 mailbox: permissions follow the connector's path, and merging the two would
 hang mail one side cannot read under a thread the other side can.
 
+A person's new conversation under an approved folder, or below one,
+returns 409 ``sealed``; a mailbox sync still files its own there.
+
 ### Example
 
 * Api Key Authentication (cookieAuth):
@@ -126,6 +129,8 @@ Move a conversation and its messages to trash. Not exposed on the FE.
 
 Returns 409 for a conversation synced from a mailbox; the path system
 refuses to trash a system-managed subtree anyway, and this says so first.
+A person's conversation under an approved folder, or below one, returns
+409 ``sealed``; the mailbox sync's own removals do not come through here.
 
 ### Example
 

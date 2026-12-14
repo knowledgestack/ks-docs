@@ -26,6 +26,9 @@ Name | Type | Description | Notes
 **active_version_id** | **UUID** | Active version ID | 
 **active_version** | [**DocumentVersionResponse**](DocumentVersionResponse.md) |  | 
 **checkout** | [**DocumentCheckoutResponse**](DocumentCheckoutResponse.md) | Active write-lock state. Null when no checkout is held. Populated on detail endpoints (GET /v1/documents/{id}). Any tenant member with read access may observe this state. | [optional] 
+**published_from** | [**PublicationLink**](PublicationLink.md) | The run output this copy was published from. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere, when this is not a published copy, or no longer one: taken down, moved to the trash (a restore does not link it again), or its output permanently deleted. | [optional] 
+**published_to** | [**PublicationLink**](PublicationLink.md) | The live copy this run output was published as. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere or when it has no live copy. | [optional] 
+**approval** | [**DocumentApproval**](DocumentApproval.md) | Who last moved this document&#39;s approval, and when. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere or when its approval never changed. A published copy carries its output&#39;s. | [optional] 
 **description** | **str** | One-line &#39;use when…&#39; routing signal, from the SKILL.md frontmatter. | 
 **max_run_duration_seconds** | **int** |  | 
 **instruction_path_part_id** | **UUID** | DOCUMENT path_part of the instruction document | 
@@ -34,6 +37,8 @@ Name | Type | Description | Notes
 **is_template** | **bool** | Whether this definition is a non-runnable template | 
 **selected_skill_ids** | **List[UUID]** | Skill PDO ids force-loaded into every run by default. The FE prefills these as the run&#39;s selected skills. | [optional] 
 **common_file_path_part_ids** | **List[UUID]** | Common files attached to every run (path_part ids). The FE renders these as &#39;attached to every run&#39; on the workflow page. | [optional] 
+**default_publish_path_part_id** | **UUID** | FOLDER path_part that run outputs are published into; null when none is set, or the folder was purged. | [optional] 
+**auto_publish** | **bool** | Whether the run publishes its outputs into the workflow&#39;s &#x60;&#x60;default_publish_path_part_id&#x60;&#x60; on its own. | 
 **created_from_id** | **UUID** | Source definition this workflow was copied from (a template or any other workflow); null if hand-authored. | 
 **copy_count** | **int** | Number of workflows copied from this definition. | [optional] [default to 0]
 **last_run** | [**LastRunSummary**](LastRunSummary.md) | The definition&#39;s most recent run, or null if never run. | [optional] 
@@ -51,6 +56,7 @@ Name | Type | Description | Notes
 **failure_code** | [**RunFailureCode**](RunFailureCode.md) |  | [optional] 
 **auto_start** | **bool** | Whether the run dispatches itself once its &#x60;&#x60;inputs/&#x60;&#x60; uploads finish ingesting, with no separate Start call. | 
 **auto_start_user_message** | **str** | The note applied when this run auto-starts (set via create / PATCH &#x60;&#x60;user_message&#x60;&#x60;); null when none was supplied. | [optional] 
+**auto_publish_warning** | [**PublishFailureCode**](PublishFailureCode.md) |  | [optional] 
 **inputs** | [**RunFolder**](RunFolder.md) |  | 
 **outputs** | [**RunFolder**](RunFolder.md) |  | 
 **discussions** | [**RunFolderRef**](RunFolderRef.md) |  | 

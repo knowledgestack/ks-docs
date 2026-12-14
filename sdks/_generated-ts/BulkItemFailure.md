@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `id` | string
 `reason` | [BulkFailureReason](BulkFailureReason.md)
+`publishedCopies` | [PublishedCopies](PublishedCopies.md)
 
 ## Example
 
@@ -19,6 +20,7 @@ import type { BulkItemFailure } from '@knowledge-stack/ksapi'
 const example = {
   "id": null,
   "reason": null,
+  "publishedCopies": null,
 } satisfies BulkItemFailure
 
 console.log(example)

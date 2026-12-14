@@ -14,7 +14,7 @@ All URIs are relative to *http://localhost:8000*
 
 Bulk Delete Handler
 
-Move the selected folders and documents to Trash, reporting per item.  Each id is soft-deleted in its own transaction: items the caller may not delete, that are approval-sealed, held by another user, contain an in-progress run, or sit inside another selected folder land in &#x60;&#x60;failed&#x60;&#x60; with a reason while the rest succeed. Over the selection cap returns &#x60;&#x60;400&#x60;&#x60;.
+Move the selected folders and documents to Trash, reporting per item.  Each id is soft-deleted in its own transaction: items the caller may not delete, that are approval-sealed, held by another user, contain an in-progress run, or sit inside another selected folder land in &#x60;&#x60;failed&#x60;&#x60; with a reason while the rest succeed. A run output whose published copy is live, or the copy itself (it is approved), fails with &#x60;&#x60;sealed&#x60;&#x60; when selected on its own. A copy under a selected folder is trashed with it and unlinked from its run output, as unpublishing does: Publish is available on the output again, and a restore does not link it again. Only a purge asks about a live copy of an output it removes.  Over the selection cap returns &#x60;&#x60;400&#x60;&#x60;.
 
 ### Example
 

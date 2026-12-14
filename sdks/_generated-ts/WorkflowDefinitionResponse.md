@@ -22,6 +22,8 @@ Name | Type
 `isTemplate` | boolean
 `selectedSkillIds` | Array&lt;string&gt;
 `commonFilePathPartIds` | Array&lt;string&gt;
+`defaultPublishPathPartId` | string
+`autoPublish` | boolean
 `createdFromId` | string
 `copyCount` | number
 `lastRun` | [LastRunSummary](LastRunSummary.md)
@@ -58,6 +60,8 @@ const example = {
   "isTemplate": null,
   "selectedSkillIds": null,
   "commonFilePathPartIds": null,
+  "defaultPublishPathPartId": null,
+  "autoPublish": null,
   "createdFromId": null,
   "copyCount": null,
   "lastRun": null,

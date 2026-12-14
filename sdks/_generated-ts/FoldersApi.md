@@ -21,7 +21,7 @@ All URIs are relative to *http://localhost:8000*
 
 Create Folder Handler
 
-Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent\&#39;s children list.
+Create a new folder.  The folder is created as a child of the specified parent folder. It is automatically added to the end of the parent\&#39;s children list. Nothing new goes into an approved folder or below it (409 &#x60;&#x60;sealed&#x60;&#x60;).
 
 ### Example
 
@@ -96,7 +96,7 @@ example().catch(console.error);
 
 Delete Folder Handler
 
-Move a folder and all its contents to trash.
+Move a folder and all its contents to trash.  A run output inside with a live published copy outside does not stop it: the copy stays, and a restore brings the output back. Only purging the folder from the trash asks what to do with such copies. A published copy inside is unlinked from its run output, as unpublishing does: Publish is available on the output again, and a restore brings the copy back as an ordinary approved document, not linked again.  409 &#x60;&#x60;sealed&#x60;&#x60; while an approved folder above it seals the folder; the folder\&#39;s own approval does not stop trashing it.
 
 ### Example
 
@@ -546,7 +546,7 @@ example().catch(console.error);
 
 ## searchItems
 
-> SearchItemsResponse searchItems(nameLike, partType, sortOrder, withTags, parentPathPartId, limit, offset, documentType, ownerId, createdAfter, createdBefore, updatedAfter, updatedBefore, includeTagIds, excludeTagIds)
+> SearchItemsResponse searchItems(nameLike, partType, sortOrder, withTags, parentPathPartId, runPathPartId, limit, offset, documentType, ownerId, createdAfter, createdBefore, updatedAfter, updatedBefore, includeTagIds, excludeTagIds)
 
 Search Items Handler
 
@@ -582,6 +582,8 @@ async function example() {
     withTags: true,
     // string | Scope search to descendants of this folder\'s path part (optional)
     parentPathPartId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string | The workflow run searching. A run\'s inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search. (optional)
+    runPathPartId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
     // number | Number of items per page (optional)
     limit: 56,
     // number | Number of items to skip (optional)
@@ -626,6 +628,7 @@ example().catch(console.error);
 | **sortOrder** | `SearchSortOrder` | Sort order for results (default: RELEVANCE) | [Optional] [Defaults to `undefined`] [Enum: RELEVANCE, NAME, UPDATED_AT, CREATED_AT] |
 | **withTags** | `boolean` | Include tags in the response (default: false) | [Optional] [Defaults to `false`] |
 | **parentPathPartId** | `string` | Scope search to descendants of this folder\&#39;s path part | [Optional] [Defaults to `undefined`] |
+| **runPathPartId** | `string` | The workflow run searching. A run\&#39;s inputs and outputs are found only by a search that names the run or is scoped inside it; their published copies are found by every search. | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
 | **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |
 | **documentType** | `Array<DocumentType>` | Only documents of these types; repeat the parameter to select several (default: every type, every item kind) | [Optional] |
@@ -667,7 +670,7 @@ example().catch(console.error);
 
 Update Folder Handler
 
-Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide &#x60;name&#x60; field. To move: provide &#x60;parent_path_part_id&#x60; field. To toggle Qdrant exclusion for this folder and its descendants: provide &#x60;exclude_from_qdrant&#x60; field. Any combination can be sent in a single request.
+Update a folder (rename, move, and/or toggle Qdrant exclusion).  To rename: provide &#x60;name&#x60; field. To move: provide &#x60;parent_path_part_id&#x60; field. To toggle Qdrant exclusion for this folder and its descendants: provide &#x60;exclude_from_qdrant&#x60; field. Any combination can be sent in a single request.  A rename or move returns 409 &#x60;&#x60;sealed&#x60;&#x60; while an approved folder above it seals the folder, and a move to a different parent also while the folder is approved itself or the destination is in an approved folder; &#x60;&#x60;sealed_by&#x60;&#x60; names the approved folder. Toggling Qdrant exclusion is not sealed.
 
 ### Example
 

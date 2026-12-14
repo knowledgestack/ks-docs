@@ -27,6 +27,9 @@ Name | Type | Description | Notes
 **pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) | Caller&#39;s effective rights; null on mutation responses. | [optional] 
 **checkout** | [**DocumentCheckoutResponse**](DocumentCheckoutResponse.md) | Active write-lock state. Null when no checkout is held. Populated on detail endpoints (GET /v1/documents/{id}). Any tenant member with read access may observe this state. | [optional] 
+**published_from** | [**PublicationLink**](PublicationLink.md) | The run output this copy was published from. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere, when this is not a published copy, or no longer one: taken down, moved to the trash (a restore does not link it again), or its output permanently deleted. | [optional] 
+**published_to** | [**PublicationLink**](PublicationLink.md) | The live copy this run output was published as. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere or when it has no live copy. | [optional] 
+**approval** | [**DocumentApproval**](DocumentApproval.md) | Who last moved this document&#39;s approval, and when. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere or when its approval never changed. A published copy carries its output&#39;s. | [optional] 
 
 ## Example
 

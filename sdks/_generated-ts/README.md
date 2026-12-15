@@ -54,7 +54,7 @@ Below this line is auto-generated reference content.
 
 ---
 
-# @knowledge-stack/ksapi@3.48.0
+# @knowledge-stack/ksapi@3.49.0
 
 A TypeScript SDK client for the localhost API.
 
@@ -284,6 +284,12 @@ All URIs are relative to *http://localhost:8000*
 *MemoryApi* | [**listMemoryProposals**](docs/MemoryApi.md#listmemoryproposals) | **GET** /v1/memory/proposals | List Memory Proposals Handler
 *MemoryApi* | [**proposeMemoryChunk**](docs/MemoryApi.md#proposememorychunkoperation) | **POST** /v1/memory/proposals | Propose Memory Chunk Handler
 *MemoryApi* | [**rejectMemoryProposal**](docs/MemoryApi.md#rejectmemoryproposal) | **POST** /v1/memory/proposals/{chunk_id}/reject | Reject Memory Proposal Handler
+*NotificationsApi* | [**getNotificationPreferences**](docs/NotificationsApi.md#getnotificationpreferences) | **GET** /v1/notifications/preferences | Get Notification Preferences Handler
+*NotificationsApi* | [**getUnreadNotificationCount**](docs/NotificationsApi.md#getunreadnotificationcount) | **GET** /v1/notifications/unread-count | Get Unread Notification Count Handler
+*NotificationsApi* | [**listNotifications**](docs/NotificationsApi.md#listnotifications) | **GET** /v1/notifications | List Notifications Handler
+*NotificationsApi* | [**markAllNotificationsRead**](docs/NotificationsApi.md#markallnotificationsread) | **POST** /v1/notifications/read-all | Mark All Notifications Read Handler
+*NotificationsApi* | [**markNotificationRead**](docs/NotificationsApi.md#marknotificationread) | **POST** /v1/notifications/{notification_id}/read | Mark Notification Read Handler
+*NotificationsApi* | [**updateNotificationPreferences**](docs/NotificationsApi.md#updatenotificationpreferencesoperation) | **PUT** /v1/notifications/preferences | Update Notification Preferences Handler
 *PathPartApprovalsApi* | [**getPathPartApproval**](docs/PathPartApprovalsApi.md#getpathpartapproval) | **GET** /v1/path-parts/{path_part_id}/approval | Get Path Part Approval Handler
 *PathPartApprovalsApi* | [**setPathPartApproval**](docs/PathPartApprovalsApi.md#setpathpartapproval) | **POST** /v1/path-parts/{path_part_id}/approval | Set Path Part Approval Handler
 *PathPartsApi* | [**appendPathPartEvent**](docs/PathPartsApi.md#appendpathpartevent) | **POST** /v1/path-parts/{path_part_id}/events | Append Path Part Event Handler
@@ -739,12 +745,14 @@ All URIs are relative to *http://localhost:8000*
 - [LineageGraphResponse](docs/LineageGraphResponse.md)
 - [LineageNodeResponse](docs/LineageNodeResponse.md)
 - [ListedItem](docs/ListedItem.md)
+- [LocalizedTextResponse](docs/LocalizedTextResponse.md)
 - [LocationInner](docs/LocationInner.md)
 - [MailCredentialListResponse](docs/MailCredentialListResponse.md)
 - [MailCredentialOption](docs/MailCredentialOption.md)
 - [MailCredentialResponse](docs/MailCredentialResponse.md)
 - [MailEmbedState](docs/MailEmbedState.md)
 - [MailIngestionState](docs/MailIngestionState.md)
+- [MarkAllNotificationsReadResponse](docs/MarkAllNotificationsReadResponse.md)
 - [MembershipResponse](docs/MembershipResponse.md)
 - [MemoryBodyResponse](docs/MemoryBodyResponse.md)
 - [MemoryEntryResponse](docs/MemoryEntryResponse.md)
@@ -756,6 +764,14 @@ All URIs are relative to *http://localhost:8000*
 - [ModelTableResult](docs/ModelTableResult.md)
 - [NetworkClass](docs/NetworkClass.md)
 - [NonFilesystemReferenceType](docs/NonFilesystemReferenceType.md)
+- [NotificationCategoryResponse](docs/NotificationCategoryResponse.md)
+- [NotificationChannelResponse](docs/NotificationChannelResponse.md)
+- [NotificationPreferenceResponse](docs/NotificationPreferenceResponse.md)
+- [NotificationPreferenceUpdate](docs/NotificationPreferenceUpdate.md)
+- [NotificationPreferencesResponse](docs/NotificationPreferencesResponse.md)
+- [NotificationResponse](docs/NotificationResponse.md)
+- [NotificationSubjectResponse](docs/NotificationSubjectResponse.md)
+- [NotificationTypeResponse](docs/NotificationTypeResponse.md)
 - [OnboardingState](docs/OnboardingState.md)
 - [OnboardingStateUpdate](docs/OnboardingStateUpdate.md)
 - [OnboardingStep](docs/OnboardingStep.md)
@@ -779,6 +795,7 @@ All URIs are relative to *http://localhost:8000*
 - [PaginatedResponseListedItem](docs/PaginatedResponseListedItem.md)
 - [PaginatedResponseMembershipResponse](docs/PaginatedResponseMembershipResponse.md)
 - [PaginatedResponseMemoryEntryResponse](docs/PaginatedResponseMemoryEntryResponse.md)
+- [PaginatedResponseNotificationResponse](docs/PaginatedResponseNotificationResponse.md)
 - [PaginatedResponsePathPartResponse](docs/PaginatedResponsePathPartResponse.md)
 - [PaginatedResponsePendingMemoryChunkResponse](docs/PaginatedResponsePendingMemoryChunkResponse.md)
 - [PaginatedResponsePermissionResponse](docs/PaginatedResponsePermissionResponse.md)
@@ -959,6 +976,7 @@ All URIs are relative to *http://localhost:8000*
 - [TrashItemResponse](docs/TrashItemResponse.md)
 - [TurnResponseWrite](docs/TurnResponseWrite.md)
 - [UnfinishedMail](docs/UnfinishedMail.md)
+- [UnreadNotificationCountResponse](docs/UnreadNotificationCountResponse.md)
 - [UpdateApiConnectionRequest](docs/UpdateApiConnectionRequest.md)
 - [UpdateChunkContentRequest](docs/UpdateChunkContentRequest.md)
 - [UpdateChunkMetadataRequest](docs/UpdateChunkMetadataRequest.md)
@@ -971,6 +989,7 @@ All URIs are relative to *http://localhost:8000*
 - [UpdateGroupRequest](docs/UpdateGroupRequest.md)
 - [UpdateInviteRequest](docs/UpdateInviteRequest.md)
 - [UpdateMailCredentialRequest](docs/UpdateMailCredentialRequest.md)
+- [UpdateNotificationPreferencesRequest](docs/UpdateNotificationPreferencesRequest.md)
 - [UpdatePermissionRequest](docs/UpdatePermissionRequest.md)
 - [UpdateSectionRequest](docs/UpdateSectionRequest.md)
 - [UpdateSkillRequest](docs/UpdateSkillRequest.md)
@@ -1047,7 +1066,7 @@ and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `development`
-- Package version: `3.48.0`
+- Package version: `3.49.0`
 - Generator version: `7.26.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

@@ -1394,11 +1394,10 @@ idempotent: a callback against an already-terminal row returns
 ``already_terminal`` and the activity-level retry treats it as a
 no-op.
 
-On the first terminal transition it emails the run's triggering user
-(``run.user_id``) a completion or failure notification. Only already-loaded
-columns are captured in-session; recipient/language lookups and the send run
-post-commit and best-effort, so a rolled-back transaction never notifies and
-a notification failure never fails the callback.
+The terminal write notifies the run's stakeholders in the same transaction
+(see ``api.services.workflow_run_notifications``); mail goes out after
+commit and is retried by the notification sweep, so it never fails the
+callback.
 
 A completed run that auto-publishes then publishes its outputs; a repeated
 callback repeats that, which publishes only what is still unpublished.

@@ -25,6 +25,7 @@ Name | Type
 `transcriptUrl` | string
 `pageScreenshotUrls` | Array&lt;string&gt;
 `systemMetadata` | [DocumentVersionMetadata](DocumentVersionMetadata.md)
+`usableAsRunInput` | boolean
 
 ## Example
 
@@ -51,6 +52,7 @@ const example = {
   "transcriptUrl": null,
   "pageScreenshotUrls": null,
   "systemMetadata": null,
+  "usableAsRunInput": null,
 } satisfies DocumentVersionResponse
 
 console.log(example)

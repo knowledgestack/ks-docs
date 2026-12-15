@@ -620,7 +620,7 @@ configuration = ksapi.Configuration(
 async with ksapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ksapi.SystemJobsApi(api_client)
-    username_like = 'username_like_example' # str | Case-insensitive substring of the first or last name (optional)
+    username_like = 'username_like_example' # str | Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳') (optional)
     limit = 20 # int | Number of items per page (optional) (default to 20)
     offset = 0 # int | Number of items to skip (optional) (default to 0)
 
@@ -640,7 +640,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **username_like** | **str**| Case-insensitive substring of the first or last name | [optional] 
+ **username_like** | **str**| Case-insensitive substring of the name: the first or last name alone, or both in either order (&#39;Anna Smith&#39;, &#39;Smith Anna&#39;, &#39;王芳&#39;) | [optional] 
  **limit** | **int**| Number of items per page | [optional] [default to 20]
  **offset** | **int**| Number of items to skip | [optional] [default to 0]
 

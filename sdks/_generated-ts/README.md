@@ -54,7 +54,7 @@ Below this line is auto-generated reference content.
 
 ---
 
-# @knowledge-stack/ksapi@3.47.1
+# @knowledge-stack/ksapi@3.48.0
 
 A TypeScript SDK client for the localhost API.
 
@@ -166,6 +166,15 @@ All URIs are relative to *http://localhost:8000*
 *ChunksApi* | [**searchChunks**](docs/ChunksApi.md#searchchunks) | **POST** /v1/chunks/search | Search Chunks Handler
 *ChunksApi* | [**updateChunkContent**](docs/ChunksApi.md#updatechunkcontentoperation) | **PATCH** /v1/chunks/{chunk_id}/content | Update Chunk Content Handler
 *ChunksApi* | [**updateChunkMetadata**](docs/ChunksApi.md#updatechunkmetadataoperation) | **PATCH** /v1/chunks/{chunk_id} | Update Chunk Metadata Handler
+*DashboardsApi* | [**checkDashboardSharing**](docs/DashboardsApi.md#checkdashboardsharing) | **POST** /v1/dashboards/{dashboard_id}/share-check | Check Dashboard Sharing Handler
+*DashboardsApi* | [**createDashboard**](docs/DashboardsApi.md#createdashboardoperation) | **POST** /v1/dashboards | Create Dashboard Handler
+*DashboardsApi* | [**discardDashboardDraft**](docs/DashboardsApi.md#discarddashboarddraft) | **DELETE** /v1/dashboards/{dashboard_id}/draft | Discard Dashboard Draft Handler
+*DashboardsApi* | [**editDashboardDraft**](docs/DashboardsApi.md#editdashboarddraftoperation) | **POST** /v1/dashboards/{dashboard_id}/draft/edits | Edit Dashboard Draft Handler
+*DashboardsApi* | [**getDashboard**](docs/DashboardsApi.md#getdashboard) | **GET** /v1/dashboards/{dashboard_id} | Get Dashboard Handler
+*DashboardsApi* | [**getDashboardDraft**](docs/DashboardsApi.md#getdashboarddraft) | **GET** /v1/dashboards/{dashboard_id}/draft | Get Dashboard Draft Handler
+*DashboardsApi* | [**publishDashboardDraft**](docs/DashboardsApi.md#publishdashboarddraft) | **POST** /v1/dashboards/{dashboard_id}/draft/publish | Publish Dashboard Draft Handler
+*DashboardsApi* | [**queryDashboardData**](docs/DashboardsApi.md#querydashboarddataoperation) | **POST** /v1/dashboards/{dashboard_id}/data | Query Dashboard Data Handler
+*DashboardsApi* | [**searchDashboards**](docs/DashboardsApi.md#searchdashboardsoperation) | **POST** /v1/dashboards/search | Search Dashboards Handler
 *DataSourcesApi* | [**createDataSource**](docs/DataSourcesApi.md#createdatasourceoperation) | **POST** /v1/data-sources | Create Data Source Handler
 *DataSourcesApi* | [**deleteDataSource**](docs/DataSourcesApi.md#deletedatasource) | **DELETE** /v1/data-sources/{data_source_id} | Delete Data Source Handler
 *DataSourcesApi* | [**deleteDataSourceSchema**](docs/DataSourcesApi.md#deletedatasourceschema) | **DELETE** /v1/data-sources/{data_source_id}/schemas/{schema_id} | Delete Data Source Schema Handler
@@ -173,10 +182,13 @@ All URIs are relative to *http://localhost:8000*
 *DataSourcesApi* | [**describeDataSourceTables**](docs/DataSourcesApi.md#describedatasourcetables) | **POST** /v1/data-sources/{data_source_id}/describe | Describe Data Source Tables Handler
 *DataSourcesApi* | [**getDataSource**](docs/DataSourcesApi.md#getdatasource) | **GET** /v1/data-sources/{data_source_id} | Get Data Source Handler
 *DataSourcesApi* | [**getDataSourceCatalog**](docs/DataSourcesApi.md#getdatasourcecatalog) | **GET** /v1/data-sources/{data_source_id}/catalog | Get Data Source Catalog Handler
+*DataSourcesApi* | [**getSpreadsheetTable**](docs/DataSourcesApi.md#getspreadsheettable) | **GET** /v1/data-sources/spreadsheet-tables/{table_id} | Get Spreadsheet Table Handler
+*DataSourcesApi* | [**landSpreadsheetTable**](docs/DataSourcesApi.md#landspreadsheettableoperation) | **POST** /v1/data-sources/spreadsheet-tables | Land Spreadsheet Table Handler
 *DataSourcesApi* | [**listDataSourceSchemas**](docs/DataSourcesApi.md#listdatasourceschemas) | **GET** /v1/data-sources/{data_source_id}/schemas | List Data Source Schemas Handler
 *DataSourcesApi* | [**modelDataSourceTable**](docs/DataSourcesApi.md#modeldatasourcetable) | **POST** /v1/data-sources/{data_source_id}/tables | Model Data Source Table Handler
 *DataSourcesApi* | [**modelDataSourceTables**](docs/DataSourcesApi.md#modeldatasourcetables) | **POST** /v1/data-sources/{data_source_id}/tables/batch | Model Data Source Tables Handler
 *DataSourcesApi* | [**queryDataSource**](docs/DataSourcesApi.md#querydatasource) | **POST** /v1/data-sources/{data_source_id}/query | Query Data Source Handler
+*DataSourcesApi* | [**refreshSpreadsheetTable**](docs/DataSourcesApi.md#refreshspreadsheettable) | **POST** /v1/data-sources/spreadsheet-tables/{table_id}/refresh | Refresh Spreadsheet Table Handler
 *DataSourcesApi* | [**searchDataSourceTables**](docs/DataSourcesApi.md#searchdatasourcetables) | **POST** /v1/data-sources/tables/search | Search Data Source Tables Handler
 *DataSourcesApi* | [**syncDataSource**](docs/DataSourcesApi.md#syncdatasource) | **POST** /v1/data-sources/{data_source_id}/sync | Sync Data Source Handler
 *DataSourcesApi* | [**testDataSourceConnection**](docs/DataSourcesApi.md#testdatasourceconnection) | **POST** /v1/data-sources/{data_source_id}/test | Test Data Source Connection Handler
@@ -505,6 +517,7 @@ All URIs are relative to *http://localhost:8000*
 - [CreateApiKeyResponse](docs/CreateApiKeyResponse.md)
 - [CreateChunkLineageRequest](docs/CreateChunkLineageRequest.md)
 - [CreateChunkRequest](docs/CreateChunkRequest.md)
+- [CreateDashboardRequest](docs/CreateDashboardRequest.md)
 - [CreateDataSourceRequest](docs/CreateDataSourceRequest.md)
 - [CreateDocumentRequest](docs/CreateDocumentRequest.md)
 - [CreateEmailMessageResponse](docs/CreateEmailMessageResponse.md)
@@ -526,6 +539,64 @@ All URIs are relative to *http://localhost:8000*
 - [CreateUploadResponse](docs/CreateUploadResponse.md)
 - [CreateWorkflowDefinitionRequest](docs/CreateWorkflowDefinitionRequest.md)
 - [CurrentUserResponse](docs/CurrentUserResponse.md)
+- [DashboardAreaView](docs/DashboardAreaView.md)
+- [DashboardArrangeTiles](docs/DashboardArrangeTiles.md)
+- [DashboardBarView](docs/DashboardBarView.md)
+- [DashboardChangedIds](docs/DashboardChangedIds.md)
+- [DashboardComboView](docs/DashboardComboView.md)
+- [DashboardDataResponse](docs/DashboardDataResponse.md)
+- [DashboardDataset](docs/DashboardDataset.md)
+- [DashboardDatasetResult](docs/DashboardDatasetResult.md)
+- [DashboardDatasetRun](docs/DashboardDatasetRun.md)
+- [DashboardDatasetStatus](docs/DashboardDatasetStatus.md)
+- [DashboardDiagramView](docs/DashboardDiagramView.md)
+- [DashboardDraftResponse](docs/DashboardDraftResponse.md)
+- [DashboardFilter](docs/DashboardFilter.md)
+- [DashboardFilterKind](docs/DashboardFilterKind.md)
+- [DashboardFunnelView](docs/DashboardFunnelView.md)
+- [DashboardGaugeView](docs/DashboardGaugeView.md)
+- [DashboardHeatmapView](docs/DashboardHeatmapView.md)
+- [DashboardKpiView](docs/DashboardKpiView.md)
+- [DashboardLayout](docs/DashboardLayout.md)
+- [DashboardLineView](docs/DashboardLineView.md)
+- [DashboardMissingDataSource](docs/DashboardMissingDataSource.md)
+- [DashboardMissingTable](docs/DashboardMissingTable.md)
+- [DashboardMoveSection](docs/DashboardMoveSection.md)
+- [DashboardOperation](docs/DashboardOperation.md)
+- [DashboardOptionsSource](docs/DashboardOptionsSource.md)
+- [DashboardPieView](docs/DashboardPieView.md)
+- [DashboardPlaceTiles](docs/DashboardPlaceTiles.md)
+- [DashboardPlaceholderView](docs/DashboardPlaceholderView.md)
+- [DashboardPlacement](docs/DashboardPlacement.md)
+- [DashboardRadarView](docs/DashboardRadarView.md)
+- [DashboardRangeValue](docs/DashboardRangeValue.md)
+- [DashboardRemoveDataset](docs/DashboardRemoveDataset.md)
+- [DashboardRemoveFilter](docs/DashboardRemoveFilter.md)
+- [DashboardRemoveSection](docs/DashboardRemoveSection.md)
+- [DashboardRemoveTile](docs/DashboardRemoveTile.md)
+- [DashboardResponse](docs/DashboardResponse.md)
+- [DashboardScatterView](docs/DashboardScatterView.md)
+- [DashboardSearchResult](docs/DashboardSearchResult.md)
+- [DashboardSection](docs/DashboardSection.md)
+- [DashboardSetMeta](docs/DashboardSetMeta.md)
+- [DashboardSetSections](docs/DashboardSetSections.md)
+- [DashboardShareCheckRequest](docs/DashboardShareCheckRequest.md)
+- [DashboardShareCheckResponse](docs/DashboardShareCheckResponse.md)
+- [DashboardShareRecipient](docs/DashboardShareRecipient.md)
+- [DashboardSpec](docs/DashboardSpec.md)
+- [DashboardTableColumn](docs/DashboardTableColumn.md)
+- [DashboardTableSort](docs/DashboardTableSort.md)
+- [DashboardTableView](docs/DashboardTableView.md)
+- [DashboardTextView](docs/DashboardTextView.md)
+- [DashboardTile](docs/DashboardTile.md)
+- [DashboardTileCitation](docs/DashboardTileCitation.md)
+- [DashboardTileSize](docs/DashboardTileSize.md)
+- [DashboardUnreadableTable](docs/DashboardUnreadableTable.md)
+- [DashboardUpsertDataset](docs/DashboardUpsertDataset.md)
+- [DashboardUpsertFilter](docs/DashboardUpsertFilter.md)
+- [DashboardUpsertTile](docs/DashboardUpsertTile.md)
+- [DashboardValueFormat](docs/DashboardValueFormat.md)
+- [DashboardView](docs/DashboardView.md)
 - [DataSourceCatalogResponse](docs/DataSourceCatalogResponse.md)
 - [DataSourceDescribeResponse](docs/DataSourceDescribeResponse.md)
 - [DataSourceDetailResponse](docs/DataSourceDetailResponse.md)
@@ -569,6 +640,7 @@ All URIs are relative to *http://localhost:8000*
 - [DocxParagraphAnchorInput](docs/DocxParagraphAnchorInput.md)
 - [DocxParagraphAnchorOutput](docs/DocxParagraphAnchorOutput.md)
 - [DownloadArtifact](docs/DownloadArtifact.md)
+- [EditDashboardDraftRequest](docs/EditDashboardDraftRequest.md)
 - [EditMemoryChunkRequest](docs/EditMemoryChunkRequest.md)
 - [EmailAccessToken](docs/EmailAccessToken.md)
 - [EmailAttachmentError](docs/EmailAttachmentError.md)
@@ -596,6 +668,7 @@ All URIs are relative to *http://localhost:8000*
 - [EmailUnfinishedRequest](docs/EmailUnfinishedRequest.md)
 - [EmailVerificationRequest](docs/EmailVerificationRequest.md)
 - [EnrichedCitation](docs/EnrichedCitation.md)
+- [EnrichedDashboardTileCitation](docs/EnrichedDashboardTileCitation.md)
 - [EnrichedThreadMessageContent](docs/EnrichedThreadMessageContent.md)
 - [EntitlementDefinitionResponse](docs/EntitlementDefinitionResponse.md)
 - [EntitlementError](docs/EntitlementError.md)
@@ -659,6 +732,7 @@ All URIs are relative to *http://localhost:8000*
 - [KbSummaryResponse](docs/KbSummaryResponse.md)
 - [KbTimeseriesResponse](docs/KbTimeseriesResponse.md)
 - [LabeledSeries](docs/LabeledSeries.md)
+- [LandSpreadsheetTableRequest](docs/LandSpreadsheetTableRequest.md)
 - [LastRunSummary](docs/LastRunSummary.md)
 - [LeaderboardEntry](docs/LeaderboardEntry.md)
 - [LineageEdgeResponse](docs/LineageEdgeResponse.md)
@@ -751,11 +825,13 @@ All URIs are relative to *http://localhost:8000*
 - [PolygonReference](docs/PolygonReference.md)
 - [ProposeMemoryChunkRequest](docs/ProposeMemoryChunkRequest.md)
 - [PublicationLink](docs/PublicationLink.md)
+- [PublishDashboardRequest](docs/PublishDashboardRequest.md)
 - [PublishFailureCode](docs/PublishFailureCode.md)
 - [PublishOutputRequest](docs/PublishOutputRequest.md)
 - [PublishedCopies](docs/PublishedCopies.md)
 - [PublishedCopiesChoice](docs/PublishedCopiesChoice.md)
 - [PublishedCopy](docs/PublishedCopy.md)
+- [QueryDashboardDataRequest](docs/QueryDashboardDataRequest.md)
 - [RateLimit](docs/RateLimit.md)
 - [RateLimitUsage](docs/RateLimitUsage.md)
 - [ReasoningPart](docs/ReasoningPart.md)
@@ -791,6 +867,8 @@ All URIs are relative to *http://localhost:8000*
 - [ScheduledChange](docs/ScheduledChange.md)
 - [ScoredChunkResponse](docs/ScoredChunkResponse.md)
 - [SealedBy](docs/SealedBy.md)
+- [SearchDashboardsRequest](docs/SearchDashboardsRequest.md)
+- [SearchDashboardsResponse](docs/SearchDashboardsResponse.md)
 - [SearchItemsResponse](docs/SearchItemsResponse.md)
 - [SearchSkillsRequest](docs/SearchSkillsRequest.md)
 - [SearchSkillsResponse](docs/SearchSkillsResponse.md)
@@ -821,6 +899,11 @@ All URIs are relative to *http://localhost:8000*
 - [SortDirection](docs/SortDirection.md)
 - [SourceConfigSummary](docs/SourceConfigSummary.md)
 - [SourceType](docs/SourceType.md)
+- [SpreadsheetColumn](docs/SpreadsheetColumn.md)
+- [SpreadsheetColumnRequest](docs/SpreadsheetColumnRequest.md)
+- [SpreadsheetColumnType](docs/SpreadsheetColumnType.md)
+- [SpreadsheetTableResponse](docs/SpreadsheetTableResponse.md)
+- [SpreadsheetTableStatus](docs/SpreadsheetTableStatus.md)
 - [StartAuthorizationResponse](docs/StartAuthorizationResponse.md)
 - [StartWorkflowRunRequest](docs/StartWorkflowRunRequest.md)
 - [Step](docs/Step.md)
@@ -964,7 +1047,7 @@ and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `development`
-- Package version: `3.47.1`
+- Package version: `3.48.0`
 - Generator version: `7.26.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

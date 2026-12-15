@@ -132,6 +132,10 @@ Agents can neither approve nor unapprove. A workflow run cannot be
 requested (409, after the access check): it is put up for approval when
 it completes, if its workflow requires approval.
 
+Approving a dashboard that has no published version, or has unpublished
+changes, is refused (409 ``dashboard_not_ready``), so what was reviewed
+is what is published.
+
 Approving an output of a run that auto-publishes then publishes it.
 Unapproving a run output, a run (with its approved outputs) or a published
 copy moves the copy to the trash and unlinks it, so the output can be

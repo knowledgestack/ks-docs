@@ -1,7 +1,7 @@
 
 # SubtreeChunkGroup
 
-Hierarchy payload shared by chunk, table and skill points in a subtree.  The legacy name and chunk_ids field are retained for existing clients.
+Hierarchy payload shared by chunk, table, skill and dashboard points in a subtree.  The legacy name and chunk_ids field are retained for existing clients.
 
 ## Properties
 

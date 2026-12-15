@@ -493,7 +493,7 @@ async function example() {
   const api = new SystemJobsApi(config);
 
   const body = {
-    // string | Case-insensitive substring of the first or last name (optional)
+    // string | Case-insensitive substring of the name: the first or last name alone, or both in either order (\'Anna Smith\', \'Smith Anna\', \'王芳\') (optional)
     usernameLike: usernameLike_example,
     // number | Number of items per page (optional)
     limit: 56,
@@ -518,7 +518,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **usernameLike** | `string` | Case-insensitive substring of the first or last name | [Optional] [Defaults to `undefined`] |
+| **usernameLike** | `string` | Case-insensitive substring of the name: the first or last name alone, or both in either order (\&#39;Anna Smith\&#39;, \&#39;Smith Anna\&#39;, \&#39;王芳\&#39;) | [Optional] [Defaults to `undefined`] |
 | **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
 | **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |
 

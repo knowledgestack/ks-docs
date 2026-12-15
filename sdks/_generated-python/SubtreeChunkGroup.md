@@ -1,13 +1,13 @@
 # SubtreeChunkGroup
 
-Hierarchy payload shared by chunk, table and skill points in a subtree.  The legacy name and chunk_ids field are retained for existing clients.
+Hierarchy payload shared by chunk, table, skill and dashboard points in a subtree.  The legacy name and chunk_ids field are retained for existing clients.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **chunk_ids** | **List[UUID]** |  | 
-**point_ids** | **List[UUID]** | Qdrant point IDs: the PDO UUIDs of chunks, tables and skills. Use chunk_ids when absent in a legacy response. | [optional] 
+**point_ids** | **List[UUID]** | Qdrant point IDs: the PDO UUIDs of chunks, tables, skills and dashboards. Use chunk_ids when absent in a legacy response. | [optional] 
 **path_part_ids** | **List[UUID]** |  | 
 **tag_ids** | **List[UUID]** |  | 
 

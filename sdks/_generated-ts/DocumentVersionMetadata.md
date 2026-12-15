@@ -14,6 +14,7 @@ Name | Type
 `fastPlaintextS3` | string
 `transcriptS3` | string
 `hash` | string
+`changeNote` | string
 `indexActivation` | [IndexActivation](IndexActivation.md)
 `pipelineState` | [PipelineState](PipelineState.md)
 `totalPages` | number
@@ -49,6 +50,7 @@ const example = {
   "fastPlaintextS3": null,
   "transcriptS3": null,
   "hash": null,
+  "changeNote": null,
   "indexActivation": null,
   "pipelineState": null,
   "totalPages": null,

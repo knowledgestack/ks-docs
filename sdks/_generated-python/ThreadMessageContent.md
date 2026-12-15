@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **is_interrupted** | **bool** | Whether the reply contains saved output from an interrupted turn | [optional] 
 **citations** | [**List[Citation]**](Citation.md) | A list of citations from the message | [optional] 
 **references** | [**List[ResolvedReferenceInput]**](ResolvedReferenceInput.md) | Resolved inline references attached to this message | [optional] 
+**dashboard_citations** | [**List[DashboardTileCitation]**](DashboardTileCitation.md) | Dashboard tiles the message cites, one per [dashboard:...] marker | [optional] 
 
 ## Example
 

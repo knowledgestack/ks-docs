@@ -11,10 +11,13 @@ All URIs are relative to *http://localhost:8000*
 | [**describeDataSourceTables**](DataSourcesApi.md#describedatasourcetables) | **POST** /v1/data-sources/{data_source_id}/describe | Describe Data Source Tables Handler |
 | [**getDataSource**](DataSourcesApi.md#getdatasource) | **GET** /v1/data-sources/{data_source_id} | Get Data Source Handler |
 | [**getDataSourceCatalog**](DataSourcesApi.md#getdatasourcecatalog) | **GET** /v1/data-sources/{data_source_id}/catalog | Get Data Source Catalog Handler |
+| [**getSpreadsheetTable**](DataSourcesApi.md#getspreadsheettable) | **GET** /v1/data-sources/spreadsheet-tables/{table_id} | Get Spreadsheet Table Handler |
+| [**landSpreadsheetTable**](DataSourcesApi.md#landspreadsheettableoperation) | **POST** /v1/data-sources/spreadsheet-tables | Land Spreadsheet Table Handler |
 | [**listDataSourceSchemas**](DataSourcesApi.md#listdatasourceschemas) | **GET** /v1/data-sources/{data_source_id}/schemas | List Data Source Schemas Handler |
 | [**modelDataSourceTable**](DataSourcesApi.md#modeldatasourcetable) | **POST** /v1/data-sources/{data_source_id}/tables | Model Data Source Table Handler |
 | [**modelDataSourceTables**](DataSourcesApi.md#modeldatasourcetables) | **POST** /v1/data-sources/{data_source_id}/tables/batch | Model Data Source Tables Handler |
 | [**queryDataSource**](DataSourcesApi.md#querydatasource) | **POST** /v1/data-sources/{data_source_id}/query | Query Data Source Handler |
+| [**refreshSpreadsheetTable**](DataSourcesApi.md#refreshspreadsheettable) | **POST** /v1/data-sources/spreadsheet-tables/{table_id}/refresh | Refresh Spreadsheet Table Handler |
 | [**searchDataSourceTables**](DataSourcesApi.md#searchdatasourcetables) | **POST** /v1/data-sources/tables/search | Search Data Source Tables Handler |
 | [**syncDataSource**](DataSourcesApi.md#syncdatasource) | **POST** /v1/data-sources/{data_source_id}/sync | Sync Data Source Handler |
 | [**testDataSourceConnection**](DataSourcesApi.md#testdatasourceconnection) | **POST** /v1/data-sources/{data_source_id}/test | Test Data Source Connection Handler |
@@ -558,6 +561,156 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
+## getSpreadsheetTable
+
+> SpreadsheetTableResponse getSpreadsheetTable(tableId)
+
+Get Spreadsheet Table Handler
+
+A landed table\&#39;s recipe and whether its rows are current.  Needs read access to the source document.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DataSourcesApi,
+} from '@knowledge-stack/ksapi';
+import type { GetSpreadsheetTableRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DataSourcesApi(config);
+
+  const body = {
+    // string | The landed table\'s id
+    tableId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies GetSpreadsheetTableRequest;
+
+  try {
+    const data = await api.getSpreadsheetTable(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tableId** | `string` | The landed table\&#39;s id | [Defaults to `undefined`] |
+
+### Return type
+
+[**SpreadsheetTableResponse**](SpreadsheetTableResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## landSpreadsheetTable
+
+> SpreadsheetTableResponse landSpreadsheetTable(landSpreadsheetTableRequest)
+
+Land Spreadsheet Table Handler
+
+Propose a recipe for a sheet; the server lands its rows as a table.  Needs read access to the document and write access to its folder. The table is modeled at once, in the folder\&#39;s SPREADSHEET data source, and its rows are loaded in the background: poll &#x60;&#x60;get_spreadsheet_table&#x60;&#x60; until &#x60;&#x60;current&#x60;&#x60; is true, or &#x60;&#x60;status&#x60;&#x60; is STALE (the file does not fit, with the reason) or FAILED (the landing gave up; refresh to try again). Where the tenant application database is not configured it answers 500 with &#x60;&#x60;service_configuration_error&#x60;&#x60; and names the setting. A file inside a workflow run is refused with 409 &#x60;&#x60;connector_in_run_refused&#x60;&#x60;: land a copy outside the run. A folder or a data source that is approved, or in an approved folder, takes no new table: 409 &#x60;&#x60;sealed&#x60;&#x60;. Both before anything is modeled.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DataSourcesApi,
+} from '@knowledge-stack/ksapi';
+import type { LandSpreadsheetTableOperationRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DataSourcesApi(config);
+
+  const body = {
+    // LandSpreadsheetTableRequest
+    landSpreadsheetTableRequest: ...,
+  } satisfies LandSpreadsheetTableOperationRequest;
+
+  try {
+    const data = await api.landSpreadsheetTable(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **landSpreadsheetTableRequest** | [LandSpreadsheetTableRequest](LandSpreadsheetTableRequest.md) |  | |
+
+### Return type
+
+[**SpreadsheetTableResponse**](SpreadsheetTableResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
 ## listDataSourceSchemas
 
 > DataSourceSchemaListResponse listDataSourceSchemas(dataSourceId)
@@ -861,6 +1014,81 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## refreshSpreadsheetTable
+
+> SpreadsheetTableResponse refreshSpreadsheetTable(tableId)
+
+Refresh Spreadsheet Table Handler
+
+Land the table again from the document\&#39;s active version.  A new version re-lands its tables by itself; this is for a table that is not current and is not becoming so (&#x60;&#x60;status&#x60;&#x60; FAILED, or PENDING with nothing running). Needs what proposing the table needs: read access to the source document and write access to its folder. While a landing of the table is running the request starts nothing and joins that landing.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  DataSourcesApi,
+} from '@knowledge-stack/ksapi';
+import type { RefreshSpreadsheetTableRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new DataSourcesApi(config);
+
+  const body = {
+    // string | The landed table\'s id
+    tableId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies RefreshSpreadsheetTableRequest;
+
+  try {
+    const data = await api.refreshSpreadsheetTable(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tableId** | `string` | The landed table\&#39;s id | [Defaults to `undefined`] |
+
+### Return type
+
+[**SpreadsheetTableResponse**](SpreadsheetTableResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Successful Response |  -  |
 | **422** | Validation Error |  -  |
 | **0** | Error response. |  -  |
 

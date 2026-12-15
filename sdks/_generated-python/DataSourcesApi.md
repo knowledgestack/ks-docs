@@ -11,10 +11,13 @@ Method | HTTP request | Description
 [**describe_data_source_tables**](DataSourcesApi.md#describe_data_source_tables) | **POST** /v1/data-sources/{data_source_id}/describe | Describe Data Source Tables Handler
 [**get_data_source**](DataSourcesApi.md#get_data_source) | **GET** /v1/data-sources/{data_source_id} | Get Data Source Handler
 [**get_data_source_catalog**](DataSourcesApi.md#get_data_source_catalog) | **GET** /v1/data-sources/{data_source_id}/catalog | Get Data Source Catalog Handler
+[**get_spreadsheet_table**](DataSourcesApi.md#get_spreadsheet_table) | **GET** /v1/data-sources/spreadsheet-tables/{table_id} | Get Spreadsheet Table Handler
+[**land_spreadsheet_table**](DataSourcesApi.md#land_spreadsheet_table) | **POST** /v1/data-sources/spreadsheet-tables | Land Spreadsheet Table Handler
 [**list_data_source_schemas**](DataSourcesApi.md#list_data_source_schemas) | **GET** /v1/data-sources/{data_source_id}/schemas | List Data Source Schemas Handler
 [**model_data_source_table**](DataSourcesApi.md#model_data_source_table) | **POST** /v1/data-sources/{data_source_id}/tables | Model Data Source Table Handler
 [**model_data_source_tables**](DataSourcesApi.md#model_data_source_tables) | **POST** /v1/data-sources/{data_source_id}/tables/batch | Model Data Source Tables Handler
 [**query_data_source**](DataSourcesApi.md#query_data_source) | **POST** /v1/data-sources/{data_source_id}/query | Query Data Source Handler
+[**refresh_spreadsheet_table**](DataSourcesApi.md#refresh_spreadsheet_table) | **POST** /v1/data-sources/spreadsheet-tables/{table_id}/refresh | Refresh Spreadsheet Table Handler
 [**search_data_source_tables**](DataSourcesApi.md#search_data_source_tables) | **POST** /v1/data-sources/tables/search | Search Data Source Tables Handler
 [**sync_data_source**](DataSourcesApi.md#sync_data_source) | **POST** /v1/data-sources/{data_source_id}/sync | Sync Data Source Handler
 [**test_data_source_connection**](DataSourcesApi.md#test_data_source_connection) | **POST** /v1/data-sources/{data_source_id}/test | Test Data Source Connection Handler
@@ -684,6 +687,199 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **get_spreadsheet_table**
+> SpreadsheetTableResponse get_spreadsheet_table(table_id)
+
+**Synchronous variant:** `get_spreadsheet_table_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+Get Spreadsheet Table Handler
+
+A landed table's recipe and whether its rows are current.
+
+Needs read access to the source document.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.spreadsheet_table_response import SpreadsheetTableResponse
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.DataSourcesApi(api_client)
+    table_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The landed table's id
+
+    try:
+        # Get Spreadsheet Table Handler
+        api_response = await api_instance.get_spreadsheet_table(table_id)
+        print("The response of DataSourcesApi->get_spreadsheet_table:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DataSourcesApi->get_spreadsheet_table: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **table_id** | **UUID**| The landed table&#39;s id | 
+
+### Return type
+
+[**SpreadsheetTableResponse**](SpreadsheetTableResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **land_spreadsheet_table**
+> SpreadsheetTableResponse land_spreadsheet_table(land_spreadsheet_table_request)
+
+**Synchronous variant:** `land_spreadsheet_table_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+Land Spreadsheet Table Handler
+
+Propose a recipe for a sheet; the server lands its rows as a table.
+
+Needs read access to the document and write access to its folder. The
+table is modeled at once, in the folder's SPREADSHEET data source, and its
+rows are loaded in the background: poll ``get_spreadsheet_table`` until
+``current`` is true, or ``status`` is STALE (the file does not fit, with
+the reason) or FAILED (the landing gave up; refresh to try again). Where
+the tenant application database is not configured it answers 500 with
+``service_configuration_error`` and names the setting. A file inside a
+workflow run is refused with 409 ``connector_in_run_refused``: land a copy
+outside the run. A folder or a data source that is approved, or in an
+approved folder, takes no new table: 409 ``sealed``. Both before anything
+is modeled.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.land_spreadsheet_table_request import LandSpreadsheetTableRequest
+from ksapi.models.spreadsheet_table_response import SpreadsheetTableResponse
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.DataSourcesApi(api_client)
+    land_spreadsheet_table_request = ksapi.LandSpreadsheetTableRequest() # LandSpreadsheetTableRequest | 
+
+    try:
+        # Land Spreadsheet Table Handler
+        api_response = await api_instance.land_spreadsheet_table(land_spreadsheet_table_request)
+        print("The response of DataSourcesApi->land_spreadsheet_table:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DataSourcesApi->land_spreadsheet_table: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **land_spreadsheet_table_request** | [**LandSpreadsheetTableRequest**](LandSpreadsheetTableRequest.md)|  | 
+
+### Return type
+
+[**SpreadsheetTableResponse**](SpreadsheetTableResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **list_data_source_schemas**
 > DataSourceSchemaListResponse list_data_source_schemas(data_source_id)
 
@@ -1059,6 +1255,101 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **refresh_spreadsheet_table**
+> SpreadsheetTableResponse refresh_spreadsheet_table(table_id)
+
+**Synchronous variant:** `refresh_spreadsheet_table_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+Refresh Spreadsheet Table Handler
+
+Land the table again from the document's active version.
+
+A new version re-lands its tables by itself; this is for a table that is
+not current and is not becoming so (``status`` FAILED, or PENDING with
+nothing running). Needs what proposing the table needs: read access to the
+source document and write access to its folder. While a landing of the
+table is running the request starts nothing and joins that landing.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.spreadsheet_table_response import SpreadsheetTableResponse
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.DataSourcesApi(api_client)
+    table_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | The landed table's id
+
+    try:
+        # Refresh Spreadsheet Table Handler
+        api_response = await api_instance.refresh_spreadsheet_table(table_id)
+        print("The response of DataSourcesApi->refresh_spreadsheet_table:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling DataSourcesApi->refresh_spreadsheet_table: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **table_id** | **UUID**| The landed table&#39;s id | 
+
+### Return type
+
+[**SpreadsheetTableResponse**](SpreadsheetTableResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Successful Response |  -  |
 **422** | Validation Error |  -  |
 **0** | Error response. |  -  |
 

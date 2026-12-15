@@ -510,7 +510,7 @@ Name | Type | Description  | Notes
 
 Get Path Part Subtree Chunks Handler
 
-Resolve hierarchy metadata for chunk, table and skill points in this subtree.
+Resolve hierarchy metadata for chunk, table, skill and dashboard points in this subtree.
 
 Groups include the root itself when it has a point. Use point_ids for Qdrant
 updates; chunk_ids remains the chunk-only subset for existing clients.
@@ -554,7 +554,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = ksapi.PathPartsApi(api_client)
     path_part_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
-    include_chunks = True # bool | Include document chunks; false resolves table/skill cards only (optional) (default to True)
+    include_chunks = True # bool | Include document chunks; false resolves table/skill/dashboard cards only (optional) (default to True)
 
     try:
         # Get Path Part Subtree Chunks Handler
@@ -573,7 +573,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **path_part_id** | **UUID**|  | 
- **include_chunks** | **bool**| Include document chunks; false resolves table/skill cards only | [optional] [default to True]
+ **include_chunks** | **bool**| Include document chunks; false resolves table/skill/dashboard cards only | [optional] [default to True]
 
 ### Return type
 

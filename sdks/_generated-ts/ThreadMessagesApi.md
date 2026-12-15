@@ -355,7 +355,7 @@ example().catch(console.error);
 
 List Thread Model History Handler
 
-Read original message parts for agent history, newest first, with an exclusive cursor.
+Read original message parts for agent history, newest first, with an exclusive cursor.  What a dashboard tool call or tile citation holds is withheld exactly as on the display routes, so a run for a member without the dashboard is not given what an earlier run read from it.
 
 ### Example
 

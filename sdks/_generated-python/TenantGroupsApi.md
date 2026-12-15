@@ -606,7 +606,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     api_instance = ksapi.TenantGroupsApi(api_client)
     group_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
     sort_by = ksapi.GroupMemberOrder() # GroupMemberOrder | Field to sort members by (default: ADDED_AT) (optional)
-    username_like = 'username_like_example' # str | Case-insensitive substring filter on member name (optional)
+    username_like = 'username_like_example' # str | Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳') (optional)
     limit = 20 # int | Number of items per page (optional) (default to 20)
     offset = 0 # int | Number of items to skip (optional) (default to 0)
     sort_dir = ksapi.SortDirection() # SortDirection | Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions. (optional)
@@ -629,7 +629,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **group_id** | **UUID**|  | 
  **sort_by** | [**GroupMemberOrder**](.md)| Field to sort members by (default: ADDED_AT) | [optional] 
- **username_like** | **str**| Case-insensitive substring filter on member name | [optional] 
+ **username_like** | **str**| Case-insensitive substring of the name: the first or last name alone, or both in either order (&#39;Anna Smith&#39;, &#39;Smith Anna&#39;, &#39;王芳&#39;) | [optional] 
  **limit** | **int**| Number of items per page | [optional] [default to 20]
  **offset** | **int**| Number of items to skip | [optional] [default to 0]
  **sort_dir** | [**SortDirection**](.md)| Sort direction (ASC or DESC); overrides the field&#39;s natural default. Every sort field supports both directions. | [optional] 

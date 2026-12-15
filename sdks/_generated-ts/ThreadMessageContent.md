@@ -12,6 +12,7 @@ Name | Type
 `isInterrupted` | boolean
 `citations` | [Array&lt;Citation&gt;](Citation.md)
 `references` | [Array&lt;ResolvedReferenceInput&gt;](ResolvedReferenceInput.md)
+`dashboardCitations` | [Array&lt;DashboardTileCitation&gt;](DashboardTileCitation.md)
 
 ## Example
 
@@ -26,6 +27,7 @@ const example = {
   "isInterrupted": null,
   "citations": null,
   "references": null,
+  "dashboardCitations": null,
 } satisfies ThreadMessageContent
 
 console.log(example)

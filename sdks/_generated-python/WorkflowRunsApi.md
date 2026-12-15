@@ -540,7 +540,12 @@ Publish Workflow Run Output Handler
 Publish a run output into a knowledge-base folder as an independent copy.
 
 Copies the output's latest version, with its citations and approval, into
-``folder_id`` and starts the copy's ingestion, charged as an upload. The
+``folder_id`` and starts the copy's ingestion, charged as an upload. A
+dashboard output is copied as a dashboard, which is not ingested and is
+charged nothing: its published version becomes the copy's version 1, and
+chat's dashboard search finds the copy. A dashboard with no published
+version, or with unpublished changes, is refused (409
+``dashboard_not_ready``), as approving it is. The
 run must be ``COMPLETED`` with the output approved, or need no approval.
 A ``FAILED`` (or stopped) run's outputs may be published here only when
 its workflow needs no approval; they are never published automatically.
@@ -562,7 +567,7 @@ the copy to the trash any other way (its folder, or a folder above it)
 unlinks it too: a restore brings it back as an ordinary document.
 An output type no
 ingestion takes is refused first (400 ``bad_request``). A plan with no
-ingestion left refuses before anything is copied (429 ``quota_exceeded``,
+ingestion left refuses any other output before anything is copied (429 ``quota_exceeded``,
 403 ``feature_not_available``); the refusal is recorded on the output's
 ``publication`` unless the output was published before (its copy live, or
 taken down, moved to the trash or purged since) or its publication holds a
@@ -867,7 +872,9 @@ Approve an entire completed run in one call, or take its approval back.
 
 ``approved`` approves every output document under ``outputs/`` then the
 run folder. The run must be ``COMPLETED`` and its definition must have
-required approval. A run that auto-publishes then publishes its outputs,
+required approval. A dashboard output with no published version, or with
+unpublished changes, refuses the approval (409 ``dashboard_not_ready``).
+A run that auto-publishes then publishes its outputs,
 and the response shows each output's publication. ``pending`` takes an
 approved run's approval back, and its approved outputs', moving each live
 published copy to the trash; it is for OWNER/ADMIN

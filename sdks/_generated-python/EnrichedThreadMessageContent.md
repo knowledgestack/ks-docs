@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **is_error** | **bool** | Whether this message represents a terminal assistant error | [optional] 
 **citations** | [**List[EnrichedCitation]**](EnrichedCitation.md) | A list of citations with document context | [optional] 
 **references** | [**List[ResolvedReferenceOutput]**](ResolvedReferenceOutput.md) | Resolved inline references attached to this message | [optional] 
+**dashboard_citations** | [**List[EnrichedDashboardTileCitation]**](EnrichedDashboardTileCitation.md) | Dashboard tiles the message cites, each as it was when queried. Only those whose dashboard the reader can read; the text carries a [dashboard:&lt;receipt_id&gt;] marker for each | [optional] 
 
 ## Example
 

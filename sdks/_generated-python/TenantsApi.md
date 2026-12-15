@@ -824,7 +824,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     tenant_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
     sort_by = ksapi.TenantUserOrder() # TenantUserOrder | Field to sort members by (default: active-first) (optional)
     role = ksapi.TenantUserRole() # TenantUserRole | Filter to members with this role (optional)
-    username_like = 'username_like_example' # str | Case-insensitive substring filter on first/last name (optional)
+    username_like = 'username_like_example' # str | Case-insensitive substring of the name: the first or last name alone, or both in either order ('Anna Smith', 'Smith Anna', '王芳') (optional)
     active_only = False # bool | Exclude deactivated members (optional) (default to False)
     limit = 20 # int | Number of items per page (optional) (default to 20)
     offset = 0 # int | Number of items to skip (optional) (default to 0)
@@ -849,7 +849,7 @@ Name | Type | Description  | Notes
  **tenant_id** | **UUID**|  | 
  **sort_by** | [**TenantUserOrder**](.md)| Field to sort members by (default: active-first) | [optional] 
  **role** | [**TenantUserRole**](.md)| Filter to members with this role | [optional] 
- **username_like** | **str**| Case-insensitive substring filter on first/last name | [optional] 
+ **username_like** | **str**| Case-insensitive substring of the name: the first or last name alone, or both in either order (&#39;Anna Smith&#39;, &#39;Smith Anna&#39;, &#39;王芳&#39;) | [optional] 
  **active_only** | **bool**| Exclude deactivated members | [optional] [default to False]
  **limit** | **int**| Number of items per page | [optional] [default to 20]
  **offset** | **int**| Number of items to skip | [optional] [default to 0]

@@ -16,6 +16,8 @@ Why a publish of a run output was refused or failed, as a code the frontend tran
 
 * `FEATURE_NOT_AVAILABLE` (value: `'FEATURE_NOT_AVAILABLE'`)
 
+* `DASHBOARD_NOT_READY` (value: `'DASHBOARD_NOT_READY'`)
+
 * `INTERNAL` (value: `'INTERNAL'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

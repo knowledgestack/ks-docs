@@ -669,7 +669,7 @@ async function example() {
     sortBy: ...,
     // TenantUserRole | Filter to members with this role (optional)
     role: ...,
-    // string | Case-insensitive substring filter on first/last name (optional)
+    // string | Case-insensitive substring of the name: the first or last name alone, or both in either order (\'Anna Smith\', \'Smith Anna\', \'王芳\') (optional)
     usernameLike: usernameLike_example,
     // boolean | Exclude deactivated members (optional)
     activeOnly: true,
@@ -701,7 +701,7 @@ example().catch(console.error);
 | **tenantId** | `string` |  | [Defaults to `undefined`] |
 | **sortBy** | `TenantUserOrder` | Field to sort members by (default: active-first) | [Optional] [Defaults to `undefined`] [Enum: ADDED_AT, USERNAME, ROLE] |
 | **role** | `TenantUserRole` | Filter to members with this role | [Optional] [Defaults to `undefined`] [Enum: USER, OWNER, ADMIN] |
-| **usernameLike** | `string` | Case-insensitive substring filter on first/last name | [Optional] [Defaults to `undefined`] |
+| **usernameLike** | `string` | Case-insensitive substring of the name: the first or last name alone, or both in either order (\&#39;Anna Smith\&#39;, \&#39;Smith Anna\&#39;, \&#39;王芳\&#39;) | [Optional] [Defaults to `undefined`] |
 | **activeOnly** | `boolean` | Exclude deactivated members | [Optional] [Defaults to `false`] |
 | **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
 | **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |

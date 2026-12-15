@@ -12,6 +12,7 @@ Name | Type
 `isError` | boolean
 `citations` | [Array&lt;EnrichedCitation&gt;](EnrichedCitation.md)
 `references` | [Array&lt;ResolvedReferenceOutput&gt;](ResolvedReferenceOutput.md)
+`dashboardCitations` | [Array&lt;EnrichedDashboardTileCitation&gt;](EnrichedDashboardTileCitation.md)
 
 ## Example
 
@@ -25,6 +26,7 @@ const example = {
   "isError": null,
   "citations": null,
   "references": null,
+  "dashboardCitations": null,
 } satisfies EnrichedThreadMessageContent
 
 console.log(example)

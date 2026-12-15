@@ -412,7 +412,7 @@ example().catch(console.error);
 
 Get Path Part Subtree Chunks Handler
 
-Resolve hierarchy metadata for chunk, table and skill points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks&#x3D;false to avoid rewriting document chunks.
+Resolve hierarchy metadata for chunk, table, skill and dashboard points in this subtree.  Groups include the root itself when it has a point. Use point_ids for Qdrant updates; chunk_ids remains the chunk-only subset for existing clients. Restore repair sets include_chunks&#x3D;false to avoid rewriting document chunks.
 
 ### Example
 
@@ -436,7 +436,7 @@ async function example() {
   const body = {
     // string
     pathPartId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-    // boolean | Include document chunks; false resolves table/skill cards only (optional)
+    // boolean | Include document chunks; false resolves table/skill/dashboard cards only (optional)
     includeChunks: true,
   } satisfies GetPathPartSubtreeChunksRequest;
 
@@ -458,7 +458,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **pathPartId** | `string` |  | [Defaults to `undefined`] |
-| **includeChunks** | `boolean` | Include document chunks; false resolves table/skill cards only | [Optional] [Defaults to `true`] |
+| **includeChunks** | `boolean` | Include document chunks; false resolves table/skill/dashboard cards only | [Optional] [Defaults to `true`] |
 
 ### Return type
 

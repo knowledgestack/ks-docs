@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **transcript_url** | **str** | Presigned URL (6-hour validity) to the ASR transcript JSON with per-segment start_ms/end_ms/text; null for non-media. Chunks pack many segments into one, so this is what a client reads to follow a recording line by line. | [optional] 
 **page_screenshot_urls** | **List[str]** | Presigned URLs (6-hour validity) to per-page WEBP screenshots in page order: index 0 is page 1, index N-1 is page N. Populated only when the request includes include_page_screenshots&#x3D;true; null otherwise. | [optional] 
 **system_metadata** | [**DocumentVersionMetadata**](DocumentVersionMetadata.md) |  | [optional] 
+**usable_as_run_input** | **bool** | For a workflow run&#39;s output: whether later runs may use this version as an input. True once it is the output&#39;s active version, its file is ready, and the output is approved or, needing no approval, its run completed; a dashboard also needs a published version and no unpublished changes. Pinning plays no part. Populated on GET /v1/document_versions/{version_id} and on GET /v1/documents/{document_id}&#39;s active_version, and null on every other response, so null there says nothing. On those two it is null for a version that is no draft at all: one outside every run&#39;s outputs, an output ingested in full, or a file output with no pipeline state; later runs take those as any input. | [optional] 
 
 ## Example
 

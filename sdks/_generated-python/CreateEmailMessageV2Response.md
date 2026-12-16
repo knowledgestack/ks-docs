@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **owner** | [**UserInfo**](UserInfo.md) |  | [optional] 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
-**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
+**pinned_at** | **datetime** | When the caller pinned this item; null when they have not. Set by the folder listings (contents, search, /folders), the chat list, /pins and each item&#39;s own GET; null on the per-type listings and on mutation responses | [optional] 
 **content** | **str** | This message&#39;s own words as text, without the conversation it quotes. This is also what retrieval reads. Empty for a mail stored without a body at all. | 
 **embedding_started** | **bool** | Whether the body&#39;s embedding was handed to the workflow engine. False means the mail is stored and will not be found by search until something posts it again. | [optional] [default to True]
 

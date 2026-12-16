@@ -1,16 +1,16 @@
 # DashboardDatasetResult
 
-One dataset's rows, or why there are none.
+One dataset's rows, or why there are none.  A dataset that did not run is reported here, with status other than ``ok``, and never fails the request or the other datasets.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**DashboardDatasetStatus**](DashboardDatasetStatus.md) |  | 
-**message** | **str** |  | 
-**columns** | **List[str]** |  | 
-**rows** | **List[List[object]]** |  | 
-**truncated** | **bool** |  | 
+**message** | **str** | Empty when status is &#39;ok&#39;; otherwise what went wrong, to show | 
+**columns** | **List[str]** | Column names in row order; empty unless status is &#39;ok&#39; | 
+**rows** | **List[List[object]]** | One list of cells per row; empty unless status is &#39;ok&#39; | 
+**truncated** | **bool** | True when the dataset returned more rows than its row_limit | 
 
 ## Example
 

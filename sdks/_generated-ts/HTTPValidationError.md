@@ -7,6 +7,8 @@
 Name | Type
 ------------ | -------------
 `detail` | [Array&lt;ValidationError&gt;](ValidationError.md)
+`code` | string
+`requestId` | string
 
 ## Example
 
@@ -16,6 +18,8 @@ import type { HTTPValidationError } from '@knowledge-stack/ksapi'
 // TODO: Update the object below with actual values
 const example = {
   "detail": null,
+  "code": null,
+  "requestId": null,
 } satisfies HTTPValidationError
 
 console.log(example)

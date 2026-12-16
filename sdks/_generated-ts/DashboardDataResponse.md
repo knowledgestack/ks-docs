@@ -1,6 +1,7 @@
 
 # DashboardDataResponse
 
+Each requested dataset\'s outcome; some can have rows while others failed.
 
 ## Properties
 

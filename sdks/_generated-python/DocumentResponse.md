@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 **created_at** | **datetime** | Creation timestamp | 
 **updated_at** | **datetime** | Last update timestamp | 
 **tags** | [**List[TagResponse]**](TagResponse.md) | Tags attached to this document | [optional] 
-**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
+**pinned_at** | **datetime** | When the caller pinned this item; null when they have not. Set by the folder listings (contents, search, /folders), the chat list, /pins and each item&#39;s own GET; null on the per-type listings and on mutation responses | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) | Caller&#39;s effective rights; null on mutation responses. | [optional] 
 **checkout** | [**DocumentCheckoutResponse**](DocumentCheckoutResponse.md) | Active write-lock state. Null when no checkout is held. Populated on detail endpoints (GET /v1/documents/{id}). Any tenant member with read access may observe this state. | [optional] 
 **published_from** | [**PublicationLink**](PublicationLink.md) | The run output this copy was published from. Populated on detail endpoints (GET /v1/documents/{id}); null elsewhere, when this is not a published copy, or no longer one: taken down, moved to the trash (a restore does not link it again), or its output permanently deleted. | [optional] 

@@ -9,7 +9,7 @@ Name | Type
 `draft` | boolean
 `versionId` | string
 `filterValues` | { [key: string]: any; }
-`datasetIds` | Array&lt;string&gt;
+`datasetIds` | Set&lt;string&gt;
 
 ## Example
 

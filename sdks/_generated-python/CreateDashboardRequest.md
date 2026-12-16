@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **name** | **str** |  | 
 **parent_path_part_id** | **UUID** | The folder to create it in | 
 **description** | **str** |  | [optional] [default to '']
+**idempotency_key** | **str** | Optional key that makes a retried create safe. The caller&#39;s first create with a key makes the dashboard; sending the same body with that key again returns that dashboard, as it is now, instead of making another. The key is the caller&#39;s own in this workspace and is kept as long as the workspace exists. Reusing it with a different name, folder or description is 409 &#39;idempotency_key_reused&#39; | [optional] 
 
 ## Example
 

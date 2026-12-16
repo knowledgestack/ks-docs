@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 **has_attachments** | **bool** | Whether this mail is the one in the conversation carrying a file. The row&#39;s paperclip answers for the whole conversation and cannot say which message earned it. Counted from the files under this mail as they stand, so it never points at nothing: an attachment the ingest refused, or one deleted since, leaves this false | [optional] [default to False]
 **approval_state** | [**PathPartApprovalState**](PathPartApprovalState.md) |  | 
 **owner** | [**UserInfo**](UserInfo.md) |  | [optional] 
-**pinned_at** | **datetime** | When the caller pinned this item. Set on folder contents, search, /folders, /threads and /pins listings; null elsewhere or when unpinned | [optional] 
+**pinned_at** | **datetime** | When the caller pinned this item; null when they have not. Set by the folder listings (contents, search, /folders), the chat list, /pins and each item&#39;s own GET; null on the per-type listings and on mutation responses | [optional] 
 **permissions** | [**ItemPermissions**](ItemPermissions.md) |  | 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 

@@ -6,7 +6,7 @@ Find published dashboards by what they show.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**query** | **str** | What the dashboard should show, in any language | 
+**query** | **str** | What the dashboard should show, in any language; at most what the embedder reads of one input | 
 **top_k** | **int** | Number of dashboards | [optional] [default to 10]
 **score_threshold** | **float** | Minimum similarity score | [optional] [default to 0.0]
 

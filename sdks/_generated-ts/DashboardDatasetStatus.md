@@ -1,6 +1,7 @@
 
 # DashboardDatasetStatus
 
+How one dataset ran. Only ``ok`` carries rows.
 
 ## Properties
 

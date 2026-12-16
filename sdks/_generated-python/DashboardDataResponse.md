@@ -1,11 +1,12 @@
 # DashboardDataResponse
 
+Each requested dataset's outcome; some can have rows while others failed.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**datasets** | [**Dict[str, DashboardDatasetResult]**](DashboardDatasetResult.md) | Per dataset id: rows, or the reason there are none | 
+**datasets** | [**Dict[str, DashboardDatasetResult]**](DashboardDatasetResult.md) | Per dataset id: rows, or the reason there are none. Every dataset asked for has an entry, so check each entry&#39;s status: a 200 does not mean every dataset ran | 
 
 ## Example
 

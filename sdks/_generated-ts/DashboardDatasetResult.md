@@ -1,7 +1,7 @@
 
 # DashboardDatasetResult
 
-One dataset\'s rows, or why there are none.
+One dataset\'s rows, or why there are none.  A dataset that did not run is reported here, with status other than ``ok``, and never fails the request or the other datasets.
 
 ## Properties
 

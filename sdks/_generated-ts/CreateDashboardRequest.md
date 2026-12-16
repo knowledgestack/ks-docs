@@ -9,6 +9,7 @@ Name | Type
 `name` | string
 `parentPathPartId` | string
 `description` | string
+`idempotencyKey` | string
 
 ## Example
 
@@ -20,6 +21,7 @@ const example = {
   "name": null,
   "parentPathPartId": null,
   "description": null,
+  "idempotencyKey": null,
 } satisfies CreateDashboardRequest
 
 console.log(example)

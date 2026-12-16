@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **palette** | **List[str]** | Series colours from a style guide, in the order series take them; empty for the viewer&#39;s own colours | [optional] 
 **filters** | [**List[DashboardFilter]**](DashboardFilter.md) |  | [optional] 
 **datasets** | [**List[DashboardDataset]**](DashboardDataset.md) |  | [optional] 
-**tiles** | [**Dict[str, DashboardTile]**](DashboardTile.md) |  | [optional] 
+**tiles** | [**Dict[str, DashboardTile]**](DashboardTile.md) | Tiles by id | [optional] 
 **layout** | [**DashboardLayout**](DashboardLayout.md) |  | [optional] 
 
 ## Example

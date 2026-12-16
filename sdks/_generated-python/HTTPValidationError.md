@@ -6,6 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **detail** | [**List[ValidationError]**](ValidationError.md) |  | [optional] 
+**code** | **str** | Stable, machine-readable error code. | [optional] 
+**request_id** | **str** | Correlates to the x-request-id response header; quote it to support. | [optional] 
 
 ## Example
 

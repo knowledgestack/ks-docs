@@ -4,6 +4,7 @@ All URIs are relative to *http://localhost:8000*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**controlThreadSteering**](ThreadMessagesApi.md#controlthreadsteering) | **POST** /v1/threads/{thread_id}/messages/steering | Control Thread Steering Handler |
 | [**createThreadMessage**](ThreadMessagesApi.md#createthreadmessageoperation) | **POST** /v1/threads/{thread_id}/messages | Create Thread Message Handler |
 | [**finalizeChatTurn**](ThreadMessagesApi.md#finalizechatturnoperation) | **POST** /v1/threads/{thread_id}/messages/finalize | Finalize a thread turn |
 | [**getThreadMessage**](ThreadMessagesApi.md#getthreadmessage) | **GET** /v1/threads/{thread_id}/messages/{message_id} | Get Thread Message Handler |
@@ -11,6 +12,84 @@ All URIs are relative to *http://localhost:8000*
 | [**listThreadModelHistory**](ThreadMessagesApi.md#listthreadmodelhistory) | **GET** /v1/threads/{thread_id}/messages/history | List Thread Model History Handler |
 | [**saveTurnResponses**](ThreadMessagesApi.md#saveturnresponsesoperation) | **POST** /v1/threads/{thread_id}/messages/responses | Save Turn Responses Handler |
 
+
+
+## controlThreadSteering
+
+> Array&lt;PendingSteer&gt; controlThreadSteering(threadId, steeringCommand)
+
+Control Thread Steering Handler
+
+Register a writer, read or apply corrections, or close steering before settlement.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ThreadMessagesApi,
+} from '@knowledge-stack/ksapi';
+import type { ControlThreadSteeringRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ThreadMessagesApi(config);
+
+  const body = {
+    // string
+    threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // SteeringCommand
+    steeringCommand: ...,
+  } satisfies ControlThreadSteeringRequest;
+
+  try {
+    const data = await api.controlThreadSteering(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **steeringCommand** | [SteeringCommand](SteeringCommand.md) |  | |
+
+### Return type
+
+[**Array&lt;PendingSteer&gt;**](PendingSteer.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## createThreadMessage

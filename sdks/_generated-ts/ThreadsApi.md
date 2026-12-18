@@ -10,6 +10,7 @@ All URIs are relative to *http://localhost:8000*
 | [**listThreadDocuments**](ThreadsApi.md#listthreaddocuments) | **GET** /v1/threads/{thread_id}/documents | List Thread Documents Handler |
 | [**listThreads**](ThreadsApi.md#listthreads) | **GET** /v1/threads | List Threads Handler |
 | [**sendUserMessage**](ThreadsApi.md#sendusermessage) | **POST** /v1/threads/{thread_id}/user_message | Send User Message Handler |
+| [**steerThread**](ThreadsApi.md#steerthreadoperation) | **POST** /v1/threads/{thread_id}/steer | Steer Thread Handler |
 | [**streamThread**](ThreadsApi.md#streamthread) | **GET** /v1/threads/{thread_id}/stream | Stream Thread Handler |
 | [**updateThread**](ThreadsApi.md#updatethreadoperation) | **PATCH** /v1/threads/{thread_id} | Update Thread Handler |
 
@@ -486,6 +487,84 @@ example().catch(console.error);
 ### Return type
 
 [**UserMessageResponse**](UserMessageResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## steerThread
+
+> SteerThreadResponse steerThread(threadId, steerThreadRequest)
+
+Steer Thread Handler
+
+Save a correction for the specified active turn without starting a new turn.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  ThreadsApi,
+} from '@knowledge-stack/ksapi';
+import type { SteerThreadOperationRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new ThreadsApi(config);
+
+  const body = {
+    // string
+    threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // SteerThreadRequest
+    steerThreadRequest: ...,
+  } satisfies SteerThreadOperationRequest;
+
+  try {
+    const data = await api.steerThread(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **steerThreadRequest** | [SteerThreadRequest](SteerThreadRequest.md) |  | |
+
+### Return type
+
+[**SteerThreadResponse**](SteerThreadResponse.md)
 
 ### Authorization
 

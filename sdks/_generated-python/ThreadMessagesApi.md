@@ -4,6 +4,7 @@ All URIs are relative to *http://localhost:8000*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**control_thread_steering**](ThreadMessagesApi.md#control_thread_steering) | **POST** /v1/threads/{thread_id}/messages/steering | Control Thread Steering Handler
 [**create_thread_message**](ThreadMessagesApi.md#create_thread_message) | **POST** /v1/threads/{thread_id}/messages | Create Thread Message Handler
 [**finalize_chat_turn**](ThreadMessagesApi.md#finalize_chat_turn) | **POST** /v1/threads/{thread_id}/messages/finalize | Finalize a thread turn
 [**get_thread_message**](ThreadMessagesApi.md#get_thread_message) | **GET** /v1/threads/{thread_id}/messages/{message_id} | Get Thread Message Handler
@@ -11,6 +12,98 @@ Method | HTTP request | Description
 [**list_thread_model_history**](ThreadMessagesApi.md#list_thread_model_history) | **GET** /v1/threads/{thread_id}/messages/history | List Thread Model History Handler
 [**save_turn_responses**](ThreadMessagesApi.md#save_turn_responses) | **POST** /v1/threads/{thread_id}/messages/responses | Save Turn Responses Handler
 
+
+# **control_thread_steering**
+> List[PendingSteer] control_thread_steering(thread_id, steering_command)
+
+**Synchronous variant:** `control_thread_steering_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
+
+Control Thread Steering Handler
+
+Register a writer, read or apply corrections, or close steering before settlement.
+
+### Example
+
+* Api Key Authentication (cookieAuth):
+* Bearer Authentication (bearerAuth):
+
+```python
+import ksapi
+from ksapi.models.pending_steer import PendingSteer
+from ksapi.models.steering_command import SteeringCommand
+from ksapi.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to http://localhost:8000
+# See configuration.py for a list of all supported configuration parameters.
+configuration = ksapi.Configuration(
+    host = "http://localhost:8000"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: cookieAuth
+configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['cookieAuth'] = 'Bearer'
+
+# Configure Bearer authorization: bearerAuth
+configuration = ksapi.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+async with ksapi.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = ksapi.ThreadMessagesApi(api_client)
+    thread_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | 
+    steering_command = ksapi.SteeringCommand() # SteeringCommand | 
+
+    try:
+        # Control Thread Steering Handler
+        api_response = await api_instance.control_thread_steering(thread_id, steering_command)
+        print("The response of ThreadMessagesApi->control_thread_steering:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ThreadMessagesApi->control_thread_steering: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **thread_id** | **UUID**|  | 
+ **steering_command** | [**SteeringCommand**](SteeringCommand.md)|  | 
+
+### Return type
+
+[**List[PendingSteer]**](PendingSteer.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Successful Response |  -  |
+**422** | Validation Error |  -  |
+**0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_thread_message**
 > ThreadMessageResponse create_thread_message(thread_id, create_thread_message_request)

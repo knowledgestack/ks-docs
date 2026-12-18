@@ -7,6 +7,7 @@
 Name | Type
 ------------ | -------------
 `id` | string
+`canSteer` | boolean
 
 ## Example
 
@@ -16,6 +17,7 @@ import type { ActiveTurn } from '@knowledge-stack/ksapi'
 // TODO: Update the object below with actual values
 const example = {
   "id": null,
+  "canSteer": null,
 } satisfies ActiveTurn
 
 console.log(example)

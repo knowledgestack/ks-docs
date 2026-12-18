@@ -9,6 +9,7 @@ Name | Type
 `id` | string
 `pathPartId` | string
 `turnId` | string
+`steering` | [SteeringStatus](SteeringStatus.md)
 `sequence` | number
 `role` | [MessageRole](MessageRole.md)
 `content` | [EnrichedThreadMessageContent](EnrichedThreadMessageContent.md)
@@ -30,6 +31,7 @@ const example = {
   "id": null,
   "pathPartId": null,
   "turnId": null,
+  "steering": null,
   "sequence": null,
   "role": null,
   "content": null,

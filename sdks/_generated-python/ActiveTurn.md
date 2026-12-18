@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **UUID** |  | 
+**can_steer** | **bool** |  | [optional] [default to False]
 
 ## Example
 

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **id** | **UUID** | ThreadMessage ID | 
 **path_part_id** | **UUID** | PathPart ID | 
 **turn_id** | **UUID** | Execution owning this model response | [optional] 
+**steering** | [**SteeringStatus**](SteeringStatus.md) |  | [optional] 
 **sequence** | **int** | Sequence number (from path_part.name) | 
 **role** | [**MessageRole**](MessageRole.md) |  | 
 **content** | [**EnrichedThreadMessageContent**](EnrichedThreadMessageContent.md) |  | 

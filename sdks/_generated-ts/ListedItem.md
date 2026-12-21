@@ -57,6 +57,7 @@ Name | Type
 `failureCode` | [RunFailureCode](RunFailureCode.md)
 `autoStart` | boolean
 `autoStartUserMessage` | string
+`publishPathPartId` | string
 `autoPublishWarning` | [PublishFailureCode](PublishFailureCode.md)
 `inputs` | [RunFolder](RunFolder.md)
 `outputs` | [RunFolder](RunFolder.md)
@@ -173,6 +174,7 @@ const example = {
   "failureCode": null,
   "autoStart": null,
   "autoStartUserMessage": null,
+  "publishPathPartId": null,
   "autoPublishWarning": null,
   "inputs": null,
   "outputs": null,

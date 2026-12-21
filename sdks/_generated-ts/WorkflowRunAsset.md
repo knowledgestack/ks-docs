@@ -17,6 +17,7 @@ Name | Type
 `origin` | [InputOrigin](InputOrigin.md)
 `publication` | [OutputPublication](OutputPublication.md)
 `status` | [OutputStatus](OutputStatus.md)
+`publishesOnApproval` | boolean
 
 ## Example
 
@@ -35,6 +36,7 @@ const example = {
   "origin": null,
   "publication": null,
   "status": null,
+  "publishesOnApproval": null,
 } satisfies WorkflowRunAsset
 
 console.log(example)

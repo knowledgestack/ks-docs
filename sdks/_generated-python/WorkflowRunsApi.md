@@ -34,7 +34,7 @@ the new run; uploads stay in the source's ``inputs/`` and are
 referenced by path_part_id. No S3 copy. A NOT_STARTED source has
 no snapshot to pin → 409. The clone is born NOT_STARTED so the
 user can edit it (PATCH) before pressing Start. It keeps the source's
-``auto_publish`` while the workflow has a publish folder, and is off
+publish folder (or takes the workflow's) and, while it has one, ``auto_publish``; off
 otherwise. A workflow that is approved, or in or below an approved
 folder, takes no clone: 409 ``sealed``, naming the approved item.
 
@@ -1281,7 +1281,7 @@ void (empty response body)
 
 Update Workflow Run Handler
 
-Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message or auto_publish.
+Edit a draft (NOT_STARTED or PENDING) run's KB scope, name, auto_start, user_message, publish folder or auto_publish.
 
 Every body field is optional but at least one must be present. The
 run must be ``NOT_STARTED`` or ``PENDING`` (409 otherwise). Caller must be

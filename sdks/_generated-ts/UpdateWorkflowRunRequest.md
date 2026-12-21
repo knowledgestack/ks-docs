@@ -11,6 +11,7 @@ Name | Type
 `name` | string
 `autoStart` | boolean
 `userMessage` | string
+`publishPathPartId` | string
 `autoPublish` | boolean
 
 ## Example
@@ -24,6 +25,7 @@ const example = {
   "name": null,
   "autoStart": null,
   "userMessage": null,
+  "publishPathPartId": null,
   "autoPublish": null,
 } satisfies UpdateWorkflowRunRequest
 

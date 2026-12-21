@@ -27,7 +27,7 @@ All URIs are relative to *http://localhost:8000*
 
 Clone Workflow Run Handler
 
-Clone a started run into a new NOT_STARTED draft.  &#x60;&#x60;include_inputs&#x3D;True&#x60;&#x60; pins the source\&#39;s snapshotted inputs onto the new run; uploads stay in the source\&#39;s &#x60;&#x60;inputs/&#x60;&#x60; and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source\&#39;s &#x60;&#x60;auto_publish&#x60;&#x60; while the workflow has a publish folder, and is off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 &#x60;&#x60;sealed&#x60;&#x60;, naming the approved item.
+Clone a started run into a new NOT_STARTED draft.  &#x60;&#x60;include_inputs&#x3D;True&#x60;&#x60; pins the source\&#39;s snapshotted inputs onto the new run; uploads stay in the source\&#39;s &#x60;&#x60;inputs/&#x60;&#x60; and are referenced by path_part_id. No S3 copy. A NOT_STARTED source has no snapshot to pin → 409. The clone is born NOT_STARTED so the user can edit it (PATCH) before pressing Start. It keeps the source\&#39;s publish folder (or takes the workflow\&#39;s) and, while it has one, &#x60;&#x60;auto_publish&#x60;&#x60;; off otherwise. A workflow that is approved, or in or below an approved folder, takes no clone: 409 &#x60;&#x60;sealed&#x60;&#x60;, naming the approved item.
 
 ### Example
 
@@ -997,7 +997,7 @@ example().catch(console.error);
 
 Update Workflow Run Handler
 
-Edit a draft (NOT_STARTED or PENDING) run\&#39;s KB scope, name, auto_start, user_message or auto_publish.  Every body field is optional but at least one must be present. The run must be &#x60;&#x60;NOT_STARTED&#x60;&#x60; or &#x60;&#x60;PENDING&#x60;&#x60; (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition\&#39;s &#x60;&#x60;runs/&#x60;&#x60; folder maps to a 409 via &#x60;&#x60;IntegrityError&#x60;&#x60; translation.  Arming &#x60;&#x60;auto_start&#x60;&#x60; on a run that is already &#x60;&#x60;NOT_STARTED&#x60;&#x60; (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A &#x60;&#x60;PENDING&#x60;&#x60; run is left to auto-advance when its uploads finish.
+Edit a draft (NOT_STARTED or PENDING) run\&#39;s KB scope, name, auto_start, user_message, publish folder or auto_publish.  Every body field is optional but at least one must be present. The run must be &#x60;&#x60;NOT_STARTED&#x60;&#x60; or &#x60;&#x60;PENDING&#x60;&#x60; (409 otherwise). Caller must be the triggerer or OWNER/ADMIN (403 otherwise). A name collision with a sibling run under the same definition\&#39;s &#x60;&#x60;runs/&#x60;&#x60; folder maps to a 409 via &#x60;&#x60;IntegrityError&#x60;&#x60; translation.  Arming &#x60;&#x60;auto_start&#x60;&#x60; on a run that is already &#x60;&#x60;NOT_STARTED&#x60;&#x60; (its inputs have settled) dispatches it immediately — the run would otherwise never receive an ingestion-completion hook to start it. A &#x60;&#x60;PENDING&#x60;&#x60; run is left to auto-advance when its uploads finish.
 
 ### Example
 

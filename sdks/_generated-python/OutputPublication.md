@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **source_document_id** | **UUID** | The run output&#39;s document id | 
 **published_document_id** | **UUID** | The copy&#39;s document id | 
 **published_path_part_id** | **UUID** | The copy&#39;s path part id | 
+**published_materialized_path** | **str** | The copy&#39;s full path, its name included; null as its ids are | 
 **failure_code** | [**PublishFailureCode**](PublishFailureCode.md) |  | [optional] 
 
 ## Example

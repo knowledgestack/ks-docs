@@ -37,8 +37,8 @@ Name | Type | Description | Notes
 **is_template** | **bool** | Whether this definition is a non-runnable template | 
 **selected_skill_ids** | **List[UUID]** | Skill PDO ids force-loaded into every run by default. The FE prefills these as the run&#39;s selected skills. | [optional] 
 **common_file_path_part_ids** | **List[UUID]** | Common files attached to every run (path_part ids). The FE renders these as &#39;attached to every run&#39; on the workflow page. | [optional] 
-**default_publish_path_part_id** | **UUID** | FOLDER path_part that run outputs are published into; null when none is set, or the folder was purged. | [optional] 
-**auto_publish** | **bool** | Whether the run publishes its outputs into the workflow&#39;s &#x60;&#x60;default_publish_path_part_id&#x60;&#x60; on its own. | 
+**default_publish_path_part_id** | **UUID** | FOLDER path_part a new run starts with as its &#x60;&#x60;publish_path_part_id&#x60;&#x60;; null when none is set, or the folder was purged. | [optional] 
+**auto_publish** | **bool** | Whether the run publishes its outputs into &#x60;&#x60;publish_path_part_id&#x60;&#x60; on its own. | 
 **created_from_id** | **UUID** | Source definition this workflow was copied from (a template or any other workflow); null if hand-authored. | 
 **copy_count** | **int** | Number of workflows copied from this definition. | [optional] [default to 0]
 **last_run** | [**LastRunSummary**](LastRunSummary.md) | The definition&#39;s most recent run, or null if never run. | [optional] 
@@ -56,6 +56,7 @@ Name | Type | Description | Notes
 **failure_code** | [**RunFailureCode**](RunFailureCode.md) |  | [optional] 
 **auto_start** | **bool** | Whether the run dispatches itself once its &#x60;&#x60;inputs/&#x60;&#x60; uploads finish ingesting, with no separate Start call. | 
 **auto_start_user_message** | **str** | The note applied when this run auto-starts (set via create / PATCH &#x60;&#x60;user_message&#x60;&#x60;); null when none was supplied. | [optional] 
+**publish_path_part_id** | **UUID** | FOLDER path_part this run&#39;s outputs are published into; it started as the workflow&#39;s unless the create request named another, and a later change of the workflow&#39;s leaves it alone. Null when none was set, or the folder was purged: the run then publishes nowhere on its own, whatever folder the workflow has. | 
 **auto_publish_warning** | [**PublishFailureCode**](PublishFailureCode.md) |  | [optional] 
 **inputs** | [**RunFolder**](RunFolder.md) |  | 
 **outputs** | [**RunFolder**](RunFolder.md) |  | 

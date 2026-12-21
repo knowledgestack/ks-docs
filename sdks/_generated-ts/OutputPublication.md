@@ -10,6 +10,7 @@ Name | Type
 `sourceDocumentId` | string
 `publishedDocumentId` | string
 `publishedPathPartId` | string
+`publishedMaterializedPath` | string
 `failureCode` | [PublishFailureCode](PublishFailureCode.md)
 
 ## Example
@@ -22,6 +23,7 @@ const example = {
   "sourceDocumentId": null,
   "publishedDocumentId": null,
   "publishedPathPartId": null,
+  "publishedMaterializedPath": null,
   "failureCode": null,
 } satisfies OutputPublication
 

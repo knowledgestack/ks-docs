@@ -844,7 +844,7 @@ example().catch(console.error);
 
 Stop Workflow Run Handler
 
-Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run &#x60;&#x60;FAILED&#x60;&#x60; (\&quot;Stopped by user\&quot;) with a pure DB write (no Temporal dependency, so it also recovers a run stranded &#x60;&#x60;IN_PROGRESS&#x60;&#x60; by a lost cancel callback), then best-effort revokes the streaming reply\&#39;s lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the &#x60;&#x60;mark_run_failed&#x60;&#x60; guard + the callback\&#39;s &#x60;&#x60;already_terminal&#x60;&#x60; no-op keep a real completion landing concurrently safe).
+Stop a running workflow run, terminalizing it so its thread un-bricks.  Marks the run &#x60;&#x60;FAILED&#x60;&#x60; (\&quot;Stopped by user\&quot;) with a pure DB write (no Temporal dependency, so it also recovers a run stranded &#x60;&#x60;IN_PROGRESS&#x60;&#x60; by a lost cancel callback), then best-effort revokes the streaming reply\&#39;s lease and cancels the Temporal workflow. Redis blocks new fragments while the runner saves interrupted responses. The finalizer publishes the committed outcome.  Idempotent: a terminal or not-yet-started run is returned unchanged (the &#x60;&#x60;mark_run_stopped&#x60;&#x60; guard + the callback\&#39;s &#x60;&#x60;already_terminal&#x60;&#x60; no-op keep a real completion landing concurrently safe).
 
 ### Example
 

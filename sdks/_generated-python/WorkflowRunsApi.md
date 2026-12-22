@@ -1089,7 +1089,7 @@ cancels the Temporal workflow. Redis blocks new fragments while the runner
 saves interrupted responses. The finalizer publishes the committed outcome.
 
 Idempotent: a terminal or not-yet-started run is returned unchanged (the
-``mark_run_failed`` guard + the callback's ``already_terminal`` no-op keep a
+``mark_run_stopped`` guard + the callback's ``already_terminal`` no-op keep a
 real completion landing concurrently safe).
 
 ### Example

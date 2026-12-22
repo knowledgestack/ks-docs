@@ -1,32 +1,26 @@
 
-# ProposeMemoryChunkRequest
+# MemorySearchResponse
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`scope` | [MemoryScope](MemoryScope.md)
-`scopeOwnerId` | string
-`content` | string
-`rationale` | string
-`kind` | [MemoryKind](MemoryKind.md)
-`runId` | string
+`items` | [Array&lt;MemoryEntry&gt;](MemoryEntry.md)
+`continuation` | string
+`pageStart` | string
 
 ## Example
 
 ```typescript
-import type { ProposeMemoryChunkRequest } from '@knowledge-stack/ksapi'
+import type { MemorySearchResponse } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-  "scope": null,
-  "scopeOwnerId": null,
-  "content": null,
-  "rationale": null,
-  "kind": null,
-  "runId": null,
-} satisfies ProposeMemoryChunkRequest
+  "items": null,
+  "continuation": null,
+  "pageStart": null,
+} satisfies MemorySearchResponse
 
 console.log(example)
 
@@ -35,7 +29,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as ProposeMemoryChunkRequest
+const exampleParsed = JSON.parse(exampleJSON) as MemorySearchResponse
 console.log(exampleParsed)
 ```
 

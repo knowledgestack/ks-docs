@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **version** | **int** | Version number (0, 1, 2...) | 
 **name** | **str** | Auto-generated name from path_part (v0, v1, ...) | 
 **parent_path_id** | **UUID** | Document&#39;s PathPart ID | 
+**document_id** | **UUID** | Readable parent document ID on a version detail lookup. | [optional] 
 **materialized_path** | **str** | Full materialized path from root | 
 **system_managed** | **bool** | Whether this version is system-managed | 
 **tenant_id** | **UUID** | Tenant ID | 

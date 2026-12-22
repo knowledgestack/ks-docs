@@ -1,28 +1,24 @@
 
-# PaginatedResponseMemoryEntryResponse
+# MemoryLinkInput
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`items` | [Array&lt;MemoryEntryResponse&gt;](MemoryEntryResponse.md)
-`total` | number
-`limit` | number
-`offset` | number
+`pathPartId` | string
+`versionId` | string
 
 ## Example
 
 ```typescript
-import type { PaginatedResponseMemoryEntryResponse } from '@knowledge-stack/ksapi'
+import type { MemoryLinkInput } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-  "items": null,
-  "total": null,
-  "limit": null,
-  "offset": null,
-} satisfies PaginatedResponseMemoryEntryResponse
+  "pathPartId": null,
+  "versionId": null,
+} satisfies MemoryLinkInput
 
 console.log(example)
 
@@ -31,7 +27,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as PaginatedResponseMemoryEntryResponse
+const exampleParsed = JSON.parse(exampleJSON) as MemoryLinkInput
 console.log(exampleParsed)
 ```
 

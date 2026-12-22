@@ -1,26 +1,20 @@
 
-# MemoryBodyResponse
+# MemoryVisibility
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`scope` | [MemoryScope](MemoryScope.md)
-`ownerId` | string
-`body` | string
 
 ## Example
 
 ```typescript
-import type { MemoryBodyResponse } from '@knowledge-stack/ksapi'
+import type { MemoryVisibility } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-  "scope": null,
-  "ownerId": null,
-  "body": null,
-} satisfies MemoryBodyResponse
+} satisfies MemoryVisibility
 
 console.log(example)
 
@@ -29,7 +23,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as MemoryBodyResponse
+const exampleParsed = JSON.parse(exampleJSON) as MemoryVisibility
 console.log(exampleParsed)
 ```
 

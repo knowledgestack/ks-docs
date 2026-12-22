@@ -112,6 +112,8 @@ Name | Type | Description | Notes
 **received_at** | **datetime** |  | 
 **ingestion_state** | [**MailIngestionState**](MailIngestionState.md) | The body&#39;s ingestion pipeline state (read-only). | [optional] [readonly] 
 **attachments** | [**List[EmailAttachmentV2Response]**](EmailAttachmentV2Response.md) | The files under this mail, when the caller asked for them. A listing without &#x60;&#x60;include_attachments&#x60;&#x60; carries an empty list; the paperclip is whether this list is empty. | [optional] 
+**memory_eligible** | **bool** | Whether the assumed caller can recall chat memories. | [optional] [default to False]
+**memory_write_eligible** | **bool** | Whether the assumed caller can write memories and run reviews. | [optional] [default to False]
 **active_turn** | [**ActiveTurn**](ActiveTurn.md) |  | [optional] 
 **parent_thread_id** | **UUID** | Parent Thread ID (for subthreads) | [optional] 
 

@@ -4,19 +4,19 @@ All URIs are relative to *http://localhost:8000*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
-| [**approveMemoryProposal**](MemoryApi.md#approvememoryproposal) | **POST** /v1/memory/proposals/{chunk_id}/approve | Approve Memory Proposal Handler |
-| [**getMemoryBody**](MemoryApi.md#getmemorybody) | **GET** /v1/memory/body | Get Memory Body Handler |
-| [**listMemoryProposals**](MemoryApi.md#listmemoryproposals) | **GET** /v1/memory/proposals | List Memory Proposals Handler |
-| [**proposeMemoryChunk**](MemoryApi.md#proposememorychunkoperation) | **POST** /v1/memory/proposals | Propose Memory Chunk Handler |
-| [**rejectMemoryProposal**](MemoryApi.md#rejectmemoryproposal) | **POST** /v1/memory/proposals/{chunk_id}/reject | Reject Memory Proposal Handler |
+| [**createMemoryEntry**](MemoryApi.md#creatememoryentry) | **POST** /v1/memory/entries | Create Memory Entry Handler |
+| [**forgetMemoryEntry**](MemoryApi.md#forgetmemoryentry) | **DELETE** /v1/memory/entries/{memory_id} | Forget Memory Entry Handler |
+| [**getMemoryEntry**](MemoryApi.md#getmemoryentry) | **GET** /v1/memory/entries/{memory_id} | Get Memory Entry Handler |
+| [**searchMemories**](MemoryApi.md#searchmemories) | **POST** /v1/memory/search | Search Memories Handler |
+| [**updateMemoryEntry**](MemoryApi.md#updatememoryentry) | **PATCH** /v1/memory/entries/{memory_id} | Update Memory Entry Handler |
 
 
 
-## approveMemoryProposal
+## createMemoryEntry
 
-> MemoryEntryResponse approveMemoryProposal(chunkId)
+> MemoryRevision createMemoryEntry(createMemoryRequest)
 
-Approve Memory Proposal Handler
+Create Memory Entry Handler
 
 ### Example
 
@@ -25,7 +25,7 @@ import {
   Configuration,
   MemoryApi,
 } from '@knowledge-stack/ksapi';
-import type { ApproveMemoryProposalRequest } from '@knowledge-stack/ksapi';
+import type { CreateMemoryEntryRequest } from '@knowledge-stack/ksapi';
 
 async function example() {
   console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
@@ -38,12 +38,12 @@ async function example() {
   const api = new MemoryApi(config);
 
   const body = {
-    // string
-    chunkId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-  } satisfies ApproveMemoryProposalRequest;
+    // CreateMemoryRequest
+    createMemoryRequest: ...,
+  } satisfies CreateMemoryEntryRequest;
 
   try {
-    const data = await api.approveMemoryProposal(body);
+    const data = await api.createMemoryEntry(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -59,236 +59,11 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **chunkId** | `string` |  | [Defaults to `undefined`] |
+| **createMemoryRequest** | [CreateMemoryRequest](CreateMemoryRequest.md) |  | |
 
 ### Return type
 
-[**MemoryEntryResponse**](MemoryEntryResponse.md)
-
-### Authorization
-
-[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
-| **0** | Error response. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## getMemoryBody
-
-> MemoryBodyResponse getMemoryBody(scope, ownerId)
-
-Get Memory Body Handler
-
-### Example
-
-```ts
-import {
-  Configuration,
-  MemoryApi,
-} from '@knowledge-stack/ksapi';
-import type { GetMemoryBodyRequest } from '@knowledge-stack/ksapi';
-
-async function example() {
-  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
-  const config = new Configuration({ 
-    // To configure API key authorization: cookieAuth
-    apiKey: "YOUR API KEY",
-    // Configure HTTP bearer authorization: bearerAuth
-    accessToken: "YOUR BEARER TOKEN",
-  });
-  const api = new MemoryApi(config);
-
-  const body = {
-    // MemoryScope
-    scope: ...,
-    // string
-    ownerId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-  } satisfies GetMemoryBodyRequest;
-
-  try {
-    const data = await api.getMemoryBody(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **scope** | `MemoryScope` |  | [Defaults to `undefined`] [Enum: user, workflow] |
-| **ownerId** | `string` |  | [Defaults to `undefined`] |
-
-### Return type
-
-[**MemoryBodyResponse**](MemoryBodyResponse.md)
-
-### Authorization
-
-[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
-| **0** | Error response. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## listMemoryProposals
-
-> PaginatedResponsePendingMemoryChunkResponse listMemoryProposals(limit, offset)
-
-List Memory Proposals Handler
-
-### Example
-
-```ts
-import {
-  Configuration,
-  MemoryApi,
-} from '@knowledge-stack/ksapi';
-import type { ListMemoryProposalsRequest } from '@knowledge-stack/ksapi';
-
-async function example() {
-  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
-  const config = new Configuration({ 
-    // To configure API key authorization: cookieAuth
-    apiKey: "YOUR API KEY",
-    // Configure HTTP bearer authorization: bearerAuth
-    accessToken: "YOUR BEARER TOKEN",
-  });
-  const api = new MemoryApi(config);
-
-  const body = {
-    // number | Number of items per page (optional)
-    limit: 56,
-    // number | Number of items to skip (optional)
-    offset: 56,
-  } satisfies ListMemoryProposalsRequest;
-
-  try {
-    const data = await api.listMemoryProposals(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **limit** | `number` | Number of items per page | [Optional] [Defaults to `20`] |
-| **offset** | `number` | Number of items to skip | [Optional] [Defaults to `0`] |
-
-### Return type
-
-[**PaginatedResponsePendingMemoryChunkResponse**](PaginatedResponsePendingMemoryChunkResponse.md)
-
-### Authorization
-
-[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: `application/json`
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | Successful Response |  -  |
-| **422** | Validation Error |  -  |
-| **0** | Error response. |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
-
-
-## proposeMemoryChunk
-
-> PendingMemoryChunkResponse proposeMemoryChunk(proposeMemoryChunkRequest)
-
-Propose Memory Chunk Handler
-
-### Example
-
-```ts
-import {
-  Configuration,
-  MemoryApi,
-} from '@knowledge-stack/ksapi';
-import type { ProposeMemoryChunkOperationRequest } from '@knowledge-stack/ksapi';
-
-async function example() {
-  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
-  const config = new Configuration({ 
-    // To configure API key authorization: cookieAuth
-    apiKey: "YOUR API KEY",
-    // Configure HTTP bearer authorization: bearerAuth
-    accessToken: "YOUR BEARER TOKEN",
-  });
-  const api = new MemoryApi(config);
-
-  const body = {
-    // ProposeMemoryChunkRequest
-    proposeMemoryChunkRequest: ...,
-  } satisfies ProposeMemoryChunkOperationRequest;
-
-  try {
-    const data = await api.proposeMemoryChunk(body);
-    console.log(data);
-  } catch (error) {
-    console.error(error);
-  }
-}
-
-// Run the test
-example().catch(console.error);
-```
-
-### Parameters
-
-
-| Name | Type | Description  | Notes |
-|------------- | ------------- | ------------- | -------------|
-| **proposeMemoryChunkRequest** | [ProposeMemoryChunkRequest](ProposeMemoryChunkRequest.md) |  | |
-
-### Return type
-
-[**PendingMemoryChunkResponse**](PendingMemoryChunkResponse.md)
+[**MemoryRevision**](MemoryRevision.md)
 
 ### Authorization
 
@@ -310,11 +85,11 @@ example().catch(console.error);
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
-## rejectMemoryProposal
+## forgetMemoryEntry
 
-> rejectMemoryProposal(chunkId)
+> forgetMemoryEntry(memoryId, threadId, messageId, revision)
 
-Reject Memory Proposal Handler
+Forget Memory Entry Handler
 
 ### Example
 
@@ -323,7 +98,7 @@ import {
   Configuration,
   MemoryApi,
 } from '@knowledge-stack/ksapi';
-import type { RejectMemoryProposalRequest } from '@knowledge-stack/ksapi';
+import type { ForgetMemoryEntryRequest } from '@knowledge-stack/ksapi';
 
 async function example() {
   console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
@@ -337,11 +112,17 @@ async function example() {
 
   const body = {
     // string
-    chunkId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
-  } satisfies RejectMemoryProposalRequest;
+    memoryId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    messageId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // number
+    revision: 56,
+  } satisfies ForgetMemoryEntryRequest;
 
   try {
-    const data = await api.rejectMemoryProposal(body);
+    const data = await api.forgetMemoryEntry(body);
     console.log(data);
   } catch (error) {
     console.error(error);
@@ -357,7 +138,10 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **chunkId** | `string` |  | [Defaults to `undefined`] |
+| **memoryId** | `string` |  | [Defaults to `undefined`] |
+| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **messageId** | `string` |  | [Defaults to `undefined`] |
+| **revision** | `number` |  | [Defaults to `undefined`] |
 
 ### Return type
 
@@ -377,6 +161,234 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **204** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getMemoryEntry
+
+> MemoryEntry getMemoryEntry(memoryId, threadId, messageId)
+
+Get Memory Entry Handler
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MemoryApi,
+} from '@knowledge-stack/ksapi';
+import type { GetMemoryEntryRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new MemoryApi(config);
+
+  const body = {
+    // string
+    memoryId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    threadId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // string
+    messageId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+  } satisfies GetMemoryEntryRequest;
+
+  try {
+    const data = await api.getMemoryEntry(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **memoryId** | `string` |  | [Defaults to `undefined`] |
+| **threadId** | `string` |  | [Defaults to `undefined`] |
+| **messageId** | `string` |  | [Defaults to `undefined`] |
+
+### Return type
+
+[**MemoryEntry**](MemoryEntry.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## searchMemories
+
+> MemorySearchResponse searchMemories(memorySearchRequest)
+
+Search Memories Handler
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MemoryApi,
+} from '@knowledge-stack/ksapi';
+import type { SearchMemoriesRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new MemoryApi(config);
+
+  const body = {
+    // MemorySearchRequest
+    memorySearchRequest: ...,
+  } satisfies SearchMemoriesRequest;
+
+  try {
+    const data = await api.searchMemories(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **memorySearchRequest** | [MemorySearchRequest](MemorySearchRequest.md) |  | |
+
+### Return type
+
+[**MemorySearchResponse**](MemorySearchResponse.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
+| **422** | Validation Error |  -  |
+| **0** | Error response. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## updateMemoryEntry
+
+> MemoryRevision updateMemoryEntry(memoryId, updateMemoryRequest)
+
+Update Memory Entry Handler
+
+### Example
+
+```ts
+import {
+  Configuration,
+  MemoryApi,
+} from '@knowledge-stack/ksapi';
+import type { UpdateMemoryEntryRequest } from '@knowledge-stack/ksapi';
+
+async function example() {
+  console.log("🚀 Testing @knowledge-stack/ksapi SDK...");
+  const config = new Configuration({ 
+    // To configure API key authorization: cookieAuth
+    apiKey: "YOUR API KEY",
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new MemoryApi(config);
+
+  const body = {
+    // string
+    memoryId: 38400000-8cf0-11bd-b23e-10b96e4ef00d,
+    // UpdateMemoryRequest
+    updateMemoryRequest: ...,
+  } satisfies UpdateMemoryEntryRequest;
+
+  try {
+    const data = await api.updateMemoryEntry(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **memoryId** | `string` |  | [Defaults to `undefined`] |
+| **updateMemoryRequest** | [UpdateMemoryRequest](UpdateMemoryRequest.md) |  | |
+
+### Return type
+
+[**MemoryRevision**](MemoryRevision.md)
+
+### Authorization
+
+[cookieAuth](../README.md#cookieAuth), [bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Successful Response |  -  |
 | **422** | Validation Error |  -  |
 | **0** | Error response. |  -  |
 

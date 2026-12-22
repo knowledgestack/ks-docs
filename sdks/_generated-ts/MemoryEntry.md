@@ -1,22 +1,32 @@
 
-# EditMemoryChunkRequest
+# MemoryEntry
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`body` | string
+`id` | string
+`revision` | number
+`visibility` | [MemoryVisibility](MemoryVisibility.md)
+`text` | string
+`needsVerification` | boolean
+`sources` | [Array&lt;MemorySource&gt;](MemorySource.md)
 
 ## Example
 
 ```typescript
-import type { EditMemoryChunkRequest } from '@knowledge-stack/ksapi'
+import type { MemoryEntry } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-  "body": null,
-} satisfies EditMemoryChunkRequest
+  "id": null,
+  "revision": null,
+  "visibility": null,
+  "text": null,
+  "needsVerification": null,
+  "sources": null,
+} satisfies MemoryEntry
 
 console.log(example)
 
@@ -25,7 +35,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as EditMemoryChunkRequest
+const exampleParsed = JSON.parse(exampleJSON) as MemoryEntry
 console.log(exampleParsed)
 ```
 

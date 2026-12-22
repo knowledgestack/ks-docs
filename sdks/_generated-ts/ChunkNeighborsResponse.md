@@ -11,6 +11,7 @@ Name | Type
 `anchorIndex` | number
 `anchorOffset` | number
 `total` | number
+`documentId` | string
 `documentVersionId` | string
 
 ## Example
@@ -24,6 +25,7 @@ const example = {
   "anchorIndex": null,
   "anchorOffset": null,
   "total": null,
+  "documentId": null,
   "documentVersionId": null,
 } satisfies ChunkNeighborsResponse
 

@@ -113,6 +113,8 @@ Name | Type
 `receivedAt` | Date
 `ingestionState` | [MailIngestionState](MailIngestionState.md)
 `attachments` | [Array&lt;EmailAttachmentV2Response&gt;](EmailAttachmentV2Response.md)
+`memoryEligible` | boolean
+`memoryWriteEligible` | boolean
 `activeTurn` | [ActiveTurn](ActiveTurn.md)
 `parentThreadId` | string
 
@@ -230,6 +232,8 @@ const example = {
   "receivedAt": null,
   "ingestionState": null,
   "attachments": null,
+  "memoryEligible": null,
+  "memoryWriteEligible": null,
   "activeTurn": null,
   "parentThreadId": null,
 } satisfies ListedItem

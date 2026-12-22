@@ -54,7 +54,7 @@ Below this line is auto-generated reference content.
 
 ---
 
-# @knowledge-stack/ksapi@3.53.0
+# @knowledge-stack/ksapi@3.54.0
 
 A TypeScript SDK client for the localhost API.
 
@@ -279,11 +279,11 @@ All URIs are relative to *http://localhost:8000*
 *MailCredentialsApi* | [**retireMailCredential**](docs/MailCredentialsApi.md#retiremailcredential) | **DELETE** /v1/mail-credentials/{credential_id} | Retire Mail Credential Handler
 *MailCredentialsApi* | [**rotateMailCredential**](docs/MailCredentialsApi.md#rotatemailcredentialoperation) | **POST** /v1/mail-credentials/{credential_id}/rotate | Rotate Mail Credential Handler
 *MailCredentialsApi* | [**updateMailCredential**](docs/MailCredentialsApi.md#updatemailcredentialoperation) | **PATCH** /v1/mail-credentials/{credential_id} | Update Mail Credential Handler
-*MemoryApi* | [**approveMemoryProposal**](docs/MemoryApi.md#approvememoryproposal) | **POST** /v1/memory/proposals/{chunk_id}/approve | Approve Memory Proposal Handler
-*MemoryApi* | [**getMemoryBody**](docs/MemoryApi.md#getmemorybody) | **GET** /v1/memory/body | Get Memory Body Handler
-*MemoryApi* | [**listMemoryProposals**](docs/MemoryApi.md#listmemoryproposals) | **GET** /v1/memory/proposals | List Memory Proposals Handler
-*MemoryApi* | [**proposeMemoryChunk**](docs/MemoryApi.md#proposememorychunkoperation) | **POST** /v1/memory/proposals | Propose Memory Chunk Handler
-*MemoryApi* | [**rejectMemoryProposal**](docs/MemoryApi.md#rejectmemoryproposal) | **POST** /v1/memory/proposals/{chunk_id}/reject | Reject Memory Proposal Handler
+*MemoryApi* | [**createMemoryEntry**](docs/MemoryApi.md#creatememoryentry) | **POST** /v1/memory/entries | Create Memory Entry Handler
+*MemoryApi* | [**forgetMemoryEntry**](docs/MemoryApi.md#forgetmemoryentry) | **DELETE** /v1/memory/entries/{memory_id} | Forget Memory Entry Handler
+*MemoryApi* | [**getMemoryEntry**](docs/MemoryApi.md#getmemoryentry) | **GET** /v1/memory/entries/{memory_id} | Get Memory Entry Handler
+*MemoryApi* | [**searchMemories**](docs/MemoryApi.md#searchmemories) | **POST** /v1/memory/search | Search Memories Handler
+*MemoryApi* | [**updateMemoryEntry**](docs/MemoryApi.md#updatememoryentry) | **PATCH** /v1/memory/entries/{memory_id} | Update Memory Entry Handler
 *NotificationsApi* | [**getNotificationPreferences**](docs/NotificationsApi.md#getnotificationpreferences) | **GET** /v1/notifications/preferences | Get Notification Preferences Handler
 *NotificationsApi* | [**getUnreadNotificationCount**](docs/NotificationsApi.md#getunreadnotificationcount) | **GET** /v1/notifications/unread-count | Get Unread Notification Count Handler
 *NotificationsApi* | [**listNotifications**](docs/NotificationsApi.md#listnotifications) | **GET** /v1/notifications | List Notifications Handler
@@ -411,11 +411,6 @@ All URIs are relative to *http://localhost:8000*
 *WorkflowDefinitionsApi* | [**listWorkflowDefinitions**](docs/WorkflowDefinitionsApi.md#listworkflowdefinitions) | **GET** /v1/workflow-definitions | List Workflow Definitions Handler
 *WorkflowDefinitionsApi* | [**listWorkflowRuns**](docs/WorkflowDefinitionsApi.md#listworkflowruns) | **GET** /v1/workflow-definitions/{definition_id}/runs | List Workflow Runs Handler
 *WorkflowDefinitionsApi* | [**updateWorkflowDefinition**](docs/WorkflowDefinitionsApi.md#updateworkflowdefinitionoperation) | **PUT** /v1/workflow-definitions/{definition_id} | Update Workflow Definition Handler
-*WorkflowMemoryApi* | [**appendWorkflowMemoryChunk**](docs/WorkflowMemoryApi.md#appendworkflowmemorychunk) | **POST** /v1/workflow-definitions/{definition_id}/memory/chunks | Append Workflow Memory Chunk Handler
-*WorkflowMemoryApi* | [**editWorkflowMemoryChunk**](docs/WorkflowMemoryApi.md#editworkflowmemorychunk) | **PATCH** /v1/workflow-definitions/{definition_id}/memory/chunks/{chunk_id} | Edit Workflow Memory Chunk Handler
-*WorkflowMemoryApi* | [**forgetWorkflowMemoryChunk**](docs/WorkflowMemoryApi.md#forgetworkflowmemorychunk) | **DELETE** /v1/workflow-definitions/{definition_id}/memory/chunks/{chunk_id} | Forget Workflow Memory Chunk Handler
-*WorkflowMemoryApi* | [**getWorkflowMemoryChunk**](docs/WorkflowMemoryApi.md#getworkflowmemorychunk) | **GET** /v1/workflow-definitions/{definition_id}/memory/chunks/{chunk_id} | Get Workflow Memory Chunk Handler
-*WorkflowMemoryApi* | [**listWorkflowMemoryChunks**](docs/WorkflowMemoryApi.md#listworkflowmemorychunks) | **GET** /v1/workflow-definitions/{definition_id}/memory | List Workflow Memory Chunks Handler
 *WorkflowRepositoryApi* | [**downloadWorkflowRepoBranchBundle**](docs/WorkflowRepositoryApi.md#downloadworkflowrepobranchbundle) | **GET** /v1/workflow-definitions/{definition_id}/memory/repo/branches/{run_id}/bundle | Download Workflow Repo Branch Bundle Handler
 *WorkflowRepositoryApi* | [**downloadWorkflowRepoBundle**](docs/WorkflowRepositoryApi.md#downloadworkflowrepobundle) | **GET** /v1/workflow-definitions/{definition_id}/memory/repo/bundle | Download Workflow Repo Bundle Handler
 *WorkflowRepositoryApi* | [**getWorkflowRepo**](docs/WorkflowRepositoryApi.md#getworkflowrepo) | **GET** /v1/workflow-definitions/{definition_id}/memory/repo | Get Workflow Repo Handler
@@ -458,7 +453,6 @@ All URIs are relative to *http://localhost:8000*
 - [ApiConnectionResponse](docs/ApiConnectionResponse.md)
 - [ApiKeyResponse](docs/ApiKeyResponse.md)
 - [AppendEventRequest](docs/AppendEventRequest.md)
-- [AppendMemoryChunkRequest](docs/AppendMemoryChunkRequest.md)
 - [Args](docs/Args.md)
 - [AskRequest](docs/AskRequest.md)
 - [AskResponse](docs/AskResponse.md)
@@ -535,6 +529,7 @@ All URIs are relative to *http://localhost:8000*
 - [CreateGroupPermissionRequest](docs/CreateGroupPermissionRequest.md)
 - [CreateGroupRequest](docs/CreateGroupRequest.md)
 - [CreateMailCredentialRequest](docs/CreateMailCredentialRequest.md)
+- [CreateMemoryRequest](docs/CreateMemoryRequest.md)
 - [CreatePasswordUserRequest](docs/CreatePasswordUserRequest.md)
 - [CreatePermissionRequest](docs/CreatePermissionRequest.md)
 - [CreatePhonePasswordUserRequest](docs/CreatePhonePasswordUserRequest.md)
@@ -651,7 +646,6 @@ All URIs are relative to *http://localhost:8000*
 - [DraftConflict](docs/DraftConflict.md)
 - [DraftConflictReason](docs/DraftConflictReason.md)
 - [EditDashboardDraftRequest](docs/EditDashboardDraftRequest.md)
-- [EditMemoryChunkRequest](docs/EditMemoryChunkRequest.md)
 - [EmailAccessToken](docs/EmailAccessToken.md)
 - [EmailAttachmentError](docs/EmailAttachmentError.md)
 - [EmailAttachmentResponse](docs/EmailAttachmentResponse.md)
@@ -758,10 +752,13 @@ All URIs are relative to *http://localhost:8000*
 - [MailIngestionState](docs/MailIngestionState.md)
 - [MarkAllNotificationsReadResponse](docs/MarkAllNotificationsReadResponse.md)
 - [MembershipResponse](docs/MembershipResponse.md)
-- [MemoryBodyResponse](docs/MemoryBodyResponse.md)
-- [MemoryEntryResponse](docs/MemoryEntryResponse.md)
-- [MemoryKind](docs/MemoryKind.md)
-- [MemoryScope](docs/MemoryScope.md)
+- [MemoryEntry](docs/MemoryEntry.md)
+- [MemoryLinkInput](docs/MemoryLinkInput.md)
+- [MemoryRevision](docs/MemoryRevision.md)
+- [MemorySearchRequest](docs/MemorySearchRequest.md)
+- [MemorySearchResponse](docs/MemorySearchResponse.md)
+- [MemorySource](docs/MemorySource.md)
+- [MemoryVisibility](docs/MemoryVisibility.md)
 - [MessageRole](docs/MessageRole.md)
 - [MessageUsage](docs/MessageUsage.md)
 - [ModelTableRequest](docs/ModelTableRequest.md)
@@ -798,10 +795,8 @@ All URIs are relative to *http://localhost:8000*
 - [PaginatedResponseInviteResponse](docs/PaginatedResponseInviteResponse.md)
 - [PaginatedResponseListedItem](docs/PaginatedResponseListedItem.md)
 - [PaginatedResponseMembershipResponse](docs/PaginatedResponseMembershipResponse.md)
-- [PaginatedResponseMemoryEntryResponse](docs/PaginatedResponseMemoryEntryResponse.md)
 - [PaginatedResponseNotificationResponse](docs/PaginatedResponseNotificationResponse.md)
 - [PaginatedResponsePathPartResponse](docs/PaginatedResponsePathPartResponse.md)
-- [PaginatedResponsePendingMemoryChunkResponse](docs/PaginatedResponsePendingMemoryChunkResponse.md)
 - [PaginatedResponsePermissionResponse](docs/PaginatedResponsePermissionResponse.md)
 - [PaginatedResponsePlanResponse](docs/PaginatedResponsePlanResponse.md)
 - [PaginatedResponseRepoVersionResponse](docs/PaginatedResponseRepoVersionResponse.md)
@@ -828,7 +823,6 @@ All URIs are relative to *http://localhost:8000*
 - [PathPartApprovalState](docs/PathPartApprovalState.md)
 - [PathPartResponse](docs/PathPartResponse.md)
 - [PathPartTagsResponse](docs/PathPartTagsResponse.md)
-- [PendingMemoryChunkResponse](docs/PendingMemoryChunkResponse.md)
 - [PendingSteer](docs/PendingSteer.md)
 - [PermissionAction](docs/PermissionAction.md)
 - [PermissionResponse](docs/PermissionResponse.md)
@@ -845,7 +839,6 @@ All URIs are relative to *http://localhost:8000*
 - [PlanResponse](docs/PlanResponse.md)
 - [Polygon](docs/Polygon.md)
 - [PolygonReference](docs/PolygonReference.md)
-- [ProposeMemoryChunkRequest](docs/ProposeMemoryChunkRequest.md)
 - [PublicationLink](docs/PublicationLink.md)
 - [PublishDashboardRequest](docs/PublishDashboardRequest.md)
 - [PublishFailureCode](docs/PublishFailureCode.md)
@@ -1000,6 +993,7 @@ All URIs are relative to *http://localhost:8000*
 - [UpdateGroupRequest](docs/UpdateGroupRequest.md)
 - [UpdateInviteRequest](docs/UpdateInviteRequest.md)
 - [UpdateMailCredentialRequest](docs/UpdateMailCredentialRequest.md)
+- [UpdateMemoryRequest](docs/UpdateMemoryRequest.md)
 - [UpdateNotificationPreferencesRequest](docs/UpdateNotificationPreferencesRequest.md)
 - [UpdatePermissionRequest](docs/UpdatePermissionRequest.md)
 - [UpdateSectionRequest](docs/UpdateSectionRequest.md)
@@ -1077,7 +1071,7 @@ and is automatically generated by the
 [OpenAPI Generator](https://openapi-generator.tech) project:
 
 - API version: `development`
-- Package version: `3.53.0`
+- Package version: `3.54.0`
 - Generator version: `7.26.0`
 - Build package: `org.openapitools.codegen.languages.TypeScriptFetchClientCodegen`
 

@@ -15,7 +15,7 @@ All URIs are relative to *http://localhost:8000*
 
 Compute Thread Diagnostics Handler
 
-Stats and trace links for every turn; a run\&#39;s thread answers as its run.
+Trace links for chat turns and the sender\&#39;s memory reviews.  A workflow run\&#39;s thread returns that run\&#39;s diagnostics.
 
 ### Example
 

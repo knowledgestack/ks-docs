@@ -1,14 +1,13 @@
-# MemoryKind
+# MemoryVisibility
 
-Memory chunk kind inside a MEMORY.md document.
 
 ## Enum
 
-* `CORRECTION` (value: `'CORRECTION'`)
+* `PERSONAL` (value: `'personal'`)
 
-* `PREFERENCE` (value: `'PREFERENCE'`)
+* `SHARED` (value: `'shared'`)
 
-* `EXAMPLE` (value: `'EXAMPLE'`)
+* `TENANT` (value: `'tenant'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

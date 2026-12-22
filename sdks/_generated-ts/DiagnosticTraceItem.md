@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `status` | [DiagnosticTraceStatus](DiagnosticTraceStatus.md)
 `kind` | [TraceKind](TraceKind.md)
+`memoryReview` | boolean
 `reason` | [DiagnosticTraceFailureReason](DiagnosticTraceFailureReason.md)
 `traceId` | string
 `runId` | string
@@ -56,6 +57,7 @@ import type { DiagnosticTraceItem } from '@knowledge-stack/ksapi'
 const example = {
   "status": null,
   "kind": null,
+  "memoryReview": null,
   "reason": null,
   "traceId": null,
   "runId": null,

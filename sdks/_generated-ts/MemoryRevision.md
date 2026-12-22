@@ -1,28 +1,26 @@
 
-# PaginatedResponsePendingMemoryChunkResponse
+# MemoryRevision
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`items` | [Array&lt;PendingMemoryChunkResponse&gt;](PendingMemoryChunkResponse.md)
-`total` | number
-`limit` | number
-`offset` | number
+`id` | string
+`revision` | number
+`visibility` | [MemoryVisibility](MemoryVisibility.md)
 
 ## Example
 
 ```typescript
-import type { PaginatedResponsePendingMemoryChunkResponse } from '@knowledge-stack/ksapi'
+import type { MemoryRevision } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-  "items": null,
-  "total": null,
-  "limit": null,
-  "offset": null,
-} satisfies PaginatedResponsePendingMemoryChunkResponse
+  "id": null,
+  "revision": null,
+  "visibility": null,
+} satisfies MemoryRevision
 
 console.log(example)
 
@@ -31,7 +29,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as PaginatedResponsePendingMemoryChunkResponse
+const exampleParsed = JSON.parse(exampleJSON) as MemoryRevision
 console.log(exampleParsed)
 ```
 

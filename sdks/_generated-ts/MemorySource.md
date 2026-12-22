@@ -1,26 +1,32 @@
 
-# MemoryEntryResponse
+# MemorySource
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`chunkId` | string
-`kind` | [MemoryKind](MemoryKind.md)
-`body` | string
+`pathPartId` | string
+`objectId` | string
+`documentId` | string
+`versionId` | string
+`verifiedVersionId` | string
+`needsVerification` | boolean
 
 ## Example
 
 ```typescript
-import type { MemoryEntryResponse } from '@knowledge-stack/ksapi'
+import type { MemorySource } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-  "chunkId": null,
-  "kind": null,
-  "body": null,
-} satisfies MemoryEntryResponse
+  "pathPartId": null,
+  "objectId": null,
+  "documentId": null,
+  "versionId": null,
+  "verifiedVersionId": null,
+  "needsVerification": null,
+} satisfies MemorySource
 
 console.log(example)
 
@@ -29,7 +35,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as MemoryEntryResponse
+const exampleParsed = JSON.parse(exampleJSON) as MemorySource
 console.log(exampleParsed)
 ```
 

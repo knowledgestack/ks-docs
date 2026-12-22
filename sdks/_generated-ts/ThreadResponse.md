@@ -8,6 +8,8 @@ Thread response; ``part_type`` is the listed-item discriminator.
 Name | Type
 ------------ | -------------
 `partType` | string
+`memoryEligible` | boolean
+`memoryWriteEligible` | boolean
 `activeTurn` | [ActiveTurn](ActiveTurn.md)
 `id` | string
 `pathPartId` | string
@@ -28,6 +30,8 @@ import type { ThreadResponse } from '@knowledge-stack/ksapi'
 // TODO: Update the object below with actual values
 const example = {
   "partType": null,
+  "memoryEligible": null,
+  "memoryWriteEligible": null,
   "activeTurn": null,
   "id": null,
   "pathPartId": null,

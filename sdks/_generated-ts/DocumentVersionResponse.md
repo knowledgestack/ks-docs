@@ -12,6 +12,7 @@ Name | Type
 `version` | number
 `name` | string
 `parentPathId` | string
+`documentId` | string
 `materializedPath` | string
 `systemManaged` | boolean
 `tenantId` | string
@@ -39,6 +40,7 @@ const example = {
   "version": null,
   "name": null,
   "parentPathId": null,
+  "documentId": null,
   "materializedPath": null,
   "systemManaged": null,
   "tenantId": null,

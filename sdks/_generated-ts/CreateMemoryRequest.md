@@ -1,21 +1,32 @@
 
-# MemoryKind
+# CreateMemoryRequest
 
-Memory chunk kind inside a MEMORY.md document.
 
 ## Properties
 
 Name | Type
 ------------ | -------------
+`threadId` | string
+`messageId` | string
+`operationId` | string
+`text` | string
+`links` | [Array&lt;MemoryLinkInput&gt;](MemoryLinkInput.md)
+`visibility` | [MemoryVisibility](MemoryVisibility.md)
 
 ## Example
 
 ```typescript
-import type { MemoryKind } from '@knowledge-stack/ksapi'
+import type { CreateMemoryRequest } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-} satisfies MemoryKind
+  "threadId": null,
+  "messageId": null,
+  "operationId": null,
+  "text": null,
+  "links": null,
+  "visibility": null,
+} satisfies CreateMemoryRequest
 
 console.log(example)
 
@@ -24,7 +35,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as MemoryKind
+const exampleParsed = JSON.parse(exampleJSON) as CreateMemoryRequest
 console.log(exampleParsed)
 ```
 

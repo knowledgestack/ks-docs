@@ -7,6 +7,8 @@ Thread response; ``part_type`` is the listed-item discriminator.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **part_type** | **str** | Path part type | [optional] [default to 'THREAD']
+**memory_eligible** | **bool** | Whether the assumed caller can recall chat memories. | [optional] [default to False]
+**memory_write_eligible** | **bool** | Whether the assumed caller can write memories and run reviews. | [optional] [default to False]
 **active_turn** | [**ActiveTurn**](ActiveTurn.md) |  | [optional] 
 **id** | **UUID** | Thread ID | 
 **path_part_id** | **UUID** | PathPart ID | 

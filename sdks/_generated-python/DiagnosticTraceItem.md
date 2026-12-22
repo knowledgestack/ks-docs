@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**DiagnosticTraceStatus**](DiagnosticTraceStatus.md) |  | 
 **kind** | [**TraceKind**](TraceKind.md) |  | 
+**memory_review** | **bool** | Whether this is a background chat memory review. | [optional] [default to False]
 **reason** | [**DiagnosticTraceFailureReason**](DiagnosticTraceFailureReason.md) |  | [optional] 
 **trace_id** | **str** |  | 
 **run_id** | **UUID** |  | [optional] 

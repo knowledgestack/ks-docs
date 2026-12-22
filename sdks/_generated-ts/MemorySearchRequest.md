@@ -1,24 +1,30 @@
 
-# AppendMemoryChunkRequest
+# MemorySearchRequest
 
 
 ## Properties
 
 Name | Type
 ------------ | -------------
-`body` | string
-`kind` | [MemoryKind](MemoryKind.md)
+`threadId` | string
+`messageId` | string
+`query` | string
+`limit` | number
+`continuation` | string
 
 ## Example
 
 ```typescript
-import type { AppendMemoryChunkRequest } from '@knowledge-stack/ksapi'
+import type { MemorySearchRequest } from '@knowledge-stack/ksapi'
 
 // TODO: Update the object below with actual values
 const example = {
-  "body": null,
-  "kind": null,
-} satisfies AppendMemoryChunkRequest
+  "threadId": null,
+  "messageId": null,
+  "query": null,
+  "limit": null,
+  "continuation": null,
+} satisfies MemorySearchRequest
 
 console.log(example)
 
@@ -27,7 +33,7 @@ const exampleJSON: string = JSON.stringify(example)
 console.log(exampleJSON)
 
 // Parse the JSON string back to an object
-const exampleParsed = JSON.parse(exampleJSON) as AppendMemoryChunkRequest
+const exampleParsed = JSON.parse(exampleJSON) as MemorySearchRequest
 console.log(exampleParsed)
 ```
 

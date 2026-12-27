@@ -1,6 +1,6 @@
 # SetWorkflowRunApprovalRequest
 
-Body for ``POST /v1/workflow-runs/{run_id}/approval``.  ``approved`` approves an entire completed run in one call — every output document under ``outputs/`` plus the run folder itself. ``pending`` takes an approved run's approval back, with its approved outputs', and moves each live published copy to the trash and unlinks it. ``reason`` is an optional reviewer note persisted on each approval audit row or unapproval event.
+Body for ``POST /v1/workflow-runs/{run_id}/approval``.  ``approved`` approves a completed run in one call: its outputs under ``outputs/`` (see ``outputs_digest``), then the run folder. ``pending`` takes an approved run's approval back, with its approved outputs', and moves each live published copy to the trash and unlinks it. ``reason`` is an optional reviewer note persisted on each approval audit row or unapproval event.
 
 ## Properties
 
@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **state** | **str** |  | 
 **reason** | **str** | Optional reviewer note attached to the decision. | [optional] 
+**outputs_digest** | **str** | With &#x60;&#x60;approved&#x60;&#x60;: the run&#39;s &#x60;&#x60;outputs_digest&#x60;&#x60; as the reviewer saw it. If its outputs differ when the run is approved (one was saved, revised, changed or removed), the call is refused with 409 &#x60;&#x60;approval_outputs_changed&#x60;&#x60;, giving the digest now, and nothing changes. A match approves every output it covers, those not yet put up for review included. Without it only the outputs pending review are approved. Either way an output approved on another version is approved on the one it serves, and an output with changes requested refuses the approval (409 &#x60;&#x60;conflict&#x60;&#x60;, naming it) until it is approved. | [optional] 
 
 ## Example
 

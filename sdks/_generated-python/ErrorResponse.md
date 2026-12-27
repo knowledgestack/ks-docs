@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **scheduled_change** | [**ScheduledChange**](ScheduledChange.md) | Set on &#39;subscription_change_scheduled&#39;: the change it waits for. | [optional] 
 **sealed_by** | [**SealedBy**](SealedBy.md) | Set on &#39;sealed&#39;: the approved item to unapprove first, or the published run output to unpublish. Absent when the sealing folder is one the caller cannot open. | [optional] 
 **published_copies** | [**PublishedCopies**](PublishedCopies.md) | Set on &#39;has_published_copy&#39;: the live published copies the permanent delete would cut loose. Send the request again with published_copies&#x3D;keep or delete. | [optional] 
+**current_version_id** | **UUID** | Set on &#39;approval_version_mismatch&#39;: the document&#39;s active version now. Review it and decide again, naming it. | [optional] 
+**outputs_digest** | **str** | Set on &#39;approval_outputs_changed&#39;: the digest of the run&#39;s outputs now. Review them and approve again, naming it. | [optional] 
 **draft_conflict** | [**DraftConflict**](DraftConflict.md) | Set on &#39;conflict&#39; from a dashboard draft route when the draft itself refused: why, and the revisions on a stale one. | [optional] 
 
 ## Example

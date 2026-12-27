@@ -31,7 +31,7 @@ All URIs are relative to *http://localhost:8000*
 
 Change Phone Number Handler
 
-Apply a verified phone-number change to the authenticated user.  The new phone is read from the Redis validation record pinned by &#x60;&#x60;/me/phone_number/verify&#x60;&#x60;.
+Apply a verified phone-number change to the authenticated user.  The new phone is read from the Redis validation record pinned by &#x60;&#x60;/me/phone_number/verify&#x60;&#x60;. An assumed (service) identity is refused with 403 before the code is used: the rotated cookie would not be assumed.
 
 ### Example
 
@@ -758,7 +758,7 @@ No authorization required
 
 Refresh Uat Handler
 
-Refresh or switch the user\&#39;s active tenant token.
+Refresh or switch the user\&#39;s active tenant token.  An assumed (service) identity is refused with 403: the new token would drop its &#x60;&#x60;assumed&#x60;&#x60; flag and pass human-only checks. Services mint a new token.
 
 ### Example
 
@@ -833,7 +833,7 @@ example().catch(console.error);
 
 Request Phone Change Handler
 
-Dispatch an SMS code to authorize a phone-number change.  Confirms the new phone isn\&#39;t already taken by *another* user. The caller is identified by their UAT, so authentication is required.
+Dispatch an SMS code to authorize a phone-number change.  Confirms the new phone isn\&#39;t already taken by *another* user. The caller is identified by their UAT, so authentication is required. An assumed (service) identity is refused with 403 before any code is sent.
 
 ### Example
 
@@ -908,7 +908,7 @@ example().catch(console.error);
 
 Reset Password Handler
 
-Reset password for the authenticated user
+Reset password for the authenticated user. An assumed identity is refused with 403: the rotated cookie would not be assumed.
 
 ### Example
 

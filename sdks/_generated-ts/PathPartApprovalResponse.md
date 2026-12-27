@@ -13,6 +13,7 @@ Name | Type
 `reviewerId` | string
 `reviewedAt` | Date
 `reason` | string
+`reviewedVersionId` | string
 `createdAt` | Date
 `updatedAt` | Date
 
@@ -29,6 +30,7 @@ const example = {
   "reviewerId": null,
   "reviewedAt": null,
   "reason": null,
+  "reviewedVersionId": null,
   "createdAt": null,
   "updatedAt": null,
 } satisfies PathPartApprovalResponse

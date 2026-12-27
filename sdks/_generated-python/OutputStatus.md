@@ -6,6 +6,8 @@ Where a run output stands, from review to its copy in the knowledge base.  Deriv
 
 * `PENDING_APPROVAL` (value: `'PENDING_APPROVAL'`)
 
+* `CHANGES_REQUESTED` (value: `'CHANGES_REQUESTED'`)
+
 * `APPROVED` (value: `'APPROVED'`)
 
 * `PUBLISHED` (value: `'PUBLISHED'`)

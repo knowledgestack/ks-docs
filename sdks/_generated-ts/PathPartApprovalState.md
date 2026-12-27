@@ -1,7 +1,7 @@
 
 # PathPartApprovalState
 
-Approval state on any path_part.  The PG enum ``path_part_approval_state`` carries a legacy ``\'rejected\'`` value that is intentionally NOT mapped here. It survives in the database as a noop — never written, never read. Loading a row whose column holds ``\'rejected\'`` will fail to decode; prod is empty of such rows.
+Approval state on any path_part.  ``rejected`` is shown as \"Changes requested\": a reviewer asked for changes. It does not seal the item; a writer re-requests review once they are made.
 
 ## Properties
 

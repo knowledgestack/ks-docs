@@ -15,6 +15,8 @@ Name | Type
 `scheduledChange` | [ScheduledChange](ScheduledChange.md)
 `sealedBy` | [SealedBy](SealedBy.md)
 `publishedCopies` | [PublishedCopies](PublishedCopies.md)
+`currentVersionId` | string
+`outputsDigest` | string
 `draftConflict` | [DraftConflict](DraftConflict.md)
 
 ## Example
@@ -32,6 +34,8 @@ const example = {
   "scheduledChange": null,
   "sealedBy": null,
   "publishedCopies": null,
+  "currentVersionId": null,
+  "outputsDigest": null,
   "draftConflict": null,
 } satisfies ErrorResponse
 

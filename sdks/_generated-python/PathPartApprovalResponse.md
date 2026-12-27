@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **reviewer_id** | **UUID** |  | 
 **reviewed_at** | **datetime** |  | 
 **reason** | **str** |  | 
+**reviewed_version_id** | **UUID** | The document version the current decision was made on. &#x60;&#x60;null&#x60;&#x60; while pending, on folders and runs, and for decisions recorded before versions were. | [optional] 
 **created_at** | **datetime** |  | 
 **updated_at** | **datetime** |  | 
 

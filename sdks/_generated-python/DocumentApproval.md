@@ -7,7 +7,7 @@ The last approval transition on a document.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **status** | [**PathPartApprovalDecision**](PathPartApprovalDecision.md) |  | 
-**reviewer** | [**UserInfo**](UserInfo.md) | Who made the transition: the approver when &#x60;&#x60;status&#x60;&#x60; is &#x60;&#x60;approved&#x60;&#x60;; null when not recorded | 
+**reviewer** | [**UserInfo**](UserInfo.md) | Who made the transition: the reviewer when &#x60;&#x60;status&#x60;&#x60; is &#x60;&#x60;approved&#x60;&#x60; or &#x60;&#x60;rejected&#x60;&#x60;; null when not recorded | 
 **reviewed_at** | **datetime** | When the transition was made; null when not recorded | 
 
 ## Example

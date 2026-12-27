@@ -1,7 +1,7 @@
 
 # PathPartApprovalDecision
 
-Audit-row decision label.  The PG enum ``path_part_approval_decision`` carries a legacy ``\'rejected\'`` value that is intentionally NOT mapped here. It survives in the database as a noop — never written, never read. Loading a row whose column holds ``\'rejected\'`` will fail to decode; prod is empty of such rows.
+Audit-row decision label.  ``rejected`` is shown as \"Changes requested\": a reviewer asked for changes.
 
 ## Properties
 

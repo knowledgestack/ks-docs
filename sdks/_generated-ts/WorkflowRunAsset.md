@@ -14,6 +14,8 @@ Name | Type
 `documentType` | [DocumentType](DocumentType.md)
 `materializedPath` | string
 `approvalState` | [PathPartApprovalState](PathPartApprovalState.md)
+`activeVersionId` | string
+`reviewedVersionId` | string
 `origin` | [InputOrigin](InputOrigin.md)
 `publication` | [OutputPublication](OutputPublication.md)
 `status` | [OutputStatus](OutputStatus.md)
@@ -33,6 +35,8 @@ const example = {
   "documentType": null,
   "materializedPath": null,
   "approvalState": null,
+  "activeVersionId": null,
+  "reviewedVersionId": null,
   "origin": null,
   "publication": null,
   "status": null,

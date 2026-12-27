@@ -29,6 +29,7 @@ Name | Type | Description | Notes
 **auto_publish_warning** | [**PublishFailureCode**](PublishFailureCode.md) |  | [optional] 
 **inputs** | [**RunFolder**](RunFolder.md) |  | 
 **outputs** | [**RunFolder**](RunFolder.md) |  | 
+**outputs_digest** | **str** | Names the outputs in &#x60;&#x60;outputs.assets&#x60;&#x60; as they are now: each document, the version it serves and that version&#39;s stored metadata (its file, citations and pipeline state), which a write changes without a new version. 64 lowercase hex characters to send back unchanged when approving the run, so an output saved, revised, changed or removed since is not approved unseen. Null only from an API pod older than this field. | [optional] 
 **discussions** | [**RunFolderRef**](RunFolderRef.md) |  | 
 **excluded_common_files** | [**List[ExcludedCommonFile]**](ExcludedCommonFile.md) | Definition common files that were excluded from this run at Start (deleted or unreadable by the starter). Empty until Start builds the snapshot, and empty for the common happy path. | [optional] 
 **run_thread_id** | **UUID** | The run&#39;s primary chat thread (1:1). NULL while NOT_STARTED; set by Start. The FE opens the run by opening this thread. | [optional] 

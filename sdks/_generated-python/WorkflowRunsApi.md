@@ -469,7 +469,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     created_before = '2013-10-20T19:20:30+01:00' # datetime | Only items created strictly before this timestamp (optional)
     updated_after = '2013-10-20T19:20:30+01:00' # datetime | Only items updated at or after this timestamp (inclusive) (optional)
     updated_before = '2013-10-20T19:20:30+01:00' # datetime | Only items updated strictly before this timestamp (optional)
-    approval_state = [ksapi.PathPartApprovalState()] # List[PathPartApprovalState] | Keep only items in these approval states (repeatable): not_required, pending, approved. (optional)
+    approval_state = [ksapi.PathPartApprovalState()] # List[PathPartApprovalState] | Keep only items in these approval states (repeatable): not_required, pending, approved, rejected (changes requested). (optional)
     include_tag_ids = None # List[UUID] | Keep only items that carry at least one of these tags on the item itself or any ancestor folder (repeatable, OR / tag inheritance). (optional)
     exclude_tag_ids = None # List[UUID] | Drop items that carry any of these tags on the item itself or any ancestor folder (repeatable). Takes precedence over include_tag_ids. (optional)
     sort_dir = ksapi.SortDirection() # SortDirection | Sort direction (ASC or DESC); overrides the field's natural default. Every sort field supports both directions. (optional)
@@ -502,7 +502,7 @@ Name | Type | Description  | Notes
  **created_before** | **datetime**| Only items created strictly before this timestamp | [optional] 
  **updated_after** | **datetime**| Only items updated at or after this timestamp (inclusive) | [optional] 
  **updated_before** | **datetime**| Only items updated strictly before this timestamp | [optional] 
- **approval_state** | [**List[PathPartApprovalState]**](PathPartApprovalState.md)| Keep only items in these approval states (repeatable): not_required, pending, approved. | [optional] 
+ **approval_state** | [**List[PathPartApprovalState]**](PathPartApprovalState.md)| Keep only items in these approval states (repeatable): not_required, pending, approved, rejected (changes requested). | [optional] 
  **include_tag_ids** | [**List[UUID]**](UUID.md)| Keep only items that carry at least one of these tags on the item itself or any ancestor folder (repeatable, OR / tag inheritance). | [optional] 
  **exclude_tag_ids** | [**List[UUID]**](UUID.md)| Drop items that carry any of these tags on the item itself or any ancestor folder (repeatable). Takes precedence over include_tag_ids. | [optional] 
  **sort_dir** | [**SortDirection**](.md)| Sort direction (ASC or DESC); overrides the field&#39;s natural default. Every sort field supports both directions. | [optional] 
@@ -539,16 +539,20 @@ Publish Workflow Run Output Handler
 
 Publish a run output into a knowledge-base folder as an independent copy.
 
-Copies the output's latest version, with its citations and approval, into
+Copies the output's active version, with its citations and approval, into
 ``folder_id`` and starts the copy's ingestion, charged as an upload. A
 dashboard output is copied as a dashboard, which is not ingested and is
 charged nothing: its published version becomes the copy's version 1, and
 chat's dashboard search finds the copy. A dashboard with no published
 version, or with unpublished changes, is refused (409
 ``dashboard_not_ready``), as approving it is. The
-run must be ``COMPLETED`` with the output approved, or need no approval.
-A ``FAILED`` (or stopped) run's outputs may be published here only when
-its workflow needs no approval; they are never published automatically.
+run must have ended, ``COMPLETED`` or ``FAILED`` (a stopped one too), with
+the output approved for its active version, or needing no approval (409
+``run_not_completed`` while it is still going, which may revise the
+output). A ``FAILED`` run never asked for approval: where its workflow
+needs one, an output is published once a person put it up for review and
+it was approved. A ``FAILED`` run's outputs are never published
+automatically.
 The copy keeps the output's name, numbered if taken (``报告 (2).docx``).
 It is owned by the output's reviewer while they are a tenant member, else
 by the tenant owner; a copy of an output that needed no approval is owned
@@ -870,9 +874,18 @@ Set Workflow Run Approval Handler
 
 Approve an entire completed run in one call, or take its approval back.
 
-``approved`` approves every output document under ``outputs/`` then the
-run folder. The run must be ``COMPLETED`` and its definition must have
-required approval. A dashboard output with no published version, or with
+``approved`` approves the output documents under ``outputs/`` then the
+run folder. The run must be ``COMPLETED`` (409 ``run_not_completed``) and
+its definition must have required approval. Send the run's ``outputs_digest`` as the reviewer saw
+it: if an output was saved, revised, changed or removed since, the call is
+refused (409 ``approval_outputs_changed``, giving the digest now) and
+nothing changes; a match approves every output awaiting review or never put
+up for review, each on the version it serves. Without a digest only the
+outputs pending review are approved. Either way an output approved on
+another version is approved on the one it serves, also when the run is
+approved already, whose own approval then stays as it was; and an output
+with changes requested refuses the approval (409 ``conflict``, naming it)
+until it is approved. A dashboard output with no published version, or with
 unpublished changes, refuses the approval (409 ``dashboard_not_ready``).
 A run that auto-publishes then publishes its outputs,
 and the response shows each output's publication. ``pending`` takes an

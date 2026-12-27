@@ -1,7 +1,7 @@
 
 # SetWorkflowRunApprovalRequest
 
-Body for ``POST /v1/workflow-runs/{run_id}/approval``.  ``approved`` approves an entire completed run in one call — every output document under ``outputs/`` plus the run folder itself. ``pending`` takes an approved run\'s approval back, with its approved outputs\', and moves each live published copy to the trash and unlinks it. ``reason`` is an optional reviewer note persisted on each approval audit row or unapproval event.
+Body for ``POST /v1/workflow-runs/{run_id}/approval``.  ``approved`` approves a completed run in one call: its outputs under ``outputs/`` (see ``outputs_digest``), then the run folder. ``pending`` takes an approved run\'s approval back, with its approved outputs\', and moves each live published copy to the trash and unlinks it. ``reason`` is an optional reviewer note persisted on each approval audit row or unapproval event.
 
 ## Properties
 
@@ -9,6 +9,7 @@ Name | Type
 ------------ | -------------
 `state` | string
 `reason` | string
+`outputsDigest` | string
 
 ## Example
 
@@ -19,6 +20,7 @@ import type { SetWorkflowRunApprovalRequest } from '@knowledge-stack/ksapi'
 const example = {
   "state": null,
   "reason": null,
+  "outputsDigest": null,
 } satisfies SetWorkflowRunApprovalRequest
 
 console.log(example)

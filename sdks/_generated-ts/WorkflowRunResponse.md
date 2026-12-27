@@ -30,6 +30,7 @@ Name | Type
 `autoPublishWarning` | [PublishFailureCode](PublishFailureCode.md)
 `inputs` | [RunFolder](RunFolder.md)
 `outputs` | [RunFolder](RunFolder.md)
+`outputsDigest` | string
 `discussions` | [RunFolderRef](RunFolderRef.md)
 `excludedCommonFiles` | [Array&lt;ExcludedCommonFile&gt;](ExcludedCommonFile.md)
 `runThreadId` | string
@@ -69,6 +70,7 @@ const example = {
   "autoPublishWarning": null,
   "inputs": null,
   "outputs": null,
+  "outputsDigest": null,
   "discussions": null,
   "excludedCommonFiles": null,
   "runThreadId": null,

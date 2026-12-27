@@ -17,7 +17,7 @@ All URIs are relative to *http://localhost:8000*
 
 Create Api Key Handler
 
-Create a new API key. The full key is returned only once.
+Create a new API key. The full key is returned only once.  An assumed (service) identity is refused with 403: requests with the key would not be assumed, so they would pass human-only checks.
 
 ### Example
 

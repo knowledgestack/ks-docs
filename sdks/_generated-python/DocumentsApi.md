@@ -888,7 +888,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **ingest_document_version**
-> IngestDocumentResponse ingest_document_version(document_id, file, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
+> IngestDocumentResponse ingest_document_version(document_id, file, base_version_id=base_version_id, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
 
 **Synchronous variant:** `ingest_document_version_sync(...)` — same parameters and return type, but blocks until completion instead of requiring `await`.
 
@@ -911,6 +911,10 @@ active_version) and the old version's Qdrant points are deactivated.
 
 A stored-only replacement becomes active at registration and returns
 ``workflow_id=null``. For asynchronous uploads, poll the job URL in ``Location``.
+
+In-app edits send ``base_version_id`` to inherit that version's citation anchors,
+including anchors on edited content. A stale base or a newer version still
+processing returns 409.
 
 ### Example
 
@@ -955,6 +959,7 @@ async with ksapi.ApiClient(configuration) as api_client:
     api_instance = ksapi.DocumentsApi(api_client)
     document_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Document ID
     file = None # bytes | 
+    base_version_id = UUID('38400000-8cf0-11bd-b23e-10b96e4ef00d') # UUID | Active version opened in the editor. Its citations are inherited. (optional)
     ingest_until = ksapi.IngestUntil() # IngestUntil |  (optional)
     ingestion_mode = ksapi.IngestionMode() # IngestionMode |  (optional)
     chunk_type = ksapi.ChunkType() # ChunkType |  (optional)
@@ -965,7 +970,7 @@ async with ksapi.ApiClient(configuration) as api_client:
 
     try:
         # Ingest Document Version Handler
-        api_response = await api_instance.ingest_document_version(document_id, file, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
+        api_response = await api_instance.ingest_document_version(document_id, file, base_version_id=base_version_id, ingest_until=ingest_until, ingestion_mode=ingestion_mode, chunk_type=chunk_type, secondary_taxonomy=secondary_taxonomy, page_dpi=page_dpi, workflow_run_id=workflow_run_id, workflow_definition_id=workflow_definition_id)
         print("The response of DocumentsApi->ingest_document_version:\n")
         pprint(api_response)
     except Exception as e:
@@ -981,6 +986,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **document_id** | **UUID**| Document ID | 
  **file** | **bytes**|  | 
+ **base_version_id** | **UUID**| Active version opened in the editor. Its citations are inherited. | [optional] 
  **ingest_until** | [**IngestUntil**](IngestUntil.md)|  | [optional] 
  **ingestion_mode** | [**IngestionMode**](IngestionMode.md)|  | [optional] 
  **chunk_type** | [**ChunkType**](ChunkType.md)|  | [optional] 
